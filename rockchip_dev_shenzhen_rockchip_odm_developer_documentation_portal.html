@@ -1,0 +1,1814 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>rockchip.dev | Custom Rockchip Hardware Design, SOMs & Developer Docs (Shenzhen ODM)</title>
+    <meta name="description" content="Shenzhen-based Rockchip custom hardware engineering & ODM partner. Explore RK3588, RK3576, RK3568, and RV1126 datasheets, Linux/Android BSP guides, schematic reviews, and turnkey PCBA manufacturing.">
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter & JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    },
+                    colors: {
+                        rk: {
+                            dark: '#0F172A',
+                            navy: '#1E3A8A',
+                            orange: '#F97316',
+                            orangeHover: '#EA580C',
+                            cyan: '#0284C7',
+                            surface: '#F8FAFC',
+                            border: '#E2E8F0'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Industrial engineering subtle grid pattern & custom scrollbars */
+        .bg-grid-pattern {
+            background-size: 28px 28px;
+            background-image: 
+                linear-gradient(to right, rgba(226, 232, 240, 0.6) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(226, 232, 240, 0.6) 1px, transparent 1px);
+        }
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #F8FAFC;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #CBD5E1;
+            border-radius: 3px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #94A3B8;
+        }
+        .fade-in {
+            animation: fadeIn 0.22s ease-out forwards;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(4px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body class="bg-white text-[#0F172A] antialiased selection:bg-orange-100 selection:text-orange-900 flex flex-col min-h-screen">
+
+    <!-- ==================== STICKY GLOBAL HEADER ==================== -->
+    <header class="sticky top-0 z-40 w-full bg-white/95 backdrop-blur-md border-b border-[#E2E8F0]">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16 gap-3">
+                <!-- Left: Brand Logo & Shenzhen ODM Positioning -->
+                <div class="flex items-center gap-3 cursor-pointer shrink-0" onclick="switchMainView('home')">
+                    <div class="w-9 h-9 rounded-lg bg-[#0F172A] flex items-center justify-center relative overflow-hidden border border-slate-700 shadow-xs">
+                        <svg class="w-5 h-5 text-[#F97316]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <rect x="6" y="6" width="12" height="12" rx="2"/>
+                            <path d="M9 1v3M15 1v3M9 20v3M15 20v3M20 9h3M20 15h3M1 9h3M1 15h3"/>
+                            <rect x="9.5" y="9.5" width="5" height="5" fill="currentColor" opacity="0.25"/>
+                        </svg>
+                    </div>
+                    <div class="flex flex-col">
+                        <div class="flex items-center gap-1.5">
+                            <span class="font-mono font-bold text-lg tracking-tight text-[#0F172A]">rockchip<span class="text-[#F97316]">.dev</span></span>
+                            <span class="hidden sm:inline-flex items-center px-1.5 py-0.5 rounded text-[10px] font-mono font-semibold bg-slate-100 text-slate-600 border border-slate-200">SZ-ODM</span>
+                        </div>
+                        <span class="text-[11px] text-slate-500 leading-none hidden sm:block">Shenzhen Rockchip ODM &amp; Hardware Partner</span>
+                    </div>
+                </div>
+
+                <!-- Center: Primary Navigation -->
+                <nav class="hidden xl:flex items-center space-x-1" id="desktop-nav">
+                    <button onclick="switchMainView('home')" data-nav="home" class="nav-link px-2.5 py-2 rounded-md text-xs font-semibold transition-colors bg-slate-100 text-[#0F172A]">
+                        Home
+                    </button>
+                    <button onclick="navigateToSection('soc-matrix')" data-nav="socs" class="nav-link px-2.5 py-2 rounded-md text-xs font-medium text-slate-600 hover:text-[#0F172A] hover:bg-slate-50 transition-colors">
+                        SoC Hub
+                    </button>
+                    <button onclick="navigateToSection('industry-solutions')" data-nav="solutions" class="nav-link px-2.5 py-2 rounded-md text-xs font-medium text-slate-600 hover:text-[#0F172A] hover:bg-slate-50 transition-colors">
+                        Industry Solutions
+                    </button>
+                    <button onclick="navigateToSection('case-studies')" data-nav="cases" class="nav-link px-2.5 py-2 rounded-md text-xs font-medium text-slate-600 hover:text-[#0F172A] hover:bg-slate-50 transition-colors">
+                        Case Studies
+                    </button>
+                    <button onclick="switchMainView('docs')" data-nav="docs" class="nav-link px-2.5 py-2 rounded-md text-xs font-medium text-slate-600 hover:text-[#0F172A] hover:bg-slate-50 transition-colors flex items-center gap-1.5">
+                        <span>Docs &amp; Datasheets</span>
+                        <span class="px-1.5 py-0.2 rounded text-[10px] font-mono bg-sky-50 text-[#0284C7] border border-sky-200">TRM/DTS</span>
+                    </button>
+                    <button onclick="navigateToSection('odm-capabilities')" data-nav="odm" class="nav-link px-2.5 py-2 rounded-md text-xs font-medium text-slate-600 hover:text-[#0F172A] hover:bg-slate-50 transition-colors">
+                        Custom ODM
+                    </button>
+                </nav>
+
+                <!-- Right: Ctrl+K Global Search & High-Intent Quote CTA -->
+                <div class="flex items-center gap-2.5">
+                    <button onclick="openSearchModal()" class="flex items-center justify-between gap-2.5 px-3 py-1.5 text-sm text-slate-500 bg-[#F8FAFC] hover:bg-slate-100 border border-[#E2E8F0] rounded-lg transition-colors w-36 sm:w-48">
+                        <span class="flex items-center gap-2 truncate">
+                            <svg class="w-4 h-4 text-slate-400 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+                            <span class="truncate text-xs">Search SoC, DTS, TRM...</span>
+                        </span>
+                        <kbd class="hidden sm:inline-block px-1.5 py-0.5 text-[10px] font-mono font-semibold text-slate-500 bg-white border border-slate-200 rounded">Ctrl K</kbd>
+                    </button>
+
+                    <button onclick="openInquiryModal()" class="px-3.5 py-2 rounded-lg text-xs font-semibold text-white bg-[#F97316] hover:bg-[#EA580C] shadow-xs transition-all flex items-center gap-1.5 shrink-0">
+                        <svg class="w-4 h-4 hidden sm:block" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 3v2m6-2v2M9 19v2m6-2v2M5 9H3m2 6H3m18-6h-2m2 6h-2M7 19h10a2 2 0 002-2V7a2 2 0 00-2-2H7a2 2 0 00-2 2v10a2 2 0 002 2zM9 9h6v6H9V9z"/></svg>
+                        <span>Request Hardware Quote</span>
+                    </button>
+
+                    <!-- Mobile Menu Toggle -->
+                    <button onclick="toggleMobileMenu()" class="xl:hidden p-2 rounded-lg text-slate-600 hover:bg-slate-100 border border-transparent hover:border-slate-200" aria-label="Toggle Menu">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Mobile Drawer Menu -->
+            <div id="mobile-menu" class="hidden xl:hidden pb-4 pt-2 border-t border-slate-100 space-y-1">
+                <button onclick="switchMainView('home'); toggleMobileMenu();" class="block w-full text-left px-3 py-2 rounded-md text-sm font-semibold text-[#0F172A] bg-slate-50">Home</button>
+                <button onclick="navigateToSection('soc-matrix'); toggleMobileMenu();" class="block w-full text-left px-3 py-2 rounded-md text-sm font-medium text-slate-600">SoC Hub (RK3588 / RK3576 / RK3568)</button>
+                <button onclick="navigateToSection('industry-solutions'); toggleMobileMenu();" class="block w-full text-left px-3 py-2 rounded-md text-sm font-medium text-slate-600">Industry Solutions</button>
+                <button onclick="navigateToSection('case-studies'); toggleMobileMenu();" class="block w-full text-left px-3 py-2 rounded-md text-sm font-medium text-slate-600">Case Studies &amp; Guides</button>
+                <button onclick="switchMainView('docs'); toggleMobileMenu();" class="block w-full text-left px-3 py-2 rounded-md text-sm font-semibold text-[#0284C7]">Docs &amp; Datasheets Center</button>
+                <button onclick="navigateToSection('odm-capabilities'); toggleMobileMenu();" class="block w-full text-left px-3 py-2 rounded-md text-sm font-medium text-slate-600">Custom ODM Services</button>
+            </div>
+        </div>
+    </header>
+
+    <!-- ==================== MAIN APPLICATION CONTAINER ==================== -->
+    <main class="flex-grow">
+
+        <!-- =========================================================================
+             VIEW 1: INTERNATIONAL SEO-OPTIMIZED LANDING PAGE (HOME)
+             ========================================================================= -->
+        <div id="view-home" class="fade-in">
+            
+            <!-- 1. Hero Section: Left Value Prop + Right Interactive Rockchip SoC Selector -->
+            <section class="relative bg-grid-pattern border-b border-[#E2E8F0] overflow-hidden">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 lg:py-20">
+                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+                        
+                        <!-- Left 7 Cols: High-Intent English H1 & Engineering Value Prop -->
+                        <div class="lg:col-span-7 space-y-6">
+                            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white border border-[#E2E8F0] shadow-2xs text-xs font-medium text-slate-700">
+                                <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+                                <span>Shenzhen Nanshan Engineering Hub · Direct Rockchip ODM Partner</span>
+                            </div>
+
+                            <h1 class="text-3xl sm:text-4xl lg:text-[42px] font-extrabold text-[#0F172A] tracking-tight leading-[1.15]">
+                                Custom Rockchip Hardware Design, SOMs &amp; Turnkey ODM Manufacturing in Shenzhen
+                            </h1>
+
+                            <p class="text-base sm:text-lg text-slate-600 max-w-2xl leading-relaxed">
+                                Embedded directly in Shenzhen’s electronics supply chain, we help global OEMs go from architecture to volume production—delivering <strong class="font-semibold text-slate-800">custom carrier boards, high-speed PCB layout, Linux/Android BSP porting, RKNN NPU deployment</strong>, and low-MOQ to mass SMT assembly.
+                            </p>
+
+                            <!-- Quick Silicon Spec Badges -->
+                            <div class="flex flex-wrap items-center gap-2 pt-1 font-mono text-xs text-slate-600">
+                                <span class="px-2.5 py-1 rounded bg-white border border-slate-200">RK3588 · 8nm · 6 TOPS</span>
+                                <span class="px-2.5 py-1 rounded bg-white border border-slate-200">RK3576 · 8nm · 6 TOPS</span>
+                                <span class="px-2.5 py-1 rounded bg-white border border-slate-200">RK3568J · -40°C~85°C</span>
+                                <span class="px-2.5 py-1 rounded bg-white border border-slate-200">RV1126 · 4K HDR ISP</span>
+                            </div>
+
+                            <!-- Dual Primary CTAs -->
+                            <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3.5 pt-2">
+                                <button onclick="switchMainView('docs')" class="px-6 py-3.5 rounded-lg bg-[#0F172A] hover:bg-slate-800 text-white font-semibold text-sm transition-all flex items-center justify-center gap-2 shadow-sm">
+                                    <svg class="w-4 h-4 text-[#0284C7]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/></svg>
+                                    <span>Explore Docs &amp; Datasheets</span>
+                                </button>
+                                <button onclick="openInquiryModal()" class="px-6 py-3.5 rounded-lg bg-white hover:bg-slate-50 text-[#0F172A] border border-slate-300 font-semibold text-sm transition-all flex items-center justify-center gap-2">
+                                    <span>Submit BOM / Hardware Spec</span>
+                                    <svg class="w-4 h-4 text-[#F97316]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Right 5 Cols: Interactive Rockchip SoC Selector Widget -->
+                        <div class="lg:col-span-5">
+                            <div class="bg-white rounded-xl border border-[#E2E8F0] shadow-lg shadow-slate-200/50 overflow-hidden">
+                                <div class="bg-[#0F172A] px-5 py-3.5 flex items-center justify-between">
+                                    <div class="flex items-center gap-2">
+                                        <span class="w-2.5 h-2.5 rounded-full bg-[#F97316]"></span>
+                                        <h2 class="text-sm font-semibold text-white tracking-wide">Interactive Rockchip SoC Selector</h2>
+                                    </div>
+                                    <span class="text-[11px] font-mono text-slate-400">FAE Engine v2.6</span>
+                                </div>
+
+                                <div class="p-5 space-y-4">
+                                    <p class="text-xs text-slate-500">Toggle your target hardware constraints to match the optimal Rockchip silicon platform:</p>
+                                    
+                                    <!-- Toggleable Constraints -->
+                                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5" id="selector-criteria">
+                                        <label class="selector-option cursor-pointer flex items-start gap-2.5 p-2.5 rounded-lg border border-orange-500 bg-orange-50/40 transition-all">
+                                            <input type="checkbox" value="high_npu" checked onchange="updateSocRecommendation()" class="mt-0.5 accent-[#F97316] rounded">
+                                            <div class="text-xs">
+                                                <div class="font-semibold text-slate-800">6 TOPS+ Edge AI NPU</div>
+                                                <div class="text-[11px] text-slate-500">Local LLM / Multi-stream CV</div>
+                                            </div>
+                                        </label>
+
+                                        <label class="selector-option cursor-pointer flex items-start gap-2.5 p-2.5 rounded-lg border border-slate-200 hover:border-slate-300 transition-all">
+                                            <input type="checkbox" value="8k_multi_display" onchange="updateSocRecommendation()" class="mt-0.5 accent-[#F97316] rounded">
+                                            <div class="text-xs">
+                                                <div class="font-semibold text-slate-800">8K Display / Multi-Screen</div>
+                                                <div class="text-[11px] text-slate-500">HDMI 2.1 / DP 1.4 / Quad-Out</div>
+                                            </div>
+                                        </label>
+
+                                        <label class="selector-option cursor-pointer flex items-start gap-2.5 p-2.5 rounded-lg border border-slate-200 hover:border-slate-300 transition-all">
+                                            <input type="checkbox" value="industrial_wide_temp" onchange="updateSocRecommendation()" class="mt-0.5 accent-[#F97316] rounded">
+                                            <div class="text-xs">
+                                                <div class="font-semibold text-slate-800">Industrial -40°C~85°C</div>
+                                                <div class="text-[11px] text-slate-500">Fanless / CAN-FD / Dual GbE</div>
+                                            </div>
+                                        </label>
+
+                                        <label class="selector-option cursor-pointer flex items-start gap-2.5 p-2.5 rounded-lg border border-slate-200 hover:border-slate-300 transition-all">
+                                            <input type="checkbox" value="cost_optimized_hmi" onchange="updateSocRecommendation()" class="mt-0.5 accent-[#F97316] rounded">
+                                            <div class="text-xs">
+                                                <div class="font-semibold text-slate-800">Cost-Optimized HMI</div>
+                                                <div class="text-[11px] text-slate-500">Low BOM / LVDS / eDP Control</div>
+                                            </div>
+                                        </label>
+                                    </div>
+
+                                    <!-- Real-Time Recommended Silicon Output -->
+                                    <div id="selector-result" class="rounded-lg bg-[#F8FAFC] border border-[#E2E8F0] p-4 transition-all">
+                                        <div class="flex items-center justify-between mb-2">
+                                            <span class="text-[11px] font-mono uppercase tracking-wider text-[#0284C7] font-semibold">OPTIMAL MATCH</span>
+                                            <span id="rec-process" class="px-2 py-0.5 rounded text-[11px] font-mono bg-slate-200/70 text-slate-700 font-semibold">8nm LP</span>
+                                        </div>
+                                        <div class="flex items-baseline justify-between gap-2 mb-1.5">
+                                            <h3 id="rec-name" class="text-xl font-mono font-bold text-[#0F172A]">Rockchip RK3576</h3>
+                                            <span id="rec-npu" class="text-xs font-mono font-bold text-[#F97316]">6.0 TOPS NPU</span>
+                                        </div>
+                                        <p id="rec-desc" class="text-xs text-slate-600 leading-relaxed mb-3.5">
+                                            4×Cortex-A72 + 4×Cortex-A53 octa-core with LPDDR5 support. Delivers 6 TOPS Transformer-ready AI acceleration at ~30% lower BOM cost than flagship platforms.
+                                        </p>
+                                        <div class="grid grid-cols-2 gap-2">
+                                            <button id="rec-doc-btn" onclick="openDocForChip('rk3576')" class="px-3 py-2 rounded-md bg-white hover:bg-slate-100 text-[#0F172A] border border-slate-300 text-xs font-semibold transition-colors text-center">
+                                                Specs &amp; Datasheet
+                                            </button>
+                                            <button id="rec-custom-btn" onclick="openInquiryModal('RK3576')" class="px-3 py-2 rounded-md bg-[#1E3A8A] hover:bg-blue-900 text-white text-xs font-semibold transition-colors text-center">
+                                                Request Custom Quote
+                                            </button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </section>
+
+            <!-- 2. Core SoC Matrix (4 Cards: RK3588, RK3576, RK3568, RV1126) -->
+            <section id="soc-matrix" class="py-16 bg-white border-b border-[#E2E8F0]">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <div class="flex flex-col md:flex-row md:items-end justify-between mb-10 gap-4">
+                        <div>
+                            <div class="text-xs font-mono font-semibold text-[#F97316] uppercase tracking-wider mb-1">SILICON PORTFOLIO</div>
+                            <h2 class="text-2xl sm:text-3xl font-bold text-[#0F172A]">Core Rockchip SoC Matrix &amp; SOM Platforms</h2>
+                            <p class="text-sm text-slate-600 mt-1.5">Available as off-the-shelf System-on-Modules (SOMs) or full chip-down custom carrier boards engineered in Shenzhen.</p>
+                        </div>
+                        <button onclick="switchMainView('docs')" class="inline-flex items-center gap-1.5 text-sm font-semibold text-[#0284C7] hover:text-sky-700">
+                            <span>Open Full Technical Docs &amp; Pinout Library</span>
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+                        </button>
+                    </div>
+
+                    <!-- 4-Column Responsive Silicon Grid -->
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                        
+                        <!-- Card 1: RK3588 -->
+                        <div class="group bg-white rounded-xl border border-[#E2E8F0] hover:border-slate-400 transition-all flex flex-col justify-between p-5 shadow-2xs hover:shadow-md">
+                            <div>
+                                <div class="flex items-center justify-between mb-3">
+                                    <span class="px-2 py-0.5 rounded text-[11px] font-mono font-semibold bg-amber-50 text-amber-800 border border-amber-200">Flagship 8K AI</span>
+                                    <span class="font-mono text-xs font-bold text-slate-500">8nm LP</span>
+                                </div>
+                                <h3 class="text-xl font-mono font-bold text-[#0F172A] group-hover:text-[#1E3A8A] transition-colors">RK3588 / RK3588J</h3>
+                                <p class="text-xs text-slate-500 mt-1 mb-4">Octa-Core 64-bit Flagship AIoT Processor</p>
+                                
+                                <div class="space-y-2 py-3 border-y border-slate-100 font-mono text-xs">
+                                    <div class="flex justify-between">
+                                        <span class="text-slate-500">CPU</span>
+                                        <span class="font-semibold text-slate-800">4×A76 + 4×A55 (2.4G)</span>
+                                    </div>
+                                    <div class="flex justify-between">
+                                        <span class="text-slate-500">NPU</span>
+                                        <span class="font-bold text-[#F97316]">6.0 TOPS (INT4/8/16)</span>
+                                    </div>
+                                    <div class="flex justify-between">
+                                        <span class="text-slate-500">Memory</span>
+                                        <span class="font-semibold text-slate-800">64-bit LPDDR5 (32GB)</span>
+                                    </div>
+                                    <div class="flex justify-between">
+                                        <span class="text-slate-500">High-Speed</span>
+                                        <span class="font-semibold text-slate-800">PCIe 3.0 ×4 / 8K VPU</span>
+                                    </div>
+                                </div>
+
+                                <div class="flex flex-wrap gap-1.5 mt-3.5">
+                                    <span class="px-2 py-0.5 rounded bg-[#F8FAFC] border border-slate-200 text-[11px] text-slate-600">Edge AI Server</span>
+                                    <span class="px-2 py-0.5 rounded bg-[#F8FAFC] border border-slate-200 text-[11px] text-slate-600">Robotics</span>
+                                    <span class="px-2 py-0.5 rounded bg-[#F8FAFC] border border-slate-200 text-[11px] text-slate-600">Quad-Display</span>
+                                </div>
+                            </div>
+
+                            <div class="grid grid-cols-2 gap-2 mt-5 pt-3 border-t border-slate-100">
+                                <button onclick="openDocForChip('rk3588')" class="px-2.5 py-2 rounded-lg bg-[#F8FAFC] hover:bg-slate-100 text-[#0F172A] border border-slate-200 text-xs font-semibold transition-colors">
+                                    Specs &amp; Docs
+                                </button>
+                                <button onclick="openInquiryModal('RK3588')" class="px-2.5 py-2 rounded-lg bg-[#0F172A] hover:bg-slate-800 text-white text-xs font-semibold transition-colors">
+                                    Custom Carrier Board
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Card 2: RK3576 -->
+                        <div class="group bg-white rounded-xl border-2 border-[#0284C7]/40 hover:border-[#0284C7] transition-all flex flex-col justify-between p-5 shadow-2xs hover:shadow-md relative">
+                            <div class="absolute -top-2.5 right-4 px-2 py-0.5 rounded bg-[#0284C7] text-white text-[10px] font-mono font-bold">RECOMMENDED</div>
+                            <div>
+                                <div class="flex items-center justify-between mb-3">
+                                    <span class="px-2 py-0.5 rounded text-[11px] font-mono font-semibold bg-sky-50 text-[#0284C7] border border-sky-200">High-Efficiency AI</span>
+                                    <span class="font-mono text-xs font-bold text-slate-500">8nm LP</span>
+                                </div>
+                                <h3 class="text-xl font-mono font-bold text-[#0F172A] group-hover:text-[#0284C7] transition-colors">RK3576 / RK3576J</h3>
+                                <p class="text-xs text-slate-500 mt-1 mb-4">Cost-Optimized Edge LLM &amp; Industrial SoC</p>
+                                
+                                <div class="space-y-2 py-3 border-y border-slate-100 font-mono text-xs">
+                                    <div class="flex justify-between">
+                                        <span class="text-slate-500">CPU</span>
+                                        <span class="font-semibold text-slate-800">4×A72 + 4×A53 (2.2G)</span>
+                                    </div>
+                                    <div class="flex justify-between">
+                                        <span class="text-slate-500">NPU</span>
+                                        <span class="font-bold text-[#F97316]">6.0 TOPS (Transformer)</span>
+                                    </div>
+                                    <div class="flex justify-between">
+                                        <span class="text-slate-500">Memory</span>
+                                        <span class="font-semibold text-slate-800">32-bit LPDDR5 (16GB)</span>
+                                    </div>
+                                    <div class="flex justify-between">
+                                        <span class="text-slate-500">Interfaces</span>
+                                        <span class="font-semibold text-slate-800">2×GbE / 2×CAN-FD</span>
+                                    </div>
+                                </div>
+
+                                <div class="flex flex-wrap gap-1.5 mt-3.5">
+                                    <span class="px-2 py-0.5 rounded bg-[#F8FAFC] border border-slate-200 text-[11px] text-slate-600">Edge LLM Box</span>
+                                    <span class="px-2 py-0.5 rounded bg-[#F8FAFC] border border-slate-200 text-[11px] text-slate-600">AMR Control</span>
+                                    <span class="px-2 py-0.5 rounded bg-[#F8FAFC] border border-slate-200 text-[11px] text-slate-600">Triple-Display</span>
+                                </div>
+                            </div>
+
+                            <div class="grid grid-cols-2 gap-2 mt-5 pt-3 border-t border-slate-100">
+                                <button onclick="openDocForChip('rk3576')" class="px-2.5 py-2 rounded-lg bg-[#F8FAFC] hover:bg-slate-100 text-[#0F172A] border border-slate-200 text-xs font-semibold transition-colors">
+                                    Specs &amp; Docs
+                                </button>
+                                <button onclick="openInquiryModal('RK3576')" class="px-2.5 py-2 rounded-lg bg-[#0F172A] hover:bg-slate-800 text-white text-xs font-semibold transition-colors">
+                                    Custom Carrier Board
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Card 3: RK3568 -->
+                        <div class="group bg-white rounded-xl border border-[#E2E8F0] hover:border-slate-400 transition-all flex flex-col justify-between p-5 shadow-2xs hover:shadow-md">
+                            <div>
+                                <div class="flex items-center justify-between mb-3">
+                                    <span class="px-2 py-0.5 rounded text-[11px] font-mono font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200">Industrial Workhorse</span>
+                                    <span class="font-mono text-xs font-bold text-slate-500">22nm</span>
+                                </div>
+                                <h3 class="text-xl font-mono font-bold text-[#0F172A] group-hover:text-[#1E3A8A] transition-colors">RK3568 / RK3568J</h3>
+                                <p class="text-xs text-slate-500 mt-1 mb-4">Quad-Core Industrial Control &amp; Gateway SoC</p>
+                                
+                                <div class="space-y-2 py-3 border-y border-slate-100 font-mono text-xs">
+                                    <div class="flex justify-between">
+                                        <span class="text-slate-500">CPU</span>
+                                        <span class="font-semibold text-slate-800">4×Cortex-A55 @2.0GHz</span>
+                                    </div>
+                                    <div class="flex justify-between">
+                                        <span class="text-slate-500">NPU</span>
+                                        <span class="font-semibold text-slate-800">1.0 TOPS (INT8)</span>
+                                    </div>
+                                    <div class="flex justify-between">
+                                        <span class="text-slate-500">Fieldbus</span>
+                                        <span class="font-bold text-[#0284C7]">3×CAN / 10×UART</span>
+                                    </div>
+                                    <div class="flex justify-between">
+                                        <span class="text-slate-500">Network</span>
+                                        <span class="font-semibold text-slate-800">Dual GbE / 3×SATA3</span>
+                                    </div>
+                                </div>
+
+                                <div class="flex flex-wrap gap-1.5 mt-3.5">
+                                    <span class="px-2 py-0.5 rounded bg-[#F8FAFC] border border-slate-200 text-[11px] text-slate-600">Industrial HMI</span>
+                                    <span class="px-2 py-0.5 rounded bg-[#F8FAFC] border border-slate-200 text-[11px] text-slate-600">Energy PLC</span>
+                                    <span class="px-2 py-0.5 rounded bg-[#F8FAFC] border border-slate-200 text-[11px] text-slate-600">ECC Memory</span>
+                                </div>
+                            </div>
+
+                            <div class="grid grid-cols-2 gap-2 mt-5 pt-3 border-t border-slate-100">
+                                <button onclick="openDocForChip('rk3568')" class="px-2.5 py-2 rounded-lg bg-[#F8FAFC] hover:bg-slate-100 text-[#0F172A] border border-slate-200 text-xs font-semibold transition-colors">
+                                    Specs &amp; Docs
+                                </button>
+                                <button onclick="openInquiryModal('RK3568')" class="px-2.5 py-2 rounded-lg bg-[#0F172A] hover:bg-slate-800 text-white text-xs font-semibold transition-colors">
+                                    Custom Carrier Board
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Card 4: RV1126 -->
+                        <div class="group bg-white rounded-xl border border-[#E2E8F0] hover:border-slate-400 transition-all flex flex-col justify-between p-5 shadow-2xs hover:shadow-md">
+                            <div>
+                                <div class="flex items-center justify-between mb-3">
+                                    <span class="px-2 py-0.5 rounded text-[11px] font-mono font-semibold bg-purple-50 text-purple-700 border border-purple-200">Vision &amp; ISP AI</span>
+                                    <span class="font-mono text-xs font-bold text-slate-500">14nm</span>
+                                </div>
+                                <h3 class="text-xl font-mono font-bold text-[#0F172A] group-hover:text-[#1E3A8A] transition-colors">RV1126 / RV1106</h3>
+                                <p class="text-xs text-slate-500 mt-1 mb-4">Dedicated 4K HDR Machine Vision SoC</p>
+                                
+                                <div class="space-y-2 py-3 border-y border-slate-100 font-mono text-xs">
+                                    <div class="flex justify-between">
+                                        <span class="text-slate-500">CPU</span>
+                                        <span class="font-semibold text-slate-800">4×Cortex-A7 + RISC-V</span>
+                                    </div>
+                                    <div class="flex justify-between">
+                                        <span class="text-slate-500">NPU</span>
+                                        <span class="font-semibold text-slate-800">2.0 TOPS (Low-Power)</span>
+                                    </div>
+                                    <div class="flex justify-between">
+                                        <span class="text-slate-500">Vision ISP</span>
+                                        <span class="font-bold text-[#0284C7]">14M ISP 2.0 / 3-HDR</span>
+                                    </div>
+                                    <div class="flex justify-between">
+                                        <span class="text-slate-500">Cold Boot</span>
+                                        <span class="font-semibold text-slate-800">&lt; 250ms Fast-Boot</span>
+                                    </div>
+                                </div>
+
+                                <div class="flex flex-wrap gap-1.5 mt-3.5">
+                                    <span class="px-2 py-0.5 rounded bg-[#F8FAFC] border border-slate-200 text-[11px] text-slate-600">Barcode Scanner</span>
+                                    <span class="px-2 py-0.5 rounded bg-[#F8FAFC] border border-slate-200 text-[11px] text-slate-600">Smart IPC</span>
+                                    <span class="px-2 py-0.5 rounded bg-[#F8FAFC] border border-slate-200 text-[11px] text-slate-600">Automotive DMS</span>
+                                </div>
+                            </div>
+
+                            <div class="grid grid-cols-2 gap-2 mt-5 pt-3 border-t border-slate-100">
+                                <button onclick="openDocForChip('rk3568')" class="px-2.5 py-2 rounded-lg bg-[#F8FAFC] hover:bg-slate-100 text-[#0F172A] border border-slate-200 text-xs font-semibold transition-colors">
+                                    Specs &amp; Docs
+                                </button>
+                                <button onclick="openInquiryModal('RV1126')" class="px-2.5 py-2 rounded-lg bg-[#0F172A] hover:bg-slate-800 text-white text-xs font-semibold transition-colors">
+                                    Custom Carrier Board
+                                </button>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </section>
+
+            <!-- 3. Industry Solutions & Interactive SVG Hardware Block Diagram -->
+            <section id="industry-solutions" class="py-16 bg-[#F8FAFC] border-b border-[#E2E8F0]">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <div class="mb-8">
+                        <div class="text-xs font-mono font-semibold text-[#0284C7] uppercase tracking-wider mb-1">TURNKEY HARDWARE REFERENCE ARCHITECTURES</div>
+                        <h2 class="text-2xl sm:text-3xl font-bold text-[#0F172A]">Industry Solutions &amp; System Block Diagrams</h2>
+                        <p class="text-sm text-slate-600 mt-1.5">Select an application vertical below to inspect our production-proven carrier board I/O matrix and hardware topology.</p>
+                    </div>
+
+                    <!-- Vertical Tab Switcher -->
+                    <div class="flex flex-wrap gap-2 mb-8" id="solution-tabs">
+                        <button onclick="selectSolutionTab('edge_ai')" data-sol="edge_ai" class="sol-tab px-4 py-2.5 rounded-lg text-xs sm:text-sm font-semibold bg-[#0F172A] text-white shadow-xs transition-all">
+                            01. Edge AI Compute Box (RK3588)
+                        </button>
+                        <button onclick="selectSolutionTab('industrial_hmi')" data-sol="industrial_hmi" class="sol-tab px-4 py-2.5 rounded-lg text-xs sm:text-sm font-semibold bg-white text-slate-700 border border-[#E2E8F0] hover:bg-slate-50 transition-all">
+                            02. Industrial HMI &amp; PLC (RK3568J)
+                        </button>
+                        <button onclick="selectSolutionTab('amr_robot')" data-sol="amr_robot" class="sol-tab px-4 py-2.5 rounded-lg text-xs sm:text-sm font-semibold bg-white text-slate-700 border border-[#E2E8F0] hover:bg-slate-50 transition-all">
+                            03. AMR Robotics &amp; Vision (RK3576)
+                        </button>
+                        <button onclick="selectSolutionTab('commercial_display')" data-sol="commercial_display" class="sol-tab px-4 py-2.5 rounded-lg text-xs sm:text-sm font-semibold bg-white text-slate-700 border border-[#E2E8F0] hover:bg-slate-50 transition-all">
+                            04. Commercial Digital Signage (RK3588)
+                        </button>
+                    </div>
+
+                    <!-- Split Solution Card -->
+                    <div class="bg-white rounded-xl border border-[#E2E8F0] shadow-xs overflow-hidden">
+                        <div class="grid grid-cols-1 lg:grid-cols-12">
+                            
+                            <!-- Left 5 Cols: Engineering Specs & I/O Matrix -->
+                            <div class="lg:col-span-5 p-6 sm:p-8 border-b lg:border-b-0 lg:border-r border-[#E2E8F0] flex flex-col justify-between">
+                                <div id="sol-info-panel" class="space-y-5">
+                                    <div class="inline-flex items-center gap-2 px-2.5 py-1 rounded bg-orange-50 text-[#F97316] border border-orange-200 font-mono text-xs font-semibold">
+                                        <span id="sol-chip-badge">REF BOARD: RK3588-EDGE-BOX-V3</span>
+                                    </div>
+                                    <h3 id="sol-title" class="text-xl sm:text-2xl font-bold text-[#0F172A]">
+                                        16-Channel Video Analytics &amp; Local LLM Edge Box
+                                    </h3>
+                                    <p id="sol-pain" class="text-sm text-slate-600 leading-relaxed">
+                                        <strong>Engineering Advantage:</strong> Replaces bulky, fan-cooled x86 IPCs with a sealed conduction-cooled aluminum chassis. The 6 TOPS NPU runs YOLOv8 object detection and quantized 7B LLMs concurrently under 15W TDP.
+                                    </p>
+
+                                    <div>
+                                        <h4 class="text-xs font-mono font-bold uppercase tracking-wider text-slate-400 mb-2.5">Board-Level I/O Matrix</h4>
+                                        <div id="sol-interfaces" class="grid grid-cols-2 gap-2 font-mono text-xs">
+                                            <div class="p-2 rounded bg-[#F8FAFC] border border-slate-200 text-slate-700">✓ 2× 2.5GbE LAN</div>
+                                            <div class="p-2 rounded bg-[#F8FAFC] border border-slate-200 text-slate-700">✓ M.2 Key-M NVMe</div>
+                                            <div class="p-2 rounded bg-[#F8FAFC] border border-slate-200 text-slate-700">✓ 5G Module + Dual SIM</div>
+                                            <div class="p-2 rounded bg-[#F8FAFC] border border-slate-200 text-slate-700">✓ 4× Isolated RS485</div>
+                                            <div class="p-2 rounded bg-[#F8FAFC] border border-slate-200 text-slate-700">✓ HDMI 2.1 8K Out</div>
+                                            <div class="p-2 rounded bg-[#F8FAFC] border border-slate-200 text-slate-700">✓ DC 9~36V Wide Input</div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="mt-8 pt-5 border-t border-slate-100 flex flex-wrap items-center gap-3">
+                                    <button onclick="openInquiryModal('Custom ODM Carrier Board')" class="px-4 py-2.5 rounded-lg bg-[#F97316] hover:bg-[#EA580C] text-white text-xs font-semibold transition-colors">
+                                        Customize This Reference Design
+                                    </button>
+                                    <button onclick="switchMainView('docs')" class="px-4 py-2.5 rounded-lg bg-[#F8FAFC] hover:bg-slate-100 text-slate-700 border border-slate-200 text-xs font-semibold transition-colors">
+                                        Inspect BSP &amp; DTS Support
+                                    </button>
+                                </div>
+                            </div>
+
+                            <!-- Right 7 Cols: Interactive SVG Hardware System Block Diagram -->
+                            <div class="lg:col-span-7 bg-[#0F172A] p-6 sm:p-8 flex flex-col justify-between relative overflow-hidden">
+                                <div class="flex items-center justify-between mb-4 z-10">
+                                    <div class="flex items-center gap-2">
+                                        <span class="w-2 h-2 rounded-full bg-[#0284C7]"></span>
+                                        <span class="font-mono text-xs text-slate-300 font-semibold">SYSTEM ARCHITECTURE BLOCK DIAGRAM</span>
+                                    </div>
+                                    <span id="sol-diagram-rev" class="font-mono text-[11px] text-slate-400">REV 3.2 | 8-Layer HDI PCB</span>
+                                </div>
+
+                                <!-- Dynamic SVG Container -->
+                                <div id="sol-svg-container" class="w-full my-auto flex items-center justify-center">
+                                    <!-- Populated on load & tab click -->
+                                </div>
+
+                                <div class="mt-4 pt-3 border-t border-slate-800 flex flex-wrap justify-between items-center text-[11px] font-mono text-slate-400 gap-2">
+                                    <span>Supported OS: Buildroot / Ubuntu 22.04 / Debian 12 / Android 14</span>
+                                    <span class="text-emerald-400">● Pre-certified EMC Class B / IEC 61000-4</span>
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 4. Shenzhen Supply Chain & Engineering SLA Metrics + SEO Case Studies -->
+            <section id="odm-capabilities" class="py-16 bg-white border-b border-[#E2E8F0]">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <div class="text-center max-w-3xl mx-auto mb-12">
+                        <div class="text-xs font-mono font-semibold text-[#F97316] uppercase tracking-wider mb-1">SHENZHEN HARDWARE ENGINEERING &amp; MANUFACTURING</div>
+                        <h2 class="text-2xl sm:text-3xl font-bold text-[#0F172A]">Agile Delivery from Schematic to Volume SMT Production</h2>
+                        <p class="text-sm text-slate-600 mt-2">Direct access to Shenzhen’s component ecosystem and high-precision PCBA lines drastically compresses your hardware Time-to-Market.</p>
+                    </div>
+
+                    <!-- 4 Engineering SLA Cards -->
+                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mb-14">
+                        <div class="p-6 rounded-xl bg-[#F8FAFC] border border-[#E2E8F0]">
+                            <div class="font-mono text-3xl font-extrabold text-[#1E3A8A] mb-1">72 <span class="text-base font-semibold">Hours</span></div>
+                            <div class="text-sm font-bold text-[#0F172A] mb-1.5">Schematic &amp; BOM Review</div>
+                            <p class="text-xs text-slate-600 leading-relaxed">1-on-1 architecture review with senior Shenzhen FAEs, including pinmux validation, power tree audit, and BOM cost optimization.</p>
+                        </div>
+
+                        <div class="p-6 rounded-xl bg-[#F8FAFC] border border-[#E2E8F0]">
+                            <div class="font-mono text-3xl font-extrabold text-[#F97316] mb-1">15 <span class="text-base font-semibold">Days</span></div>
+                            <div class="text-sm font-bold text-[#0F172A] mb-1.5">Rapid Carrier Board Prototyping</div>
+                            <p class="text-xs text-slate-600 leading-relaxed">8-to-12 layer impedance-controlled PCB layout paired with local Shenzhen quick-turn fabrication and prototype SMT assembly.</p>
+                        </div>
+
+                        <div class="p-6 rounded-xl bg-[#F8FAFC] border border-[#E2E8F0]">
+                            <div class="font-mono text-3xl font-extrabold text-[#0284C7] mb-1">10+ <span class="text-base font-semibold">Years</span></div>
+                            <div class="text-sm font-bold text-[#0F172A] mb-1.5">Rockchip BSP &amp; Kernel Expertise</div>
+                            <p class="text-xs text-slate-600 leading-relaxed">Deep mastery of U-Boot, mainline/LTS Linux Device Tree bring-up, MIPI-CSI ISP tuning, and RKNN/RKLLM NPU model quantization.</p>
+                        </div>
+
+                        <div class="p-6 rounded-xl bg-[#F8FAFC] border border-[#E2E8F0]">
+                            <div class="font-mono text-3xl font-extrabold text-emerald-600 mb-1">ISO 9001</div>
+                            <div class="text-sm font-bold text-[#0F172A] mb-1.5">Shenzhen SMT &amp; Turnkey Assembly</div>
+                            <p class="text-xs text-slate-600 leading-relaxed">Automated SPI, 3D AOI, X-Ray BGA inspection, and thermal burn-in testing—scaling seamlessly from 100-unit pilot runs to 100K+ mass production.</p>
+                        </div>
+                    </div>
+
+                    <!-- SEO Technical Guides & Case Studies Preview -->
+                    <div id="case-studies" class="pt-8 border-t border-slate-100">
+                        <div class="flex flex-col sm:flex-row sm:items-center justify-between mb-6 gap-2">
+                            <div>
+                                <div class="text-xs font-mono font-semibold text-[#0284C7] uppercase tracking-wider">ENGINEERING GUIDES &amp; CASE STUDIES</div>
+                                <h3 class="text-xl font-bold text-[#0F172A]">Technical Benchmarks &amp; Production Deployments</h3>
+                            </div>
+                            <button onclick="switchMainView('docs')" class="text-xs font-mono font-semibold text-[#0284C7] hover:underline">Browse All Engineering Docs →</button>
+                        </div>
+
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                            <article onclick="openDocForChip('rk3576')" class="cursor-pointer group p-5 rounded-xl border border-[#E2E8F0] hover:border-slate-400 transition-all bg-white flex flex-col justify-between">
+                                <div>
+                                    <div class="flex items-center gap-2 text-[11px] font-mono text-slate-500 mb-2.5">
+                                        <span class="px-2 py-0.5 rounded bg-sky-50 text-[#0284C7] font-semibold">Silicon Benchmark</span>
+                                        <span>Dec 2026</span>
+                                    </div>
+                                    <h4 class="font-bold text-base text-[#0F172A] group-hover:text-[#0284C7] transition-colors mb-2">
+                                        RK3576 vs RK3588: Cutting Edge AI BOM Cost by 30%
+                                    </h4>
+                                    <p class="text-xs text-slate-600 leading-relaxed">
+                                        A granular engineering comparison of single-thread CPU IPC, 6 TOPS NPU Transformer throughput, LPDDR5 bandwidth, and thermal envelope for commercial Edge AI devices.
+                                    </p>
+                                </div>
+                                <div class="mt-4 pt-3 border-t border-slate-100 text-[11px] font-mono text-[#0284C7] font-semibold">
+                                    Read Benchmark &amp; Specs →
+                                </div>
+                            </article>
+
+                            <article onclick="openDocForChip('rk3568')" class="cursor-pointer group p-5 rounded-xl border border-[#E2E8F0] hover:border-slate-400 transition-all bg-white flex flex-col justify-between">
+                                <div>
+                                    <div class="flex items-center gap-2 text-[11px] font-mono text-slate-500 mb-2.5">
+                                        <span class="px-2 py-0.5 rounded bg-orange-50 text-[#F97316] font-semibold">BSP &amp; Kernel</span>
+                                        <span>Nov 2026</span>
+                                    </div>
+                                    <h4 class="font-bold text-base text-[#0F172A] group-hover:text-[#0284C7] transition-colors mb-2">
+                                        Porting Mainline Linux 6.1 &amp; Device Tree on RK3568
+                                    </h4>
+                                    <p class="text-xs text-slate-600 leading-relaxed">
+                                        Step-by-step guide to configuring RK3568 pinctrl, dual GMAC RGMII clock delays, PREEMPT_RT real-time patches for EtherCAT masters, and CAN-FD nodes.
+                                    </p>
+                                </div>
+                                <div class="mt-4 pt-3 border-t border-slate-100 text-[11px] font-mono text-[#0284C7] font-semibold">
+                                    Inspect DTS Code &amp; Guide →
+                                </div>
+                            </article>
+
+                            <article onclick="openDocForChip('rk3588')" class="cursor-pointer group p-5 rounded-xl border border-[#E2E8F0] hover:border-slate-400 transition-all bg-white flex flex-col justify-between">
+                                <div>
+                                    <div class="flex items-center gap-2 text-[11px] font-mono text-slate-500 mb-2.5">
+                                        <span class="px-2 py-0.5 rounded bg-emerald-50 text-emerald-700 font-semibold">Hardware Design</span>
+                                        <span>Nov 2026</span>
+                                    </div>
+                                    <h4 class="font-bold text-base text-[#0F172A] group-hover:text-[#0284C7] transition-colors mb-2">
+                                        Designing Industrial -40°C Carrier Boards for Rockchip SOMs
+                                    </h4>
+                                    <p class="text-xs text-slate-600 leading-relaxed">
+                                        Best practices from our Shenzhen hardware team on wide-voltage DC surge protection, 2.5GbE magnetics isolation, and LPDDR4X/5 length-matching rules.
+                                    </p>
+                                </div>
+                                <div class="mt-4 pt-3 border-t border-slate-100 text-[11px] font-mono text-[#0284C7] font-semibold">
+                                    View Hardware Checklist →
+                                </div>
+                            </article>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- =========================================================================
+             VIEW 2: ENGLISH 3-COLUMN SEO DOCS & DATASHEET CENTER (DOCS)
+             ========================================================================= -->
+        <div id="view-docs" class="hidden fade-in bg-white">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="flex flex-col lg:flex-row min-h-[calc(100vh-4rem)]">
+                    
+                    <!-- Left Sidebar (260px Collapsible Tree Navigation) -->
+                    <aside class="w-full lg:w-[260px] shrink-0 border-b lg:border-b-0 lg:border-r border-[#E2E8F0] py-6 lg:pr-5">
+                        <div class="lg:sticky lg:top-20 space-y-5">
+                            <div class="flex items-center justify-between">
+                                <span class="text-[11px] font-mono font-bold uppercase tracking-wider text-slate-400">SILICON DOCUMENTATION</span>
+                                <span class="px-1.5 py-0.5 rounded bg-slate-100 text-[10px] font-mono text-slate-600">v2026.12</span>
+                            </div>
+
+                            <!-- Collapsible Tree for RK3588, RK3576, RK3568 -->
+                            <div class="space-y-2" id="doc-tree-container">
+                                <!-- Tree Group: RK3588 -->
+                                <div class="border border-slate-200 rounded-lg overflow-hidden">
+                                    <button onclick="toggleDocTreeGroup('rk3588')" class="w-full flex items-center justify-between px-3 py-2.5 bg-[#F8FAFC] hover:bg-slate-100 text-xs font-mono font-bold text-[#0F172A] transition-colors">
+                                        <span class="flex items-center gap-2">
+                                            <span class="w-2 h-2 rounded-full bg-[#F97316]"></span>
+                                            <span>RK3588 / RK3588J</span>
+                                        </span>
+                                        <svg id="chevron-rk3588" class="w-4 h-4 text-slate-500 transition-transform rotate-90" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+                                    </button>
+                                    <div id="tree-items-rk3588" class="p-1.5 bg-white space-y-0.5 border-t border-slate-100">
+                                        <button onclick="selectDocNode('rk3588', 'overview')" data-node="rk3588-overview" class="doc-node-btn w-full text-left px-2.5 py-1.5 rounded text-xs font-semibold bg-sky-50 text-[#0284C7] transition-colors">Overview &amp; Block Diagram</button>
+                                        <button onclick="selectDocNode('rk3588', 'specs')" data-node="rk3588-specs" class="doc-node-btn w-full text-left px-2.5 py-1.5 rounded text-xs font-medium text-slate-600 hover:bg-slate-50 transition-colors">Electrical Specs &amp; Pinout</button>
+                                        <button onclick="selectDocNode('rk3588', 'downloads')" data-node="rk3588-downloads" class="doc-node-btn w-full text-left px-2.5 py-1.5 rounded text-xs font-medium text-slate-600 hover:bg-slate-50 transition-colors">Datasheets &amp; TRM Downloads</button>
+                                        <button onclick="selectDocNode('rk3588', 'sdk')" data-node="rk3588-sdk" class="doc-node-btn w-full text-left px-2.5 py-1.5 rounded text-xs font-medium text-slate-600 hover:bg-slate-50 transition-colors">Linux / Android SDK &amp; DTS</button>
+                                    </div>
+                                </div>
+
+                                <!-- Tree Group: RK3576 -->
+                                <div class="border border-slate-200 rounded-lg overflow-hidden">
+                                    <button onclick="toggleDocTreeGroup('rk3576')" class="w-full flex items-center justify-between px-3 py-2.5 bg-[#F8FAFC] hover:bg-slate-100 text-xs font-mono font-bold text-[#0F172A] transition-colors">
+                                        <span class="flex items-center gap-2">
+                                            <span class="w-2 h-2 rounded-full bg-[#0284C7]"></span>
+                                            <span>RK3576 / RK3576J</span>
+                                        </span>
+                                        <svg id="chevron-rk3576" class="w-4 h-4 text-slate-500 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+                                    </button>
+                                    <div id="tree-items-rk3576" class="hidden p-1.5 bg-white space-y-0.5 border-t border-slate-100">
+                                        <button onclick="selectDocNode('rk3576', 'overview')" data-node="rk3576-overview" class="doc-node-btn w-full text-left px-2.5 py-1.5 rounded text-xs font-medium text-slate-600 hover:bg-slate-50 transition-colors">Overview &amp; Block Diagram</button>
+                                        <button onclick="selectDocNode('rk3576', 'specs')" data-node="rk3576-specs" class="doc-node-btn w-full text-left px-2.5 py-1.5 rounded text-xs font-medium text-slate-600 hover:bg-slate-50 transition-colors">Electrical Specs &amp; Pinout</button>
+                                        <button onclick="selectDocNode('rk3576', 'downloads')" data-node="rk3576-downloads" class="doc-node-btn w-full text-left px-2.5 py-1.5 rounded text-xs font-medium text-slate-600 hover:bg-slate-50 transition-colors">Datasheets &amp; TRM Downloads</button>
+                                        <button onclick="selectDocNode('rk3576', 'sdk')" data-node="rk3576-sdk" class="doc-node-btn w-full text-left px-2.5 py-1.5 rounded text-xs font-medium text-slate-600 hover:bg-slate-50 transition-colors">Linux / Android SDK &amp; DTS</button>
+                                    </div>
+                                </div>
+
+                                <!-- Tree Group: RK3568 -->
+                                <div class="border border-slate-200 rounded-lg overflow-hidden">
+                                    <button onclick="toggleDocTreeGroup('rk3568')" class="w-full flex items-center justify-between px-3 py-2.5 bg-[#F8FAFC] hover:bg-slate-100 text-xs font-mono font-bold text-[#0F172A] transition-colors">
+                                        <span class="flex items-center gap-2">
+                                            <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+                                            <span>RK3568 / RK3568J</span>
+                                        </span>
+                                        <svg id="chevron-rk3568" class="w-4 h-4 text-slate-500 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+                                    </button>
+                                    <div id="tree-items-rk3568" class="hidden p-1.5 bg-white space-y-0.5 border-t border-slate-100">
+                                        <button onclick="selectDocNode('rk3568', 'overview')" data-node="rk3568-overview" class="doc-node-btn w-full text-left px-2.5 py-1.5 rounded text-xs font-medium text-slate-600 hover:bg-slate-50 transition-colors">Overview &amp; Block Diagram</button>
+                                        <button onclick="selectDocNode('rk3568', 'specs')" data-node="rk3568-specs" class="doc-node-btn w-full text-left px-2.5 py-1.5 rounded text-xs font-medium text-slate-600 hover:bg-slate-50 transition-colors">Electrical Specs &amp; Pinout</button>
+                                        <button onclick="selectDocNode('rk3568', 'downloads')" data-node="rk3568-downloads" class="doc-node-btn w-full text-left px-2.5 py-1.5 rounded text-xs font-medium text-slate-600 hover:bg-slate-50 transition-colors">Datasheets &amp; TRM Downloads</button>
+                                        <button onclick="selectDocNode('rk3568', 'sdk')" data-node="rk3568-sdk" class="doc-node-btn w-full text-left px-2.5 py-1.5 rounded text-xs font-medium text-slate-600 hover:bg-slate-50 transition-colors">Linux / Android SDK &amp; DTS</button>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Supply Chain Longevity Card -->
+                            <div class="p-3.5 rounded-lg bg-[#F8FAFC] border border-[#E2E8F0] text-xs space-y-1.5">
+                                <div class="flex items-center justify-between font-mono text-[11px]">
+                                    <span class="text-slate-500">Silicon Status</span>
+                                    <span class="text-emerald-600 font-bold">● In Mass Production</span>
+                                </div>
+                                <div class="flex items-center justify-between font-mono text-[11px]">
+                                    <span class="text-slate-500">Longevity</span>
+                                    <span class="text-slate-700 font-semibold">Guaranteed thru 2034</span>
+                                </div>
+                            </div>
+                        </div>
+                    </aside>
+
+                    <!-- Center Content (SEO-Structured HTML Technical Documentation) -->
+                    <div class="flex-1 py-6 lg:px-8 max-w-3xl">
+                        <!-- SEO Breadcrumbs -->
+                        <nav aria-label="Breadcrumb" class="flex flex-wrap items-center gap-1.5 text-xs font-mono text-slate-500 mb-5">
+                            <button onclick="switchMainView('home')" class="hover:text-[#0F172A]">Home</button>
+                            <span>&gt;</span>
+                            <span>Docs</span>
+                            <span>&gt;</span>
+                            <span id="doc-breadcrumb-chip" class="text-[#0F172A] font-semibold">RK3588</span>
+                            <span>&gt;</span>
+                            <span id="doc-breadcrumb-sec" class="text-[#0284C7]">Datasheet &amp; Hardware Guide</span>
+                        </nav>
+
+                        <!-- Dynamic Documentation Content -->
+                        <article id="doc-content-area" class="space-y-8">
+                            <!-- Rendered via JS -->
+                        </article>
+                    </div>
+
+                    <!-- Right Sidebar (220px Sticky On-This-Page + FAE Lead Conversion Card) -->
+                    <aside class="w-full lg:w-[220px] shrink-0 border-t lg:border-t-0 lg:border-l border-[#E2E8F0] py-6 lg:pl-5">
+                        <div class="lg:sticky lg:top-20 space-y-6">
+                            <!-- On This Page -->
+                            <div>
+                                <div class="text-[11px] font-mono font-bold uppercase tracking-wider text-slate-400 mb-2.5">ON THIS PAGE</div>
+                                <ul class="space-y-2 text-xs text-slate-600 border-l-2 border-slate-200 pl-3">
+                                    <li><a href="#sec-overview" class="hover:text-[#0284C7] font-medium text-[#0F172A]">Architecture Overview</a></li>
+                                    <li><a href="#sec-specs" class="hover:text-[#0284C7]">Electrical &amp; SoC Specs</a></li>
+                                    <li><a href="#sec-downloads" class="hover:text-[#0284C7]">Datasheet &amp; TRM Files</a></li>
+                                    <li><a href="#sec-dts" class="hover:text-[#0284C7]">Linux DTS &amp; Pinmux</a></li>
+                                </ul>
+                            </div>
+
+                            <!-- High-Converting Shenzhen FAE Lead Card -->
+                            <div class="p-4 rounded-xl bg-[#0F172A] text-white space-y-3 shadow-md border border-slate-800">
+                                <div class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded bg-[#F97316]/20 text-[#F97316] font-mono text-[10px] font-bold">
+                                    <span>SHENZHEN FAE DESK</span>
+                                </div>
+                                <h4 id="doc-cta-title" class="text-sm font-bold leading-snug">
+                                    Evaluating RK3588 for a commercial product?
+                                </h4>
+                                <p class="text-xs text-slate-300 leading-relaxed">
+                                    Get a <strong>free schematic review</strong>, SOM evaluation kit quote, or custom carrier board feasibility check from our Shenzhen hardware engineers.
+                                </p>
+                                <button id="doc-cta-btn" onclick="openInquiryModal('RK3588')" class="w-full py-2.5 px-3 rounded-lg bg-[#F97316] hover:bg-[#EA580C] text-white text-xs font-semibold transition-colors shadow-xs">
+                                    Talk to an FAE
+                                </button>
+                                <div class="text-[10px] font-mono text-slate-400 text-center">
+                                    Avg. response &lt; 2 hrs (GMT+8)
+                                </div>
+                            </div>
+                        </div>
+                    </aside>
+
+                </div>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- ==================== GLOBAL SEO FOOTER ==================== -->
+    <footer class="bg-[#0F172A] text-slate-300 border-t border-slate-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 pb-8 border-b border-slate-800">
+                <div class="space-y-3">
+                    <div class="font-mono font-bold text-lg text-white">rockchip<span class="text-[#F97316]">.dev</span></div>
+                    <p class="text-xs text-slate-400 leading-relaxed">
+                        Shenzhen-based Rockchip hardware engineering and ODM manufacturing partner. Delivering custom System-on-Modules, carrier boards, Linux/Android BSPs, and turnkey PCBA production worldwide.
+                    </p>
+                    <div class="text-xs font-mono text-slate-400 pt-1 space-y-1">
+                        <div>📍 R&amp;D Center: Nanshan Hi-Tech Park, Shenzhen</div>
+                        <div>🏭 SMT Facility: Bao'an Smart Mfg Zone, Shenzhen</div>
+                    </div>
+                </div>
+
+                <div>
+                    <h4 class="text-xs font-mono font-bold uppercase tracking-wider text-white mb-3">Rockchip Silicon Docs</h4>
+                    <ul class="space-y-2 text-xs text-slate-400">
+                        <li><button onclick="openDocForChip('rk3588')" class="hover:text-white transition-colors">RK3588 / RK3588J Datasheet &amp; TRM</button></li>
+                        <li><button onclick="openDocForChip('rk3576')" class="hover:text-white transition-colors">RK3576 / RK3576J Edge AI SDK &amp; Specs</button></li>
+                        <li><button onclick="openDocForChip('rk3568')" class="hover:text-white transition-colors">RK3568 / RK3568J Industrial Hardware Guide</button></li>
+                        <li><button onclick="switchMainView('docs')" class="hover:text-white transition-colors">Linux Device Tree (DTS) &amp; Pinmux Library</button></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="text-xs font-mono font-bold uppercase tracking-wider text-white mb-3">Turnkey ODM Solutions</h4>
+                    <ul class="space-y-2 text-xs text-slate-400">
+                        <li><button onclick="navigateToSection('industry-solutions')" class="hover:text-white transition-colors">Edge AI Compute Boxes &amp; Local LLM</button></li>
+                        <li><button onclick="navigateToSection('industry-solutions')" class="hover:text-white transition-colors">Industrial HMI &amp; Energy Storage Gateways</button></li>
+                        <li><button onclick="navigateToSection('industry-solutions')" class="hover:text-white transition-colors">AMR Robotics &amp; Multi-Camera Vision</button></li>
+                        <li><button onclick="navigateToSection('industry-solutions')" class="hover:text-white transition-colors">8K Commercial Digital Signage Boards</button></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="text-xs font-mono font-bold uppercase tracking-wider text-white mb-3">Shenzhen Engineering Desk</h4>
+                    <ul class="space-y-2 text-xs text-slate-400 font-mono">
+                        <li>FAE Support: fae@rockchip.dev</li>
+                        <li>ODM Quotes: sales@rockchip.dev</li>
+                        <li>NDA &amp; BOM Review: 72-Hour SLA</li>
+                    </ul>
+                    <button onclick="openInquiryModal()" class="mt-4 px-4 py-2 rounded-lg bg-[#F97316] hover:bg-[#EA580C] text-white text-xs font-semibold transition-colors">
+                        Request Hardware Quote
+                    </button>
+                </div>
+            </div>
+
+            <div class="pt-6 flex flex-col sm:flex-row items-center justify-between text-xs text-slate-500 gap-2">
+                <div>© 2026 rockchip.dev — Shenzhen Rockchip ODM &amp; Custom Hardware Partner. All rights reserved.</div>
+                <div class="font-mono">Engineered in Shenzhen · Exported Globally</div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ==================== MODAL 1: CTRL+K COMMAND PALETTE SEARCH ==================== -->
+    <div id="search-modal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-start justify-center pt-16 sm:pt-24 px-4">
+        <div class="bg-white w-full max-w-xl rounded-xl border border-slate-300 shadow-2xl overflow-hidden fade-in" onclick="event.stopPropagation()">
+            <div class="flex items-center px-4 border-b border-slate-200">
+                <svg class="w-5 h-5 text-slate-400 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+                <input id="global-search-input" type="text" oninput="handleGlobalSearch(this.value)" placeholder="Search SoCs (RK3576), interfaces (PCIe 3.0), DTS snippets, or ODM services..." class="w-full px-3 py-4 text-sm text-[#0F172A] focus:outline-none">
+                <button onclick="closeSearchModal()" class="px-2 py-1 text-xs font-mono text-slate-400 hover:text-slate-700 bg-slate-100 rounded">ESC</button>
+            </div>
+            <div id="search-results-list" class="max-h-80 overflow-y-auto p-2 divide-y divide-slate-100">
+                <!-- Populated dynamically -->
+            </div>
+            <div class="bg-[#F8FAFC] px-4 py-2.5 border-t border-slate-200 flex items-center justify-between text-[11px] font-mono text-slate-500">
+                <span>Index: SoC Specs · Datasheets · DTS Code · Reference Designs</span>
+                <span>rockchip.dev</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== MODAL 2: B2B CUSTOM HARDWARE ODM INQUIRY / TRM UNLOCK ==================== -->
+    <div id="inquiry-modal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4">
+        <div class="bg-white w-full max-w-lg rounded-xl border border-slate-200 shadow-2xl overflow-hidden fade-in" onclick="event.stopPropagation()">
+            <div class="bg-[#0F172A] px-6 py-4 flex items-center justify-between">
+                <div>
+                    <span class="text-[10px] font-mono uppercase tracking-wider text-[#F97316] font-bold">SHENZHEN ODM &amp; FAE DESK</span>
+                    <h3 id="modal-title" class="text-base font-bold text-white mt-0.5">Request Custom Rockchip Hardware Quote</h3>
+                </div>
+                <button onclick="closeInquiryModal()" class="text-slate-400 hover:text-white p-1" aria-label="Close Modal">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+                </button>
+            </div>
+
+            <form id="inquiry-form" onsubmit="submitInquiryForm(event)" class="p-6 space-y-4">
+                <div id="modal-subtitle-box" class="hidden p-3 rounded-lg bg-sky-50 border border-sky-200 text-xs text-sky-900">
+                    Enter your work email and company details to immediately unlock the full Technical Reference Manual (TRM) and OrCAD reference schematic package.
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-700 mb-1">Target Rockchip SoC *</label>
+                        <select id="inquiry-chip" class="w-full px-3 py-2 rounded-lg border border-slate-300 text-xs font-mono focus:outline-none focus:border-[#0284C7]">
+                            <option value="RK3588">RK3588 / RK3588J (8K / 6T NPU)</option>
+                            <option value="RK3576">RK3576 / RK3576J (Edge AI / LLM)</option>
+                            <option value="RK3568">RK3568 / RK3568J (Industrial HMI)</option>
+                            <option value="RV1126">RV1126 / RV1106 (4K Vision ISP)</option>
+                            <option value="Custom ODM Carrier Board">Need FAE Silicon Selection</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-700 mb-1">Estimated Annual Volume (EAU) *</label>
+                        <select id="inquiry-eau" class="w-full px-3 py-2 rounded-lg border border-slate-300 text-xs font-mono focus:outline-none focus:border-[#0284C7]">
+                            <option value="Prototype / 100-500 pcs">Prototype / 100 – 500 units</option>
+                            <option value="500-2,000 pcs">500 – 2,000 units / yr</option>
+                            <option value="2,000-10,000 pcs">2,000 – 10,000 units / yr</option>
+                            <option value="10,000+ pcs">10,000+ units / yr (Volume ODM)</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-semibold text-slate-700 mb-1.5">Required Engineering Services *</label>
+                    <div class="grid grid-cols-2 gap-2 text-xs">
+                        <label class="flex items-center gap-2 p-2 rounded border border-slate-200 bg-[#F8FAFC] cursor-pointer">
+                            <input type="checkbox" checked class="accent-[#F97316] rounded">
+                            <span>SOM + Custom Carrier Board</span>
+                        </label>
+                        <label class="flex items-center gap-2 p-2 rounded border border-slate-200 bg-[#F8FAFC] cursor-pointer">
+                            <input type="checkbox" class="accent-[#F97316] rounded">
+                            <span>Chip-Down Single Board</span>
+                        </label>
+                        <label class="flex items-center gap-2 p-2 rounded border border-slate-200 bg-[#F8FAFC] cursor-pointer">
+                            <input type="checkbox" class="accent-[#F97316] rounded">
+                            <span>Linux / Android BSP Porting</span>
+                        </label>
+                        <label class="flex items-center gap-2 p-2 rounded border border-slate-200 bg-[#F8FAFC] cursor-pointer">
+                            <input type="checkbox" class="accent-[#F97316] rounded">
+                            <span>Turnkey SMT &amp; Box Build</span>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-700 mb-1">Full Name &amp; Role *</label>
+                        <input type="text" required placeholder="e.g. Alex Miller, VP Engineering" class="w-full px-3 py-2 rounded-lg border border-slate-300 text-xs focus:outline-none focus:border-[#0284C7]">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-700 mb-1">Work Email / Company *</label>
+                        <input type="email" required placeholder="alex@company.com" class="w-full px-3 py-2 rounded-lg border border-slate-300 text-xs focus:outline-none focus:border-[#0284C7]">
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-semibold text-slate-700 mb-1">Project Brief &amp; Key I/O Interfaces</label>
+                    <textarea rows="3" placeholder="Describe target interfaces (e.g., Dual GbE, 4x RS485, MIPI-CSI, wide temp -40°C~85°C, Ubuntu 22.04) and target timeline..." class="w-full px-3 py-2 rounded-lg border border-slate-300 text-xs focus:outline-none focus:border-[#0284C7]"></textarea>
+                </div>
+
+                <div class="pt-2 flex items-center justify-between gap-3">
+                    <span class="text-[11px] font-mono text-slate-400">Mutual NDA available upon request</span>
+                    <div class="flex items-center gap-2">
+                        <button type="button" onclick="closeInquiryModal()" class="px-3.5 py-2 rounded-lg border border-slate-300 text-xs font-semibold text-slate-600 hover:bg-slate-50">Cancel</button>
+                        <button type="submit" class="px-4 py-2 rounded-lg bg-[#F97316] hover:bg-[#EA580C] text-white text-xs font-semibold shadow-xs transition-colors">
+                            Submit to Shenzhen FAE
+                        </button>
+                    </div>
+                </div>
+            </form>
+
+            <!-- Submission Confirmation State -->
+            <div id="inquiry-success" class="hidden p-8 text-center space-y-4">
+                <div class="w-12 h-12 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center mx-auto">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg>
+                </div>
+                <h4 class="text-lg font-bold text-[#0F172A]">Engineering Inquiry Logged</h4>
+                <p class="text-xs text-slate-600 max-w-sm mx-auto leading-relaxed">
+                    Ticket ID: <span class="font-mono font-bold text-[#0284C7]">SZ-ODM-20261204</span>. A senior Rockchip hardware architect in Shenzhen will review your specs and respond within 2 business hours.
+                </p>
+                <div id="unlocked-download-box" class="hidden p-3 rounded-lg bg-[#F8FAFC] border border-slate-200 text-xs font-mono">
+                    <span class="text-emerald-600 font-bold">✓ Package Unlocked:</span>
+                    <button onclick="showToast('Downloading Full_TRM_&_Reference_Schematic.zip (48.6 MB)...')" class="underline text-[#0284C7] font-semibold ml-1">Download Full_TRM_&_Schematic.zip</button>
+                </div>
+                <button onclick="closeInquiryModal()" class="px-5 py-2 rounded-lg bg-[#0F172A] text-white text-xs font-semibold">Done</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== NON-BLOCKING TOAST NOTIFICATION ==================== -->
+    <div id="toast-box" class="hidden fixed bottom-6 right-6 z-50 bg-[#0F172A] text-white px-4 py-3 rounded-lg shadow-xl border border-slate-700 text-xs font-medium flex items-center gap-2.5 fade-in">
+        <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+        <span id="toast-text">Action completed</span>
+    </div>
+
+    <!-- ==================== CLIENT-SIDE INTERACTIVE LOGIC ==================== -->
+    <script>
+        // -------------------- 1. Application State --------------------
+        let currentView = 'home';
+        let currentDocChip = 'rk3588';
+        let currentDocSection = 'overview';
+
+        // -------------------- 2. Industry Solutions & SVG System Block Diagrams --------------------
+        const solutionsData = {
+            edge_ai: {
+                badge: 'REF BOARD: RK3588-EDGE-BOX-V3',
+                title: '16-Channel Video Analytics & Local LLM Edge Box',
+                pain: '<strong>Engineering Advantage:</strong> Replaces bulky, fan-cooled x86 IPCs with a sealed conduction-cooled aluminum chassis. The 6 TOPS NPU runs YOLOv8 object detection and quantized 7B LLMs concurrently under 15W TDP.',
+                rev: 'REV 3.2 | 8-Layer HDI PCB',
+                interfaces: [
+                    '✓ 2× 2.5GbE LAN',
+                    '✓ M.2 Key-M NVMe',
+                    '✓ 5G Module + Dual SIM',
+                    '✓ 4× Isolated RS485',
+                    '✓ HDMI 2.1 8K Out',
+                    '✓ DC 9~36V Wide Input'
+                ],
+                svg: `
+                <svg viewBox="0 0 640 310" class="w-full h-auto font-mono text-[11px]">
+                    <g stroke="#334155" stroke-width="2" fill="none">
+                        <path d="M165 75 H240"/><path d="M165 155 H240"/><path d="M165 235 H240"/>
+                        <path d="M400 75 H475"/><path d="M400 155 H475"/><path d="M400 235 H475"/>
+                    </g>
+                    <g stroke="#0284C7" stroke-width="1.5" stroke-dasharray="4 3" fill="none">
+                        <path d="M320 45 V95"/><path d="M320 215 V265"/>
+                    </g>
+
+                    <!-- Left Memory & Power -->
+                    <rect x="25" y="50" width="140" height="48" rx="6" fill="#1E293B" stroke="#475569"/>
+                        <text x="95" y="71" fill="#F8FAFC" text-anchor="middle" font-weight="bold">LPDDR4X / LPDDR5</text>
+                        <text x="95" y="87" fill="#94A3B8" text-anchor="middle" font-size="10">8GB / 16GB / 32GB</text>
+
+                    <rect x="25" y="130" width="140" height="48" rx="6" fill="#1E293B" stroke="#475569"/>
+                        <text x="95" y="151" fill="#F8FAFC" text-anchor="middle" font-weight="bold">eMMC 5.1 + NVMe</text>
+                        <text x="95" y="167" fill="#38BDF8" text-anchor="middle" font-size="10">PCIe 3.0 x4 High-Speed</text>
+
+                    <rect x="25" y="210" width="140" height="48" rx="6" fill="#1E293B" stroke="#F97316"/>
+                        <text x="95" y="231" fill="#F97316" text-anchor="middle" font-weight="bold">Dual RK806-1 PMIC</text>
+                        <text x="95" y="247" fill="#94A3B8" text-anchor="middle" font-size="10">DC 9~36V Surge-Protected</text>
+
+                    <!-- Center SoC -->
+                    <rect x="240" y="95" width="160" height="120" rx="10" fill="#1E3A8A" stroke="#38BDF8" stroke-width="2"/>
+                        <text x="320" y="128" fill="#FFFFFF" text-anchor="middle" font-size="15" font-weight="bold">RK3588 SoC</text>
+                        <text x="320" y="148" fill="#BAE6FD" text-anchor="middle" font-size="10">4×A76 + 4×A55 (8nm)</text>
+                        <rect x="260" y="162" width="120" height="22" rx="4" fill="#F97316"/>
+                        <text x="320" y="177" fill="#FFFFFF" text-anchor="middle" font-weight="bold" font-size="10">NPU 6.0 TOPS INT8</text>
+                        <text x="320" y="201" fill="#93C5FD" text-anchor="middle" font-size="9">8K VPU · 32-Ch 1080P Dec</text>
+
+                    <!-- Top & Bottom Peripherals -->
+                    <rect x="255" y="12" width="130" height="32" rx="5" fill="#0F172A" stroke="#475569"/>
+                        <text x="320" y="32" fill="#CBD5E1" text-anchor="middle" font-size="10">Hardware WDT / TPM 2.0</text>
+                    <rect x="255" y="266" width="130" height="32" rx="5" fill="#0F172A" stroke="#475569"/>
+                        <text x="320" y="286" fill="#CBD5E1" text-anchor="middle" font-size="10">Debug UART / USB-C OTG</text>
+
+                    <!-- Right External I/O -->
+                    <rect x="475" y="50" width="140" height="48" rx="6" fill="#1E293B" stroke="#475569"/>
+                        <text x="545" y="71" fill="#F8FAFC" text-anchor="middle" font-weight="bold">2× 2.5GbE Ethernet</text>
+                        <text x="545" y="87" fill="#34D399" text-anchor="middle" font-size="10">RTL8125BG + 6KV ESD</text>
+
+                    <rect x="475" y="130" width="140" height="48" rx="6" fill="#1E293B" stroke="#475569"/>
+                        <text x="545" y="151" fill="#F8FAFC" text-anchor="middle" font-weight="bold">M.2 B-Key 5G / LTE</text>
+                        <text x="545" y="167" fill="#94A3B8" text-anchor="middle" font-size="10">USB 3.1 + Wi-Fi 6E / BT5.2</text>
+
+                    <rect x="475" y="210" width="140" height="48" rx="6" fill="#1E293B" stroke="#475569"/>
+                        <text x="545" y="231" fill="#F8FAFC" text-anchor="middle" font-weight="bold">4× Isolated RS485</text>
+                        <text x="545" y="247" fill="#94A3B8" text-anchor="middle" font-size="10">HDMI 2.1 8K Local Out</text>
+                </svg>`
+            },
+            industrial_hmi: {
+                badge: 'REF BOARD: RK3568J-IND-HMI-V2',
+                title: 'Wide-Temp Industrial HMI & Energy Storage Gateway',
+                pain: '<strong>Engineering Advantage:</strong> Built for substations, BESS energy storage cabinets, and factory floors (-40°C to +85°C). Features industrial RK3568J silicon, 2500Vrms isolated fieldbuses, and supercapacitor power-loss protection.',
+                rev: 'REV 2.4 | -40°C~85°C Industrial Grade',
+                interfaces: [
+                    '✓ 2× 1000M Isolated LAN',
+                    '✓ 3× Isolated CAN 2.0B',
+                    '✓ 6× RS485 / 2× RS232',
+                    '✓ LVDS / eDP Panel Out',
+                    '✓ 8-Ch Opto-Isolated DI/DO',
+                    '✓ SuperCap Power Backup'
+                ],
+                svg: `
+                <svg viewBox="0 0 640 310" class="w-full h-auto font-mono text-[11px]">
+                    <g stroke="#334155" stroke-width="2" fill="none">
+                        <path d="M165 75 H240"/><path d="M165 155 H240"/><path d="M165 235 H240"/>
+                        <path d="M400 75 H475"/><path d="M400 155 H475"/><path d="M400 235 H475"/>
+                    </g>
+                    <rect x="25" y="50" width="140" height="48" rx="6" fill="#1E293B" stroke="#475569"/>
+                        <text x="95" y="71" fill="#F8FAFC" text-anchor="middle" font-weight="bold">Industrial LPDDR4</text>
+                        <text x="95" y="87" fill="#94A3B8" text-anchor="middle" font-size="10">2GB/4GB ECC (-40~85°C)</text>
+                    <rect x="25" y="130" width="140" height="48" rx="6" fill="#1E293B" stroke="#475569"/>
+                        <text x="95" y="151" fill="#F8FAFC" text-anchor="middle" font-weight="bold">Ind. eMMC + SPI NOR</text>
+                        <text x="95" y="167" fill="#38BDF8" text-anchor="middle" font-size="10">Dual-Bank Fail-Safe Boot</text>
+                    <rect x="25" y="210" width="140" height="48" rx="6" fill="#1E293B" stroke="#F97316"/>
+                        <text x="95" y="231" fill="#F97316" text-anchor="middle" font-weight="bold">Isolated PSU + SuperCap</text>
+                        <text x="95" y="247" fill="#94A3B8" text-anchor="middle" font-size="10">Graceful Power-Loss Save</text>
+
+                    <rect x="240" y="95" width="160" height="120" rx="10" fill="#064E3B" stroke="#34D399" stroke-width="2"/>
+                        <text x="320" y="128" fill="#FFFFFF" text-anchor="middle" font-size="15" font-weight="bold">RK3568J SoC</text>
+                        <text x="320" y="148" fill="#A7F3D0" text-anchor="middle" font-size="10">4×Cortex-A55 @1.8GHz</text>
+                        <rect x="260" y="162" width="120" height="22" rx="4" fill="#0284C7"/>
+                        <text x="320" y="177" fill="#FFFFFF" text-anchor="middle" font-weight="bold" font-size="10">Native 3×CAN / 10×UART</text>
+                        <text x="320" y="201" fill="#6EE7B7" text-anchor="middle" font-size="9">IEC 61000-4 Level-4 Surge</text>
+
+                    <rect x="475" y="50" width="140" height="48" rx="6" fill="#1E293B" stroke="#475569"/>
+                        <text x="545" y="71" fill="#F8FAFC" text-anchor="middle" font-weight="bold">Dual Industrial GbE</text>
+                        <text x="545" y="87" fill="#34D399" text-anchor="middle" font-size="10">PREEMPT_RT / EtherCAT</text>
+                    <rect x="475" y="130" width="140" height="48" rx="6" fill="#1E293B" stroke="#475569"/>
+                        <text x="545" y="151" fill="#F8FAFC" text-anchor="middle" font-weight="bold">3×CAN + 6×RS485</text>
+                        <text x="545" y="167" fill="#94A3B8" text-anchor="middle" font-size="10">2500Vrms Magnetic Isolation</text>
+                    <rect x="475" y="210" width="140" height="48" rx="6" fill="#1E293B" stroke="#475569"/>
+                        <text x="545" y="231" fill="#F8FAFC" text-anchor="middle" font-weight="bold">LVDS / eDP Touch HMI</text>
+                        <text x="545" y="247" fill="#94A3B8" text-anchor="middle" font-size="10">Glove &amp; Wet-Touch Tuned</text>
+                </svg>`
+            },
+            amr_robot: {
+                badge: 'REF BOARD: RK3576-AMR-CTRL-V1',
+                title: 'AMR Autonomous Robotics & Multi-Sensor Fusion Board',
+                pain: '<strong>Engineering Advantage:</strong> Unifies stereo VSLAM depth perception, 3D LiDAR SLAM, and real-time servo motor control on a compact 120×90mm carrier. Powered by RK3576 8nm silicon under 6.5W typical power.',
+                rev: 'REV 1.5 | Compact 120×90mm Form Factor',
+                interfaces: [
+                    '✓ 4× MIPI-CSI Cameras',
+                    '✓ 2× CAN-FD Servo Bus',
+                    '✓ GbE (3D LiDAR Port)',
+                    '✓ Hardware IMU Sync',
+                    '✓ 3× USB 3.2 (RGB-D)',
+                    '✓ 12~48V Battery Input'
+                ],
+                svg: `
+                <svg viewBox="0 0 640 310" class="w-full h-auto font-mono text-[11px]">
+                    <g stroke="#334155" stroke-width="2" fill="none">
+                        <path d="M165 75 H240"/><path d="M165 155 H240"/><path d="M165 235 H240"/>
+                        <path d="M400 75 H475"/><path d="M400 155 H475"/><path d="M400 235 H475"/>
+                    </g>
+                    <rect x="25" y="50" width="140" height="48" rx="6" fill="#1E293B" stroke="#475569"/>
+                        <text x="95" y="71" fill="#F8FAFC" text-anchor="middle" font-weight="bold">LPDDR5 64-bit</text>
+                        <text x="95" y="87" fill="#94A3B8" text-anchor="middle" font-size="10">8GB / 16GB High-Bandwidth</text>
+                    <rect x="25" y="130" width="140" height="48" rx="6" fill="#1E293B" stroke="#475569"/>
+                        <text x="95" y="151" fill="#F8FAFC" text-anchor="middle" font-weight="bold">6-Axis IMU + RTK GNSS</text>
+                        <text x="95" y="167" fill="#38BDF8" text-anchor="middle" font-size="10">Hardware Frame-Sync Pulse</text>
+                    <rect x="25" y="210" width="140" height="48" rx="6" fill="#1E293B" stroke="#F97316"/>
+                        <text x="95" y="231" fill="#F97316" text-anchor="middle" font-weight="bold">12V~48V Battery Rail</text>
+                        <text x="95" y="247" fill="#94A3B8" text-anchor="middle" font-size="10">Motor Load-Dump Protection</text>
+
+                    <rect x="240" y="95" width="160" height="120" rx="10" fill="#0C4A6E" stroke="#38BDF8" stroke-width="2"/>
+                        <text x="320" y="128" fill="#FFFFFF" text-anchor="middle" font-size="15" font-weight="bold">RK3576 SoC</text>
+                        <text x="320" y="148" fill="#BAE6FD" text-anchor="middle" font-size="10">4×A72 + 4×A53 (8nm)</text>
+                        <rect x="260" y="162" width="120" height="22" rx="4" fill="#F97316"/>
+                        <text x="320" y="177" fill="#FFFFFF" text-anchor="middle" font-weight="bold" font-size="10">ROS2 / VSLAM 6 TOPS</text>
+                        <text x="320" y="201" fill="#7DD3FC" text-anchor="middle" font-size="9">Typical Board Power &lt; 6.5W</text>
+
+                    <rect x="475" y="50" width="140" height="48" rx="6" fill="#1E293B" stroke="#475569"/>
+                        <text x="545" y="71" fill="#F8FAFC" text-anchor="middle" font-weight="bold">4× MIPI-CSI Vision</text>
+                        <text x="545" y="87" fill="#34D399" text-anchor="middle" font-size="10">Stereo Obstacle + Surround</text>
+                    <rect x="475" y="130" width="140" height="48" rx="6" fill="#1E293B" stroke="#475569"/>
+                        <text x="545" y="151" fill="#F8FAFC" text-anchor="middle" font-weight="bold">2× CAN-FD Drives</text>
+                        <text x="545" y="167" fill="#94A3B8" text-anchor="middle" font-size="10">Closed-Loop Wheel Servos</text>
+                    <rect x="475" y="210" width="140" height="48" rx="6" fill="#1E293B" stroke="#475569"/>
+                        <text x="545" y="231" fill="#F8FAFC" text-anchor="middle" font-weight="bold">GbE + 3×USB 3.2</text>
+                        <text x="545" y="247" fill="#94A3B8" text-anchor="middle" font-size="10">3D LiDAR + RealSense RGBD</text>
+                </svg>`
+            },
+            commercial_display: {
+                badge: 'REF BOARD: RK3588-DS-8K-V4',
+                title: '8K Digital Signage & Interactive Multi-Screen Controller',
+                pain: '<strong>Engineering Advantage:</strong> Ultra-low-profile 12mm board engineered for commercial video walls, interactive whiteboards, and retail kiosks. Features V-by-One 8K panel drive, HDMI 2.0 IN capture, and quad independent display outputs.',
+                rev: 'REV 4.0 | Ultra-Slim 12mm Profile',
+                interfaces: [
+                    '✓ V-by-One 8K@60Hz',
+                    '✓ HDMI 2.1 OUT + DP 1.4',
+                    '✓ HDMI 2.0 IN Capture',
+                    '✓ 2×15W Class-D Amp',
+                    '✓ Wi-Fi 6E + Gigabit LAN',
+                    '✓ Android 14 / Debian 12'
+                ],
+                svg: `
+                <svg viewBox="0 0 640 310" class="w-full h-auto font-mono text-[11px]">
+                    <g stroke="#334155" stroke-width="2" fill="none">
+                        <path d="M165 75 H240"/><path d="M165 155 H240"/><path d="M165 235 H240"/>
+                        <path d="M400 75 H475"/><path d="M400 155 H475"/><path d="M400 235 H475"/>
+                    </g>
+                    <rect x="25" y="50" width="140" height="48" rx="6" fill="#1E293B" stroke="#475569"/>
+                        <text x="95" y="71" fill="#F8FAFC" text-anchor="middle" font-weight="bold">LPDDR4X 64-bit</text>
+                        <text x="95" y="87" fill="#94A3B8" text-anchor="middle" font-size="10">4GB / 8GB / 16GB</text>
+                    <rect x="25" y="130" width="140" height="48" rx="6" fill="#1E293B" stroke="#475569"/>
+                        <text x="95" y="151" fill="#F8FAFC" text-anchor="middle" font-weight="bold">HDMI IN 4K@60Hz</text>
+                        <text x="95" y="167" fill="#38BDF8" text-anchor="middle" font-size="10">HDCP 2.3 Video Capture</text>
+                    <rect x="25" y="210" width="140" height="48" rx="6" fill="#1E293B" stroke="#F97316"/>
+                        <text x="95" y="231" fill="#F97316" text-anchor="middle" font-weight="bold">2×15W Audio Amp</text>
+                        <text x="95" y="247" fill="#94A3B8" text-anchor="middle" font-size="10">8-Mic Array Beamforming</text>
+
+                    <rect x="240" y="95" width="160" height="120" rx="10" fill="#312E81" stroke="#818CF8" stroke-width="2"/>
+                        <text x="320" y="128" fill="#FFFFFF" text-anchor="middle" font-size="15" font-weight="bold">RK3588 SoC</text>
+                        <text x="320" y="148" fill="#C7D2FE" text-anchor="middle" font-size="10">Mali-G610 MP4 GPU</text>
+                        <rect x="260" y="162" width="120" height="22" rx="4" fill="#0284C7"/>
+                        <text x="320" y="177" fill="#FFFFFF" text-anchor="middle" font-weight="bold" font-size="10">8K Decode / Quad-Display</text>
+                        <text x="320" y="201" fill="#A5B4FC" text-anchor="middle" font-size="9">Hardware Rotation &amp; Splicing</text>
+
+                    <rect x="475" y="50" width="140" height="48" rx="6" fill="#1E293B" stroke="#475569"/>
+                        <text x="545" y="71" fill="#F8FAFC" text-anchor="middle" font-weight="bold">V-by-One 16-Lane</text>
+                        <text x="545" y="87" fill="#34D399" text-anchor="middle" font-size="10">Direct 8K/4K Panel Drive</text>
+                    <rect x="475" y="130" width="140" height="48" rx="6" fill="#1E293B" stroke="#475569"/>
+                        <text x="545" y="151" fill="#F8FAFC" text-anchor="middle" font-weight="bold">HDMI 2.1 + Type-C DP</text>
+                        <text x="545" y="167" fill="#94A3B8" text-anchor="middle" font-size="10">Independent Multi-Screen</text>
+                    <rect x="475" y="210" width="140" height="48" rx="6" fill="#1E293B" stroke="#475569"/>
+                        <text x="545" y="231" fill="#F8FAFC" text-anchor="middle" font-weight="bold">IR / PCAP Multi-Touch</text>
+                        <text x="545" y="247" fill="#94A3B8" text-anchor="middle" font-size="10">Driverless 20-Point HID</text>
+                </svg>`
+            }
+        };
+
+        // -------------------- 3. English SEO Docs & Datasheet Knowledge Base --------------------
+        const docsDatabase = {
+            rk3588: {
+                name: 'RK3588 / RK3588J',
+                revBadge: 'Rev 1.4',
+                updatedBadge: 'Updated Dec 2026',
+                tagline: 'Flagship Octa-Core 8nm 8K AIoT Processor — Technical Reference & Hardware Guide',
+                summary: 'The Rockchip RK3588 is a low-power, high-performance 8nm LP processor integrating a quad-core ARM Cortex-A76 and quad-core Cortex-A55 CPU complex, an ARM Mali-G610 MP4 GPU, and a 6.0 TOPS tri-core NPU. It supports 8K@60fps H.265/VP9 video decoding, 8K@30fps encoding, PCIe 3.0 x4, and quad independent displays. The industrial RK3588J variant is qualified for -40°C to +85°C continuous operation.',
+                specs: [
+                    ['CPU Architecture', '4× ARM Cortex-A76 (up to 2.4GHz) + 4× ARM Cortex-A55 (up to 1.8GHz)'],
+                    ['GPU Subsystem', 'ARM Mali-G610 MP4 (OpenGL ES 1.1/2.0/3.2, OpenCL 2.2, Vulkan 1.2)'],
+                    ['NPU Accelerator', '6.0 TOPS Tri-Core NPU supporting INT4 / INT8 / INT16 / FP16 mixed quantization'],
+                    ['Memory Interface', '64-bit LPDDR4 / LPDDR4X / LPDDR5 (4×16-bit channels, up to 32GB)'],
+                    ['Video Codec (VPU)', '8K@60fps H.265/AVS2/VP9 Decoder; 8K@30fps H.265/H.264 Encoder'],
+                    ['Display Engine', '2× HDMI 2.1 (8K@60Hz) + 2× DP 1.4 + 2× MIPI-DSI (Quad Independent Displays)'],
+                    ['High-Speed I/O', 'PCIe 3.0 (1×4Lanes or 4×1Lane), 3× PCIe 2.1 / SATA 3.0, 2× USB 3.1 Gen1'],
+                    ['Package & Temp', 'FCBGA 1088-pin (23mm × 23mm, 0.65mm pitch); RK3588J Industrial -40°C ~ +85°C']
+                ],
+                downloads: [
+                    { title: 'RK3588_Datasheet_Brief_v1.4.pdf (Electrical & Pinout Summary)', ver: 'Rev 1.4', date: 'Dec 2026', size: '4.2 MB', locked: false },
+                    { title: 'RK3588J_Industrial_Thermal_&_Power_Tree_Guide.pdf', ver: 'Rev 1.3', date: 'Nov 2026', size: '3.1 MB', locked: false },
+                    { title: 'RK3588_Full_TRM_&_Reference_Schematic.zip (Part 1 & 2 Registers + OrCAD DSN)', ver: 'Rev 1.4', date: 'Dec 2026', size: '48.6 MB', locked: true },
+                    { title: 'RK3588_Carrier_Board_PCB_Layout_&_Impedance_Checklist.zip', ver: 'Rev 3.0', date: 'Nov 2026', size: '24.8 MB', locked: true }
+                ],
+                sdkInfo: 'Official support for Linux Kernel 5.10 / 6.1 LTS (Buildroot, Debian 12, Ubuntu 22.04) and Android 12 / 13 / 14. Includes RKNN-Toolkit2 v2.3.0 for zero-copy ONNX, PyTorch, and TensorFlow quantization onto the 6 TOPS NPU.',
+                dtsFilename: 'rk3588-rockchip-dev-carrier.dts',
+                dtsCode: `// RK3588 PCIe 3.0 x4 NVMe SSD & Dual 2.5GbE RGMII Device Tree Configuration
+&pcie30phy {
+    rockchip,pcie30-phymode = <PHY_MODE_PCIE_AGGREGATION>; // Aggregate 4 lanes as 1x4
+    status = "okay";
+};
+
+&pcie3x4 {
+    reset-gpios = <&gpio4 RK_PB6 GPIO_ACTIVE_HIGH>;
+    vpcie3v3-supply = <&vcc3v3_pcie30>;
+    max-link-speed = <3>; // Force PCIe Gen3 (8.0 GT/s) link negotiation
+    status = "okay";
+};
+
+// GMAC0 Industrial Gigabit Ethernet RGMII Delay Calibration
+&gmac0 {
+    phy-mode = "rgmii-rxid";
+    clock_in_out = "output";
+    snps,reset-gpio = <&gpio4 RK_PB3 GPIO_ACTIVE_LOW>;
+    snps,reset-delays-us = <0 20000 100000>;
+    tx_delay = <0x43>;
+    status = "okay";
+};`
+            },
+            rk3576: {
+                name: 'RK3576 / RK3576J',
+                revBadge: 'Rev 1.2',
+                updatedBadge: 'Updated Dec 2026',
+                tagline: 'High-Efficiency 8nm Edge AI & Next-Gen Industrial SoC — Technical Reference',
+                summary: 'Built on an advanced 8nm LP process, the Rockchip RK3576 combines 4× Cortex-A72 and 4× Cortex-A53 cores with a Transformer-optimized 6.0 TOPS NPU and LPDDR5 memory controller. Designed for commercial Edge LLM inference, AMR robotics, and multi-display terminals requiring flagship AI throughput at an optimized BOM cost.',
+                specs: [
+                    ['CPU Architecture', '4× ARM Cortex-A72 (up to 2.2GHz) + 4× ARM Cortex-A53 (up to 1.8GHz)'],
+                    ['GPU Subsystem', 'ARM Mali-G52 MC3 (OpenGL ES 3.2, OpenCL 2.0, Vulkan 1.1)'],
+                    ['NPU Accelerator', '6.0 TOPS NPU with hardware W4A16/W8A16 quantization & Transformer acceleration'],
+                    ['Memory Interface', '32-bit LPDDR4 / LPDDR4X / LPDDR5 (up to 16GB)'],
+                    ['Video Codec (VPU)', '8K@30fps or 4K@120fps H.265/VP9/AV1 Decoder; 4K@60fps Encoder'],
+                    ['Display Engine', 'HDMI 2.1 / eDP 1.3 + DP 1.4 + MIPI-DSI (Triple Independent Displays)'],
+                    ['High-Speed I/O', '2× 1000M GMAC, 2× PCIe 2.1 / SATA 3.0, 2× USB 3.2 Gen1, 2× CAN-FD'],
+                    ['Package & Temp', 'FCBGA 698-pin (18.6mm × 18.6mm, 0.65mm pitch); RK3576J Industrial -40°C ~ +85°C']
+                ],
+                downloads: [
+                    { title: 'RK3576_Datasheet_Brief_v1.2.pdf (Pinout & Electrical Specs)', ver: 'Rev 1.2', date: 'Dec 2026', size: '3.8 MB', locked: false },
+                    { title: 'RK3576_Edge_LLM_Benchmark_Qwen2.5_Llama3.pdf', ver: 'Rev 1.0', date: 'Nov 2026', size: '2.4 MB', locked: false },
+                    { title: 'RK3576_Full_TRM_&_Reference_Schematic.zip (Registers + OrCAD DSN)', ver: 'Rev 1.2', date: 'Dec 2026', size: '41.2 MB', locked: true },
+                    { title: 'RK3576_SOM_&_Carrier_Board_Design_Package.zip', ver: 'Rev 1.2', date: 'Nov 2026', size: '19.5 MB', locked: true }
+                ],
+                sdkInfo: 'Native Linux Kernel 6.1 LTS and Android 14 BSP support. Integrated with RKLLM-Toolkit for deploying 1.5B to 7B parameter Large Language Models and Vision-Language Models directly on the 6 TOPS NPU.',
+                dtsFilename: 'rk3576-industrial-amr.dts',
+                dtsCode: `// RK3576 Dual CAN-FD (5Mbps) & Dedicated NPU Power Rail Configuration
+&can0 {
+    assigned-clocks = <&cru CLK_CAN0>;
+    assigned-clock-rates = <200000000>; // 200MHz clock source for 5Mbps CAN-FD
+    pinctrl-names = "default";
+    pinctrl-0 = <&can0m1_pins>;
+    status = "okay";
+};
+
+&rknpu {
+    rknpu-supply = <&vdd_npu_s0>;
+    mem-supply = <&vdd_npu_s0>;
+    status = "okay";
+};`
+            },
+            rk3568: {
+                name: 'RK3568 / RK3568J',
+                revBadge: 'Rev 1.5',
+                updatedBadge: 'Updated Nov 2026',
+                tagline: 'Quad-Core 22nm Industrial Control, HMI & IoT Gateway Reference Guide',
+                summary: 'The Rockchip RK3568 is an industrial-grade quad-core Cortex-A55 processor featuring a 1.0 TOPS NPU, ECC memory support, dual Gigabit Ethernet MACs, 3× CAN 2.0B controllers, and 10× UARTs. Proven across thousands of industrial HMI, energy storage PLC, and rail transit deployments worldwide.',
+                specs: [
+                    ['CPU Architecture', '4× ARM Cortex-A55 @ 2.0GHz (Industrial RK3568J @ 1.8GHz)'],
+                    ['GPU Subsystem', 'ARM Mali-G52 2EE (OpenGL ES 3.2, Vulkan 1.1)'],
+                    ['NPU Accelerator', '1.0 TOPS INT8/INT16 NPU for lightweight vision & keyword spotting'],
+                    ['Memory Interface', '32-bit DDR4 / LPDDR4 / LPDDR4X with Inline ECC support'],
+                    ['Video Codec (VPU)', '4K@60fps H.265/H.264/VP9 Decoder; 1080P@60fps Encoder'],
+                    ['Display Engine', 'HDMI 2.0 + eDP 1.3 + Dual-Channel LVDS + RGB (Triple Display)'],
+                    ['Industrial Buses', '2× 1000M GMAC, 3× CAN 2.0B, 10× UART, 3× SATA 3.0 / PCIe 3.0'],
+                    ['Package & Temp', 'FCBGA 636-pin (19mm × 19mm, 0.65mm pitch); RK3568J Industrial -40°C ~ +85°C']
+                ],
+                downloads: [
+                    { title: 'RK3568_RK3568J_Datasheet_Brief_v1.5.pdf', ver: 'Rev 1.5', date: 'Oct 2026', size: '5.1 MB', locked: false },
+                    { title: 'RK3568J_Industrial_EMC_&_ESD_Layout_Guidelines.pdf', ver: 'Rev 2.1', date: 'Nov 2026', size: '1.9 MB', locked: false },
+                    { title: 'RK3568_Full_TRM_&_Reference_Schematic.zip (Complete Registers + DSN)', ver: 'Rev 1.5', date: 'Nov 2026', size: '36.4 MB', locked: true },
+                    { title: 'RK3568_Industrial_HMI_Carrier_Gerber_&_BOM.zip', ver: 'Rev 2.4', date: 'Oct 2026', size: '21.0 MB', locked: true }
+                ],
+                sdkInfo: 'Production-hardened Linux Kernel 4.19 / 5.10 / 6.1 LTS (including Xenomai and PREEMPT_RT real-time patches for sub-50μs EtherCAT cycle jitter) plus Android 11 / 12 SDKs.',
+                dtsFilename: 'rk3568j-industrial-hmi.dts',
+                dtsCode: `// RK3568J Dual-Channel LVDS Industrial Panel & 40KHz Flicker-Free PWM Backlight
+&lvds {
+    status = "okay";
+    ports {
+        port@1 {
+            reg = <1>;
+            lvds_out_panel: endpoint {
+                remote-endpoint = <&panel_in_lvds>;
+            };
+        };
+    };
+};
+
+&backlight {
+    pwms = <&pwm4 0 25000 0>; // 40KHz PWM prevents industrial camera scanline flicker
+    brightness-levels = <0 4 8 16 32 64 128 255>;
+    default-brightness-level = <200>;
+    status = "okay";
+};`
+            }
+        };
+
+        // -------------------- 4. Multi-View Switching & Navigation --------------------
+        function switchMainView(viewName) {
+            currentView = viewName;
+            const homeView = document.getElementById('view-home');
+            const docsView = document.getElementById('view-docs');
+
+            if (viewName === 'home') {
+                homeView.classList.remove('hidden');
+                docsView.classList.add('hidden');
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            } else if (viewName === 'docs') {
+                homeView.classList.add('hidden');
+                docsView.classList.remove('hidden');
+                renderDocView();
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            }
+
+            // Update active header nav styling
+            document.querySelectorAll('.nav-link').forEach(btn => {
+                const target = btn.getAttribute('data-nav');
+                if ((viewName === 'home' && target === 'home') || (viewName === 'docs' && target === 'docs')) {
+                    btn.classList.add('bg-slate-100', 'text-[#0F172A]', 'font-semibold');
+                    btn.classList.remove('text-slate-600', 'font-medium');
+                } else {
+                    btn.classList.remove('bg-slate-100', 'text-[#0F172A]', 'font-semibold');
+                    btn.classList.add('text-slate-600', 'font-medium');
+                }
+            });
+        }
+
+        function navigateToSection(sectionId) {
+            if (currentView !== 'home') {
+                switchMainView('home');
+                setTimeout(() => {
+                    const el = document.getElementById(sectionId);
+                    if (el) el.scrollIntoView({ behavior: 'smooth' });
+                }, 80);
+            } else {
+                const el = document.getElementById(sectionId);
+                if (el) el.scrollIntoView({ behavior: 'smooth' });
+            }
+        }
+
+        function toggleMobileMenu() {
+            document.getElementById('mobile-menu').classList.toggle('hidden');
+        }
+
+        function openDocForChip(chipKey) {
+            currentDocChip = chipKey;
+            currentDocSection = 'overview';
+            expandOnlyTreeGroup(chipKey);
+            switchMainView('docs');
+        }
+
+        // -------------------- 5. Interactive Rockchip SoC Selector Logic --------------------
+        function updateSocRecommendation() {
+            const checkboxes = document.querySelectorAll('#selector-criteria input[type="checkbox"]');
+            const selected = [];
+            checkboxes.forEach(cb => {
+                const label = cb.closest('.selector-option');
+                if (cb.checked) {
+                    selected.push(cb.value);
+                    label.classList.add('border-orange-500', 'bg-orange-50/40');
+                    label.classList.remove('border-slate-200');
+                } else {
+                    label.classList.remove('border-orange-500', 'bg-orange-50/40');
+                    label.classList.add('border-slate-200');
+                }
+            });
+
+            let rec = {
+                key: 'rk3576',
+                name: 'Rockchip RK3576',
+                process: '8nm LP',
+                npu: '6.0 TOPS NPU',
+                desc: '4×Cortex-A72 + 4×Cortex-A53 octa-core with LPDDR5 support. Delivers 6 TOPS Transformer-ready AI acceleration at ~30% lower BOM cost than flagship platforms.',
+                chipArg: 'RK3576'
+            };
+
+            if (selected.includes('8k_multi_display')) {
+                rec = {
+                    key: 'rk3588',
+                    name: 'Rockchip RK3588',
+                    process: '8nm LP',
+                    npu: '6.0 TOPS + 8K VPU',
+                    desc: 'Flagship 4×A76 + 4×A55 octa-core SoC supporting 8K@60fps codec, quad independent displays, and PCIe 3.0 x4 expansion for demanding vision & display systems.',
+                    chipArg: 'RK3588'
+                };
+            } else if (selected.includes('cost_optimized_hmi') && !selected.includes('high_npu')) {
+                rec = {
+                    key: 'rk3568',
+                    name: 'Rockchip RK3568',
+                    process: '22nm',
+                    npu: '1.0 TOPS + LVDS/eDP',
+                    desc: 'Cost-optimized quad Cortex-A55 SoC with dual-channel LVDS, eDP, HDMI 2.0, and rich UART/CAN peripherals—ideal for commercial & industrial HMI panels.',
+                    chipArg: 'RK3568'
+                };
+            } else if (selected.includes('industrial_wide_temp') && !selected.includes('high_npu')) {
+                rec = {
+                    key: 'rk3568',
+                    name: 'Rockchip RK3568J',
+                    process: '22nm Industrial',
+                    npu: '1.0 TOPS + 3×CAN',
+                    desc: 'Qualified for -40°C to +85°C harsh environments with native ECC memory, dual GbE, 3× CAN 2.0B, and 10× UART for energy gateways and PLCs.',
+                    chipArg: 'RK3568'
+                };
+            }
+
+            document.getElementById('rec-name').textContent = rec.name;
+            document.getElementById('rec-process').textContent = rec.process;
+            document.getElementById('rec-npu').textContent = rec.npu;
+            document.getElementById('rec-desc').textContent = rec.desc;
+            document.getElementById('rec-doc-btn').setAttribute('onclick', `openDocForChip('${rec.key}')`);
+            document.getElementById('rec-custom-btn').setAttribute('onclick', `openInquiryModal('${rec.chipArg}')`);
+        }
+
+        // -------------------- 6. Industry Solutions Tab Switcher --------------------
+        function selectSolutionTab(solKey) {
+            const data = solutionsData[solKey];
+            if (!data) return;
+
+            document.querySelectorAll('.sol-tab').forEach(btn => {
+                if (btn.getAttribute('data-sol') === solKey) {
+                    btn.className = 'sol-tab px-4 py-2.5 rounded-lg text-xs sm:text-sm font-semibold bg-[#0F172A] text-white shadow-xs transition-all';
+                } else {
+                    btn.className = 'sol-tab px-4 py-2.5 rounded-lg text-xs sm:text-sm font-semibold bg-white text-slate-700 border border-[#E2E8F0] hover:bg-slate-50 transition-all';
+                }
+            });
+
+            document.getElementById('sol-chip-badge').textContent = data.badge;
+            document.getElementById('sol-title').textContent = data.title;
+            document.getElementById('sol-pain').innerHTML = data.pain;
+            document.getElementById('sol-diagram-rev').textContent = data.rev;
+            document.getElementById('sol-interfaces').innerHTML = data.interfaces
+                .map(item => `<div class="p-2 rounded bg-[#F8FAFC] border border-slate-200 text-slate-700">${item}</div>`)
+                .join('');
+            document.getElementById('sol-svg-container').innerHTML = data.svg;
+        }
+
+        // -------------------- 7. 3-Column Docs Center Tree & Content Rendering --------------------
+        function toggleDocTreeGroup(chipKey) {
+            const listEl = document.getElementById(`tree-items-${chipKey}`);
+            const chevEl = document.getElementById(`chevron-${chipKey}`);
+            const isHidden = listEl.classList.contains('hidden');
+            if (isHidden) {
+                listEl.classList.remove('hidden');
+                chevEl.classList.add('rotate-90');
+            } else {
+                listEl.classList.add('hidden');
+                chevEl.classList.remove('rotate-90');
+            }
+        }
+
+        function expandOnlyTreeGroup(chipKey) {
+            ['rk3588', 'rk3576', 'rk3568'].forEach(key => {
+                const listEl = document.getElementById(`tree-items-${key}`);
+                const chevEl = document.getElementById(`chevron-${key}`);
+                if (key === chipKey) {
+                    listEl.classList.remove('hidden');
+                    chevEl.classList.add('rotate-90');
+                } else {
+                    listEl.classList.add('hidden');
+                    chevEl.classList.remove('rotate-90');
+                }
+            });
+        }
+
+        function selectDocNode(chipKey, secKey) {
+            currentDocChip = chipKey;
+            currentDocSection = secKey;
+            renderDocView();
+        }
+
+        function renderDocView() {
+            const chipData = docsDatabase[currentDocChip];
+            if (!chipData) return;
+
+            // Highlight active tree node
+            document.querySelectorAll('.doc-node-btn').forEach(btn => {
+                const nodeId = btn.getAttribute('data-node');
+                if (nodeId === `${currentDocChip}-${currentDocSection}`) {
+                    btn.className = 'doc-node-btn w-full text-left px-2.5 py-1.5 rounded text-xs font-semibold bg-sky-50 text-[#0284C7] transition-colors';
+                } else {
+                    btn.className = 'doc-node-btn w-full text-left px-2.5 py-1.5 rounded text-xs font-medium text-slate-600 hover:bg-slate-50 transition-colors';
+                }
+            });
+
+            const secTitles = {
+                overview: 'Datasheet & Hardware Guide',
+                specs: 'Electrical Specs & Pinout',
+                downloads: 'Datasheets & TRM Downloads',
+                sdk: 'Linux / Android SDK & DTS'
+            };
+
+            // Update Breadcrumbs & Right FAE Lead Card
+            document.getElementById('doc-breadcrumb-chip').textContent = currentDocChip.toUpperCase();
+            document.getElementById('doc-breadcrumb-sec').textContent = secTitles[currentDocSection];
+            document.getElementById('doc-cta-title').textContent = `Evaluating ${currentDocChip.toUpperCase()} for a commercial product?`;
+            document.getElementById('doc-cta-btn').setAttribute('onclick', `openInquiryModal('${currentDocChip.toUpperCase()}')`);
+
+            // Build Spec Table Rows (with click-to-copy row support)
+            const specRowsHtml = chipData.specs.map(([key, val]) => `
+                <tr onclick="copyTextValue('${key}: ${val}')" title="Click to copy spec row" class="cursor-pointer border-b border-slate-200 hover:bg-sky-50/50 transition-colors">
+                    <th class="py-3 px-4 text-left font-semibold text-slate-700 bg-[#F8FAFC] w-1/3 border-r border-slate-200">${key}</th>
+                    <td class="py-3 px-4 font-mono text-slate-800">${val}</td>
+                </tr>
+            `).join('');
+
+            // Build Tiered Download Cards
+            const downloadsHtml = chipData.downloads.map(file => `
+                <div class="p-4 rounded-xl border border-[#E2E8F0] hover:border-slate-300 bg-[#F8FAFC] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                    <div class="space-y-1">
+                        <div class="flex flex-wrap items-center gap-2">
+                            <span class="px-1.5 py-0.5 rounded text-[10px] font-mono font-bold ${file.locked ? 'bg-amber-100 text-amber-800' : 'bg-emerald-100 text-emerald-800'}">
+                                ${file.locked ? 'GATED ENGINEERING PACK' : 'PUBLIC PDF'}
+                            </span>
+                            <span class="font-mono text-xs text-slate-500">${file.ver} · ${file.date} · ${file.size}</span>
+                        </div>
+                        <div class="text-sm font-bold text-[#0F172A] font-mono">${file.title}</div>
+                    </div>
+                    <button onclick="${file.locked ? `openInquiryModal('${currentDocChip.toUpperCase()}', true)` : `showToast('Downloading ${file.title}...')`}" 
+                        class="shrink-0 px-3.5 py-2 rounded-lg text-xs font-semibold transition-colors flex items-center justify-center gap-1.5 ${file.locked ? 'bg-[#0F172A] hover:bg-slate-800 text-white' : 'bg-white hover:bg-slate-100 text-[#0284C7] border border-slate-300'}">
+                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
+                        <span>${file.locked ? 'Unlock Full Pack' : 'Download PDF'}</span>
+                    </button>
+                </div>
+            `).join('');
+
+            // Render Complete SEO-Structured Article
+            const contentHtml = `
+                <div id="sec-overview" class="pb-6 border-b border-slate-200">
+                    <div class="flex flex-wrap items-center gap-2 mb-3">
+                        <span class="px-2 py-0.5 rounded bg-slate-100 text-slate-700 font-mono text-xs font-semibold">${chipData.revBadge}</span>
+                        <span class="px-2 py-0.5 rounded bg-sky-50 text-[#0284C7] border border-sky-200 font-mono text-xs font-semibold">${chipData.updatedBadge}</span>
+                        <span class="px-2 py-0.5 rounded bg-emerald-50 text-emerald-700 border border-emerald-200 font-mono text-xs font-semibold">✓ Verified by Shenzhen FAE</span>
+                    </div>
+                    <h1 class="text-2xl sm:text-3xl font-extrabold text-[#0F172A] font-mono">${chipData.name}</h1>
+                    <p class="text-sm font-medium text-[#0284C7] mt-1">${chipData.tagline}</p>
+                    <p class="text-sm text-slate-600 leading-relaxed mt-4">${chipData.summary}</p>
+                </div>
+
+                <section id="sec-specs" class="space-y-3 pt-2">
+                    <div class="flex items-center justify-between">
+                        <h2 class="text-lg font-bold text-[#0F172A]">Hardware &amp; Electrical Specifications</h2>
+                        <span class="text-[11px] font-mono text-slate-400">Click any row to copy</span>
+                    </div>
+                    <div class="overflow-x-auto rounded-xl border border-slate-200">
+                        <table class="w-full text-xs border-collapse">
+                            <tbody>
+                                ${specRowsHtml}
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+
+                <section id="sec-downloads" class="space-y-3 pt-4">
+                    <div class="flex items-center justify-between">
+                        <h2 class="text-lg font-bold text-[#0F172A]">Datasheets, TRM &amp; Reference Schematics</h2>
+                        <span class="text-[11px] font-mono text-slate-400">Direct Shenzhen FAE Repository</span>
+                    </div>
+                    <div class="space-y-3">
+                        ${downloadsHtml}
+                    </div>
+                </section>
+
+                <section id="sec-dts" class="space-y-3 pt-4">
+                    <div class="flex items-center justify-between">
+                        <h2 class="text-lg font-bold text-[#0F172A]">Linux / Android SDK &amp; Device Tree (DTS)</h2>
+                        <span class="text-[11px] font-mono text-slate-500">${chipData.dtsFilename}</span>
+                    </div>
+                    <div class="p-4 rounded-xl bg-sky-50/60 border border-sky-200/80 text-xs text-slate-700 leading-relaxed">
+                        ${chipData.sdkInfo}
+                    </div>
+                    <div class="rounded-xl bg-[#0F172A] border border-slate-800 overflow-hidden">
+                        <div class="flex items-center justify-between px-4 py-2.5 bg-slate-900 border-b border-slate-800">
+                            <span class="font-mono text-xs text-slate-400">${chipData.dtsFilename}</span>
+                            <button onclick="copyDtsCode()" class="px-2.5 py-1 rounded bg-slate-800 hover:bg-slate-700 text-xs font-mono text-slate-200 transition-colors flex items-center gap-1.5">
+                                <svg class="w-3.5 h-3.5 text-[#F97316]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/></svg>
+                                <span>Copy Code</span>
+                            </button>
+                        </div>
+                        <pre id="dts-code-block" class="p-4 text-xs font-mono text-slate-200 overflow-x-auto leading-relaxed"><code>${escapeHtml(chipData.dtsCode)}</code></pre>
+                    </div>
+                </section>
+            `;
+
+            document.getElementById('doc-content-area').innerHTML = contentHtml;
+
+            const anchorMap = {
+                overview: 'sec-overview',
+                specs: 'sec-specs',
+                downloads: 'sec-downloads',
+                sdk: 'sec-dts'
+            };
+            const targetEl = document.getElementById(anchorMap[currentDocSection]);
+            if (targetEl && currentDocSection !== 'overview') {
+                targetEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }
+        }
+
+        function escapeHtml(str) {
+            return str.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+        }
+
+        function copyTextValue(text) {
+            const textarea = document.createElement('textarea');
+            textarea.value = text;
+            document.body.appendChild(textarea);
+            textarea.select();
+            document.execCommand('copy');
+            document.body.removeChild(textarea);
+            showToast('Specification copied to clipboard');
+        }
+
+        function copyDtsCode() {
+            const codeText = document.getElementById('dts-code-block').innerText;
+            copyTextValue(codeText);
+            showToast('Device Tree (DTS) snippet copied to clipboard');
+        }
+
+        // -------------------- 8. Ctrl+K Command Palette Search --------------------
+        const searchIndex = [
+            { type: 'SoC Docs', title: 'RK3588 / RK3588J Flagship 8K Datasheet, TRM & SDK', desc: '8nm | 4×A76+4×A55 | 6 TOPS NPU | PCIe 3.0 x4 | Quad Display', action: () => openDocForChip('rk3588') },
+            { type: 'SoC Docs', title: 'RK3576 / RK3576J High-Efficiency Edge AI & LLM Specs', desc: '8nm | 4×A72+4×A53 | 6 TOPS Transformer NPU | LPDDR5', action: () => openDocForChip('rk3576') },
+            { type: 'SoC Docs', title: 'RK3568 / RK3568J Industrial -40°C~85°C Hardware Guide', desc: '22nm | ECC Memory | 3×CAN 2.0B | 10×UART | Dual GbE', action: () => openDocForChip('rk3568') },
+            { type: 'DTS Code', title: 'RK3588 PCIe 3.0 x4 NVMe & Dual 2.5GbE RGMII Device Tree', desc: 'rk3588-rockchip-dev-carrier.dts pinmux & clock config', action: () => { expandOnlyTreeGroup('rk3588'); selectDocNode('rk3588', 'sdk'); switchMainView('docs'); } },
+            { type: 'Solution', title: 'AMR Robotics & Multi-Sensor Fusion Reference Board', desc: 'RK3576 | 4×MIPI-CSI | 2×CAN-FD | ROS2 Humble (<6.5W)', action: () => { navigateToSection('industry-solutions'); selectSolutionTab('amr_robot'); } },
+            { type: 'Solution', title: 'Wide-Temp Industrial HMI & Energy Storage Gateway', desc: 'RK3568J | 2500Vrms Isolated RS485/CAN | SuperCap Backup', action: () => { navigateToSection('industry-solutions'); selectSolutionTab('industrial_hmi'); } },
+            { type: 'ODM Quote', title: 'Request Custom Carrier Board Quote / Free Schematic Review', desc: '72-hour engineering SLA from our Shenzhen Nanshan FAE team', action: () => openInquiryModal() }
+        ];
+
+        function openSearchModal() {
+            document.getElementById('search-modal').classList.remove('hidden');
+            const input = document.getElementById('global-search-input');
+            input.value = '';
+            handleGlobalSearch('');
+            setTimeout(() => input.focus(), 50);
+        }
+
+        function closeSearchModal() {
+            document.getElementById('search-modal').classList.add('hidden');
+        }
+
+        function handleGlobalSearch(query) {
+            const q = query.trim().toLowerCase();
+            const filtered = searchIndex.filter(item =>
+                item.title.toLowerCase().includes(q) ||
+                item.desc.toLowerCase().includes(q) ||
+                item.type.toLowerCase().includes(q)
+            );
+
+            const listEl = document.getElementById('search-results-list');
+            if (filtered.length === 0) {
+                listEl.innerHTML = `<div class="p-6 text-center text-xs text-slate-500">No documentation matched "<span class="font-mono font-bold">${escapeHtml(query)}</span>". Contact our Shenzhen FAE desk for custom silicon support.</div>`;
+                return;
+            }
+
+            listEl.innerHTML = filtered.map((item, idx) => `
+                <button onclick="executeSearchItem(${idx})" class="w-full text-left p-3 hover:bg-slate-50 rounded-lg transition-colors flex items-start justify-between gap-3">
+                    <div>
+                        <div class="text-xs font-bold text-[#0F172A]">${item.title}</div>
+                        <div class="text-[11px] font-mono text-slate-500 mt-0.5">${item.desc}</div>
+                    </div>
+                    <span class="shrink-0 px-2 py-0.5 rounded bg-slate-100 text-slate-600 font-mono text-[10px] font-semibold">${item.type}</span>
+                </button>
+            `).join('');
+            window._currentFilteredSearch = filtered;
+        }
+
+        function executeSearchItem(idx) {
+            const item = window._currentFilteredSearch[idx];
+            closeSearchModal();
+            if (item && item.action) item.action();
+        }
+
+        // -------------------- 9. Custom ODM Inquiry & TRM Lead-Capture Modal --------------------
+        let isDownloadUnlockMode = false;
+
+        function openInquiryModal(defaultChip = 'RK3588', isUnlockDownload = false) {
+            isDownloadUnlockMode = isUnlockDownload;
+            const modal = document.getElementById('inquiry-modal');
+            const form = document.getElementById('inquiry-form');
+            const success = document.getElementById('inquiry-success');
+            const subtitleBox = document.getElementById('modal-subtitle-box');
+            const titleEl = document.getElementById('modal-title');
+            const chipSelect = document.getElementById('inquiry-chip');
+
+            form.classList.remove('hidden');
+            success.classList.add('hidden');
+
+            if (isUnlockDownload) {
+                titleEl.textContent = `Unlock ${defaultChip} Full TRM & Reference Schematic`;
+                subtitleBox.classList.remove('hidden');
+            } else {
+                titleEl.textContent = 'Request Custom Rockchip Hardware Quote';
+                subtitleBox.classList.add('hidden');
+            }
+
+            for (let opt of chipSelect.options) {
+                if (opt.value === defaultChip) {
+                    chipSelect.value = defaultChip;
+                    break;
+                }
+            }
+
+            modal.classList.remove('hidden');
+        }
+
+        function closeInquiryModal() {
+            document.getElementById('inquiry-modal').classList.add('hidden');
+        }
+
+        function submitInquiryForm(e) {
+            e.preventDefault();
+            document.getElementById('inquiry-form').classList.add('hidden');
+            document.getElementById('inquiry-success').classList.remove('hidden');
+            const unlockBox = document.getElementById('unlocked-download-box');
+            if (isDownloadUnlockMode) {
+                unlockBox.classList.remove('hidden');
+            } else {
+                unlockBox.classList.add('hidden');
+            }
+        }
+
+        // -------------------- 10. Global Shortcuts & Toast --------------------
+        function showToast(msg) {
+            const toast = document.getElementById('toast-box');
+            document.getElementById('toast-text').textContent = msg;
+            toast.classList.remove('hidden');
+            clearTimeout(window._toastTimer);
+            window._toastTimer = setTimeout(() => {
+                toast.classList.add('hidden');
+            }, 3200);
+        }
+
+        document.addEventListener('keydown', (e) => {
+            if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
+                e.preventDefault();
+                openSearchModal();
+            } else if (e.key === 'Escape') {
+                closeSearchModal();
+                closeInquiryModal();
+            }
+        });
+
+        document.getElementById('search-modal').addEventListener('click', closeSearchModal);
+        document.getElementById('inquiry-modal').addEventListener('click', closeInquiryModal);
+
+        // Initialize Default SVG Block Diagram
+        window.addEventListener('DOMContentLoaded', () => {
+            selectSolutionTab('edge_ai');
+        });
+    </script>
+</body>
+</html>
