@@ -29,6 +29,9 @@
   --accent: oklch(0.5 0.14 245);
   --accent-foreground: oklch(0.985 0 0);
   --accent-soft: oklch(0.951 0.026 236.824);
+  /* Faint engineering grid, site-wide (hero layer slightly stronger, fades out) */
+  --grid-line: oklch(0.5 0.14 245 / 0.055);
+  --grid-line-soft: oklch(0.5 0.14 245 / 0.04);
   --border: oklch(0.92 0.004 286.32);
   --input: oklch(0.92 0.004 286.32);
   --ring: oklch(0.705 0.015 286.067);
@@ -54,7 +57,12 @@
 html { scroll-behavior: smooth; }
 body {
   margin: 0;
-  background: var(--background);
+  background-color: var(--background);
+  /* Site-wide faint engineering grid: 1px lines, navy at 4% */
+  background-image:
+    linear-gradient(to right, var(--grid-line-soft) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid-line-soft) 1px, transparent 1px);
+  background-size: 40px 40px;
   color: var(--foreground);
   font-family: var(--font-sans);
   font-size: 16px;
@@ -89,7 +97,7 @@ p { margin: 0 0 16px; }
 /* Layout */
 .wrap { max-width: 1280px; margin: 0 auto; padding: 0 24px; }
 section { padding: 64px 0; }
-section.alt { background: var(--muted); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+section.alt { background-color: var(--muted); background-image: linear-gradient(to right, var(--grid-line-soft) 1px, transparent 1px), linear-gradient(to bottom, var(--grid-line-soft) 1px, transparent 1px); background-size: 40px 40px; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
 .sec-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; flex-wrap: wrap; margin-bottom: 32px; }
 .sec-head p { color: var(--muted-foreground); margin: 0; max-width: 720px; }
 .view-all-link { font-size: 14px; font-weight: 500; white-space: nowrap; }
@@ -173,8 +181,21 @@ table.spec-table, .prose table { width: 100%; border-collapse: collapse; font-si
 .prose ul, .prose ol { padding-left: 24px; margin: 16px 0; }
 .prose li { margin: 8px 0; }
 
-/* Hero */
-.hero { border-bottom: 1px solid var(--border); }
+/* Hero — faint 1px engineering grid, fades out toward the bottom edge */
+.hero { position: relative; border-bottom: 1px solid var(--border); }
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image:
+    linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+  background-size: 40px 40px;
+  -webkit-mask-image: linear-gradient(to bottom, black 55%, transparent 100%);
+  mask-image: linear-gradient(to bottom, black 55%, transparent 100%);
+}
+.hero > .wrap { position: relative; }
 .hero-grid { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 48px; padding: 64px 0; align-items: center; }
 .hero h1 { margin: 16px 0; }
 .hero p.lead { max-width: 640px; margin: 0; }
@@ -230,7 +251,7 @@ table.spec-table, .prose table { width: 100%; border-collapse: collapse; font-si
 .fae-card p { font-size: 14px; line-height: 20px; color: var(--muted-foreground); }
 
 /* Footer */
-.site-footer { border-top: 1px solid var(--border); margin-top: 64px; padding: 48px 0 32px; background: var(--background); }
+.site-footer { border-top: 1px solid var(--border); margin-top: 64px; padding: 48px 0 32px; background-color: var(--background); background-image: linear-gradient(to right, var(--grid-line-soft) 1px, transparent 1px), linear-gradient(to bottom, var(--grid-line-soft) 1px, transparent 1px); background-size: 40px 40px; }
 .site-footer h4 { font-size: 14px; line-height: 20px; margin: 0 0 12px; }
 .site-footer p { font-size: 14px; line-height: 20px; color: var(--muted-foreground); }
 .flink { display: block; padding: 4px 0; font-size: 14px; line-height: 20px; color: var(--muted-foreground); }
