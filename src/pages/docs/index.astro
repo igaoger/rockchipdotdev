@@ -1,0 +1,65 @@
+---
+import Base from '../../layouts/Base.astro';
+import { getCollection } from 'astro:content';
+
+const docs = (await getCollection('docs')).sort((a, b) => a.data.name.localeCompare(b.data.name));
+---
+
+<Base
+  title="Rockchip Datasheets & Docs | TRM, SDK, DTS for 22 SoCs"
+  description="Datasheets, TRMs, Linux/Android SDK and Device Tree (DTS) documentation for all 22 in-production Rockchip SoCs — official Brief Datasheet PDFs and FAE packs."
+  path="/docs/"
+>
+  <div class="wrap">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">›</span><b aria-current="page">Docs</b></nav>
+    <div class="kicker sky">Silicon Documentation</div>
+    <h1>Rockchip Docs &amp; Datasheets</h1>
+    <p style="color:var(--muted-foreground);max-width:760px;">
+      Datasheets, TRM, SDK &amp; DTS for 22 SoCs — every AIoT application processor, vision processor and
+      audio / control SoC Rockchip lists as in production.
+    </p>
+    <div class="alert alert-info" role="note">
+      <span aria-hidden="true">i</span>
+      <div>
+        <p class="alert-title">Scope — all 22 in-production Rockchip SoCs</p>
+        <p class="alert-desc">
+          Every AIoT application processor, vision processor and audio / control SoC Rockchip lists as in
+          production on rock-chips.com, each with its verified spec table, datasheet links and engineering
+          packs. Legacy EOL parts (RK3036, RK3128, RK3188, RK3229, RK3368, PX series) and companion PMIC /
+          codec chips (RK806, RK809, RK817, RK628) are excluded — they are not SoCs.
+        </p>
+      </div>
+    </div>
+    <div class="docs-layout">
+      <aside class="docs-side">
+        <h4>Chips documented</h4>
+        <ul>
+          {docs.map((d) => <li><a href={`/docs/${d.data.slug}/`}>{d.data.name}</a></li>)}
+        </ul>
+        <div class="card" style="font-size:13px;">
+          <p><b>22 SoCs · 4 families</b></p>
+          <p><b>Silicon status</b><br />● In production</p>
+          <p><b>Docs language</b><br />English</p>
+          <p><b>Support</b><br />Shenzhen FAE desk</p>
+        </div>
+      </aside>
+      <div class="docs-main">
+        <div class="grid2">
+          {
+            docs.map((d) => (
+              <article class="card">
+                <h3 class="mono"><a href={`/docs/${d.data.slug}/`} style="color:var(--foreground);">{d.data.name}</a></h3>
+                <p>{d.data.source}</p>
+                <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                  {d.data.datasheetUrl && <a class="btn btn-sm" href={d.data.datasheetUrl} target="_blank" rel="noopener">Official Datasheet ↗</a>}
+                  <a class="btn btn-sm" href={`/docs/${d.data.slug}/`}>Docs →</a>
+                  <a class="btn btn-sm" href={`/chips/${d.data.slug}/`}>Chip page</a>
+                </div>
+              </article>
+            ))
+          }
+        </div>
+      </div>
+    </div>
+  </div>
+</Base>

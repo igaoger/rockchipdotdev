@@ -1,0 +1,66 @@
+---
+import Base from '../../layouts/Base.astro';
+import { getCollection, render } from 'astro:content';
+
+export async function getStaticPaths() {
+  const docs = await getCollection('docs');
+  return docs.map((doc) => ({ params: { slug: doc.data.slug }, props: { doc } }));
+}
+
+const { doc } = Astro.props;
+const { Content } = await render(doc);
+const d = doc.data;
+const allDocs = (await getCollection('docs')).sort((a, b) => a.data.name.localeCompare(b.data.name));
+---
+
+<Base
+  title={d.seoTitle ?? `${d.name} Datasheet & Documentation | rockchip.dev`}
+  description={d.seoDescription ?? `Rockchip ${d.name} datasheet, TRM, SDK and DTS — official datasheet link, verified specs and engineering packs.`}
+  path={`/docs/${d.slug}/`}
+>
+  <div class="wrap">
+    <div class="docs-layout">
+      <aside class="docs-side">
+        <h4>Silicon Documentation</h4>
+        <ul>
+          {
+            allDocs.map((x) => (
+              <li><a href={`/docs/${x.data.slug}/`} class={x.data.slug === d.slug ? 'active' : undefined}>{x.data.name}</a></li>
+            ))
+          }
+        </ul>
+        <div class="fae-card">
+          <span class="badge">SHENZHEN FAE DESK</span>
+          <h4>Evaluating {d.name} for a commercial product?</h4>
+          <p>Get a <strong style="color:var(--foreground);">free schematic review</strong>, SOM evaluation kit quote, or custom carrier board feasibility check from our Shenzhen hardware engineers.</p>
+          <a class="btn btn-primary btn-sm" href="/services/">Talk to an FAE</a>
+        </div>
+      </aside>
+      <div class="docs-main">
+        <nav class="crumbs" aria-label="Breadcrumb" style="margin-top:0;">
+          <a href="/">Home</a><span aria-hidden="true">›</span><a href="/docs/">Docs</a><span aria-hidden="true">›</span><b aria-current="page">{d.name}</b>
+        </nav>
+        <h1>Rockchip {d.name} Datasheet, TRM &amp; Developer Documentation</h1>
+        {d.rev && <p class="mono" style="font-size:13px;color:var(--muted-foreground);">{d.rev}</p>}
+        {d.verified && <p style="font-size:13.5px;">✓ {d.verified}</p>}
+        {d.status && <p><span class="badge badge-muted">● {d.status}</span></p>}
+        {
+          d.datasheetUrl && (
+            <p>
+              <a class="btn btn-primary" href={d.datasheetUrl} target="_blank" rel="noopener">
+                Official Datasheet — {d.name} ↗
+              </a>{' '}
+              <span style="font-size:13px;color:var(--muted-foreground);">Source: {d.source}</span>
+            </p>
+          )
+        }
+        <div class="prose"><Content /></div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin:24px 0 48px;">
+          <a class="btn btn-sm" href={`/chips/${d.slug}/`}>{d.name} Chip Page — Specs &amp; ODM →</a>
+          <a class="btn btn-primary btn-sm" href="/services/">Start a Project with {d.name} →</a>
+          <a class="btn btn-sm" href="/docs/">← All Docs</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</Base>
