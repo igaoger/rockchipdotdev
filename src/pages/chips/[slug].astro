@@ -11,6 +11,18 @@ const { chip } = Astro.props;
 const { Content } = await render(chip);
 const d = chip.data;
 
+const faqJsonLd = d.faqs?.length
+  ? {
+      '@context': 'https://schema.org',
+      '@type': 'FAQPage',
+      mainEntity: d.faqs.map((f) => ({
+        '@type': 'Question',
+        name: f.q,
+        acceptedAnswer: { '@type': 'Answer', text: f.a },
+      })),
+    }
+  : undefined;
+
 const specRows: [string, string | undefined][] = [
   ['CPU', d.cpu],
   ['GPU', d.gpu],
@@ -31,6 +43,7 @@ const specRows: [string, string | undefined][] = [
   title={d.seoTitle ?? `Rockchip ${d.name} Datasheet, Specs & ODM Solutions | rockchip.dev`}
   description={d.seoDescription ?? d.description ?? `Rockchip ${d.name} SoC — specs, datasheet and ODM solutions from Shenzhen.`}
   path={`/chips/${d.slug}/`}
+  jsonLd={faqJsonLd}
 >
   <div class="wrap">
     <nav class="crumbs" aria-label="Breadcrumb">
@@ -58,9 +71,23 @@ const specRows: [string, string | undefined][] = [
 
     <div class="prose"><Content /></div>
 
+    {
+      d.faqs && d.faqs.length > 0 && (
+        <section aria-label={`${d.name} frequently asked questions`}>
+          <h2>{d.name} FAQ</h2>
+          {d.faqs.map((f) => (
+            <div>
+              <h3>{f.q}</h3>
+              <p style="color:var(--muted-foreground);max-width:860px;">{f.a}</p>
+            </div>
+          ))}
+        </section>
+      )
+    }
+
     <div style="display:flex;gap:8px;flex-wrap:wrap;margin:24px 0 48px;">
       <a class="btn btn-primary btn-sm" href={`/docs/${d.slug}/`}>{d.name} Datasheet &amp; Docs →</a>
-      <a class="btn btn-sm" href="/services/">Start a Project with {d.name} →</a>
+      <a class="btn btn-sm" href="/services/#brief">Start a Project with {d.name} →</a>
       <a class="btn btn-sm" href="/chips/">← All Chips</a>
     </div>
   </div>

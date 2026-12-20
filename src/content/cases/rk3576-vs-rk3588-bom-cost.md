@@ -25,7 +25,7 @@ Both chips are 8 nm, and both sit in the 6 TOPS class — so the headline specs 
 
 CPU performance: RK3588 pairs 4× Cortex-A76 up to 2.4 GHz with 4× Cortex-A55 up to 1.8 GHz; RK3576 pairs 4× Cortex-A72 up to 2.2 GHz with 4× Cortex-A53 up to 1.8 GHz, plus a Cortex-M0. NPU throughput: a full 6 TOPS (INT4/INT8/INT16/FP16) on RK3588 vs 6 TOPS* at INT8 with sparsity on RK3576. LPDDR bandwidth: a 64-bit interface up to 32 GB vs a 32-bit interface up to 16 GB.
 
-Video widens the gap on paper — 8K@60 decode and quad display on RK3588 vs 8K@30 / 4K@120 decode and triple display on RK3576 — but most 4K terminals never use the flagship headroom, which is exactly where the BOM saving comes from.
+Video widens the gap on paper — 8K@60 decode and quad display on RK3588 vs 4K@120 decode and triple display on RK3576 — but most 4K terminals never use the flagship headroom, which is exactly where the BOM saving comes from.
 
 ## Verdict by project type
 

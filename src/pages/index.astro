@@ -63,7 +63,7 @@ const selectorData = Object.fromEntries(
           </div>
           <div class="hero-ctas">
             <a class="btn btn-secondary" href="/docs/">Explore Rockchip Datasheets &amp; Docs</a>
-            <a class="btn" href="/services/">Submit BOM / Hardware Spec →</a>
+            <a class="btn" href="/services/#brief">Submit BOM / Hardware Spec →</a>
           </div>
         </div>
         <div class="selector-card" aria-label="Interactive Rockchip SoC selector">
@@ -84,7 +84,7 @@ const selectorData = Object.fromEntries(
               <p class="rec-desc" id="recDesc"></p>
               <div class="rec-btns">
                 <a class="btn btn-sm" id="recDocBtn" href="/docs/rk3576/">Specs &amp; Datasheet</a>
-                <a class="btn btn-primary btn-sm" href="/services/">Request Custom Quote</a>
+                <a class="btn btn-primary btn-sm" href="/services/#brief">Request Custom Quote</a>
               </div>
             </div>
           </div>
@@ -150,7 +150,7 @@ const selectorData = Object.fromEntries(
           <tr><td>GPU</td><td>{trio[0].data.gpu}</td><td>{trio[1].data.gpu}</td><td>{trio[2].data.gpu}</td></tr>
           <tr><td>NPU</td><td>{trio[0].data.npu} (INT4/8/16, FP16)</td><td>{trio[1].data.npu} @ INT8 (with sparsity)</td><td>{trio[2].data.npu}</td></tr>
           <tr><td>Memory</td><td>{trio[0].data.memory}</td><td>{trio[1].data.memory}</td><td>32-bit DDR3/3L/4, LPDDR4/4X</td></tr>
-          <tr><td>Video decode</td><td>8K@60 H.265 / VP9 / AVS2</td><td>8K@30 or 4K@120 H.265 / VP9 / AV1</td><td>4K@60 H.265 / H.264 / VP9</td></tr>
+          <tr><td>Video decode</td><td>8K@60 H.265 / VP9 / AVS2</td><td>4K@120 H.265 / VP9 / AVS2 / AV1</td><td>4K@60 H.265 / H.264 / VP9</td></tr>
           <tr><td>Display</td><td>Up to 4 displays · 2× HDMI 2.1 (8K@60)</td><td>Triple display, up to 4K@120</td><td>Dual display (same source) · HDMI 2.0a</td></tr>
           <tr>
             <td>Datasheet &amp; docs</td>
@@ -204,7 +204,7 @@ const selectorData = Object.fromEntries(
         <div class="kicker">Shenzhen Hardware Engineering &amp; Manufacturing</div>
         <h2 style="font-size:clamp(24px,3.2vw,32px);margin:10px 0 12px;">Custom Rockchip Hardware Development — From Schematic to Volume SMT Production</h2>
         <p style="color:var(--muted-foreground);margin:0;">As a Rockchip ODM manufacturer in Shenzhen, our direct access to the local component ecosystem and PCBA lines compresses your hardware time-to-market.</p>
-        <div style="margin-top:12px;"><a class="view-all-link" href="/services/">View all services →</a></div>
+        <div style="margin-top:12px;"><a class="view-all-link" href="/services/#brief">View all services →</a></div>
       </div>
       <div class="grid4">
         <div class="card" style="background:var(--muted);"><div style="font-size:26px;font-weight:700;">72 <small>Hours</small></div><h3 style="font-size:15px;margin-top:6px;">Schematic &amp; BOM Review</h3><p style="font-size:12px;">Architecture review with senior FAEs: pinmux validation, power-tree audit and BOM cost optimization.</p></div>
@@ -324,7 +324,7 @@ const selectorData = Object.fromEntries(
       <div style="text-align:center;margin-top:20px;">
         <h3 style="font-size:22px;margin:0 0 8px;">Have a Rockchip project in mind?</h3>
         <p style="color:var(--muted-foreground);margin:0 0 16px;">Send us your target SoC, key interfaces and estimated volume — an FAE reviews every brief.</p>
-        <a class="btn btn-primary" href="/services/">Request Hardware Quote →</a>
+        <a class="btn btn-primary" href="/services/#brief">Request Hardware Quote →</a>
       </div>
     </div>
   </section>
