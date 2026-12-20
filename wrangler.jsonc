@@ -1,0 +1,11 @@
+{
+  // rockchip.dev — Astro static site served by Cloudflare Workers Static Assets.
+  // Build: npm run build (Workers Builds) -> dist/ ; deploy: npx wrangler deploy.
+  // The /api/* route belongs to the separate rockchip-rfq Worker and is not
+  // defined here, so it stays untouched.
+  "name": "rockchipdotdev",
+  "compatibility_date": "2026-12-16",
+  "assets": {
+    "directory": "./dist"
+  }
+}

@@ -1,0 +1,36 @@
+---
+import type { CollectionEntry } from 'astro:content';
+
+interface Props {
+  chip: CollectionEntry<'chips'>;
+}
+
+const { chip } = Astro.props;
+const d = chip.data;
+---
+
+<article class="card chip-card">
+  <div class="chip-meta">
+    {d.featured && <span class="badge">★ Featured</span>}
+    {d.categoryLabel && <span class="badge badge-muted">{d.categoryLabel}</span>}
+    {d.process && <span class="badge badge-muted">{d.process}</span>}
+  </div>
+  <h3>
+    <a href={`/chips/${d.slug}/`} style="color:var(--foreground);">{d.name}</a>
+  </h3>
+  <p class="chip-specs">
+    {d.cpu && <><b>CPU</b> {d.cpu}<br /></>}
+    {d.gpu && <><b>GPU</b> {d.gpu} · </>}
+    {d.npu && <><b>NPU</b> {d.npu}</>}
+  </p>
+  {d.memory && <p class="chip-specs"><b>Memory</b> {d.memory}</p>}
+  {d.tags && (
+    <div>
+      {d.tags.map((t) => <span class="tag">{t}</span>)}
+    </div>
+  )}
+  <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;">
+    <a class="btn btn-sm" href={`/chips/${d.slug}/`}>Specs &amp; ODM →</a>
+    <a class="btn btn-sm" href={`/docs/${d.slug}/`}>Datasheet &amp; Docs</a>
+  </div>
+</article>
