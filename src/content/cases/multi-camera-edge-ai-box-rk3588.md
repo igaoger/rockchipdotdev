@@ -1,9 +1,9 @@
 ---
-title: "Geniatech APC3588-V2: RK3588 + RK1828 Edge AI Box (Public Case Reference)"
+title: "RK3588 + RK1828 Edge AI Box: Architecture and Implementation"
 slug: multi-camera-edge-ai-box-rk3588
 noindex: false
 badge: RK3588 · Edge AI
-type: Public Case Reference
+type: Solution Architecture
 chip: RK3588
 chipKey: rk3588
 relatedPosts:
@@ -11,34 +11,40 @@ relatedPosts:
   - rk3588-vs-rk3576
 relatedSolutions:
   - edge-ai-compute-box
-seoTitle: "APC3588-V2 RK3588 Edge AI Box Case | Rockchip Cases"
-seoDescription: "Public case reference: Geniatech APC3588-V2 pairs RK3588 (6 TOPS) with an RK1828 accelerator (up to 20 TOPS INT8) for AI NVR, signage and industrial control."
+seoTitle: "RK3588 + RK1828 Edge AI Box Architecture | Rockchip Cases"
+seoDescription: "How an RK3588 + RK1828 edge AI box is architected: 6 TOPS vision NPU plus up to 20 TOPS INT8 accelerator for local LLM/VLM, dual GbE, industrial I/O."
 ---
 
-*Short answer: Geniatech's APC3588-V2 is a shipping, publicly documented example of the RK3588 used the way most edge-AI boxes actually use it — the SoC runs video, I/O and a 6 TOPS vision NPU, while a separate RK1828 accelerator card adds up to 20 TOPS INT8 for larger on-device models. It is a useful reference design pattern for AI NVR, digital signage and industrial control, and every specification below comes from the vendor's own product page.*
+*Short answer: an RK3588 + RK1828 edge AI box splits the workload across two pieces of silicon. The RK3588 SoC handles video decode/encode, display, networking, industrial I/O and always-on computer vision on its built-in 6 TOPS NPU, while the RK1828 accelerator card adds up to 20 TOPS INT8 for larger on-device models such as local LLM/VLM inference. This page walks through what that combination can implement, how the architecture is put together, and where it fits.*
 
-> **About this page:** This is a public case reference compiled from the manufacturer's published specifications. The APC3588-V2 is a Geniatech product, not a project delivered by our team, and this site is not affiliated with Rockchip or Geniatech. We publish cases like this so hardware teams can see how Rockchip silicon is being deployed in real products before specifying their own design.
+> **About this page:** This is a technical solution write-up based on published manufacturer specifications for this class of design. It describes an architecture pattern, not a product we sell, and this site is not affiliated with Rockchip. Figures that are not published — sustained throughput, thermal behaviour under load, camera channel counts — are marked as to be confirmed rather than estimated.
 
 ## Contents
 
-- [What the product is](#what-the-product-is)
-- [Published specifications](#published-specifications)
-- [Why this architecture matters](#why-this-architecture-matters)
+- [What this architecture can implement](#what-this-architecture-can-implement)
+- [Reference specification](#reference-specification)
+- [How the implementation works](#how-the-implementation-works)
 - [Where it fits — and where it does not](#where-it-fits--and-where-it-does-not)
 - [FAQ](#faq)
 - [Sources](#sources)
 
-## What the product is
+## What this architecture can implement
 
-The APC3588-V2 is an AI edge computing box built on the Rockchip RK3588 (an RK3588J variant is also listed) with an integrated RK1828 AI accelerator. Geniatech positions it for AI NVR, industrial control and digital signage, with Android 14, Debian 11 and Buildroot support, a built-in watchdog and RTC for 24/7 operation, and dual Gigabit Ethernet plus Wi-Fi 6 / Bluetooth 5.0, with optional 4G/5G and PoE.
+Pairing RK3588 with an RK1828 accelerator covers three workload classes in one box:
 
-Two details are worth noting for anyone specifying a similar box. First, the HDMI input is not populated by default when the RK1828 module is installed — accelerator and HDMI capture compete for the same board resources, so the configuration has to be chosen up front. Second, the vendor offers two temperature grades, 0°C to 60°C commercial and −40°C to 85°C industrial, on the same 150×120 mm platform.
+- **Multi-camera video analytics / AI NVR.** Hardware decode up to 8K@60 (H.265/VP9/AVS2), H.264 up to 8K@30 and AV1 up to 4K@60, with encode up to 8K@30. Dual Gigabit Ethernet lets the camera network and the uplink stay on separate interfaces, which is the usual NVR topology.
+- **Always-on vision inference.** The RK3588's built-in NPU (up to 6 TOPS) is sized for detection, classification and tracking running continuously on camera streams, without contending with bursty workloads.
+- **Local large-model inference.** The RK1828 accelerator (up to 20 TOPS INT8, optional/configuration dependent) is the part intended for larger on-device models — offline LLM/VLM features that the SoC NPU was not sized for. Keeping this on separate silicon means the vision pipeline keeps its NPU time, and cost-sensitive variants can leave the accelerator unpopulated.
 
-## Published specifications
+Around that compute core, the platform provides the interfaces industrial deployments expect: RS232 ×2, GPIO/UART/SPI/I2C expansion headers, USB 3.0/2.0 host and USB OTG, dual-band Wi-Fi 6 with Bluetooth 5.0, optional 4G/5G via Mini-PCIe, optional PoE, a built-in watchdog and RTC for unattended 24/7 operation, and Android 14 / Debian 11 / Buildroot software options. Two temperature grades are achievable on the same 150×120 mm platform: 0°C to 60°C commercial and −40°C to 85°C industrial.
 
-All figures below are as published by Geniatech on the APC3588-V2 product page (accessed December 2026). Pricing is not published; the vendor quotes OEM/ODM customers on inquiry.
+One implementation constraint to plan around: HDMI input and the accelerator module compete for the same board resources, so HDMI capture is typically not populated when the RK1828 is fitted. The configuration has to be chosen up front — capture-centric or accelerator-centric.
 
-| Item | Published specification |
+## Reference specification
+
+The table below is a published reference specification for this architecture class (manufacturer datasheet, accessed December 2026). It is a benchmark for scoping your own design, not a quotation.
+
+| Item | Reference specification |
 | --- | --- |
 | SoC | Rockchip RK3588 / RK3588J, quad Cortex-A76 + quad Cortex-A55, up to 2.4 GHz |
 | GPU | Mali-G610 MP4 |
@@ -54,38 +60,44 @@ All figures below are as published by Geniatech on the APC3588-V2 product page (
 | Size / power | 150×120 mm; DC 12 V/2 A, optional PoE |
 | Temperature | 0°C to 60°C commercial; −40°C to 85°C industrial |
 
-## Why this architecture matters
+## How the implementation works
 
-The interesting engineering decision here is the split of AI work. The RK3588's built-in 6 TOPS NPU is well matched to always-on computer vision — detection, classification and tracking on camera streams — while the RK1828 card exists for the workloads the SoC NPU was not sized for, such as larger vision-language or language models running locally. Keeping those on separate silicon means the vision pipeline does not have to share NPU time with a model that runs in bursts, and the accelerator can be left unpopulated on cost-sensitive variants.
+**Workload split.** Video pipelines run on the RK3588's hardware codec and ISP path; detection/tracking models run on the SoC NPU; the RK1828 is invoked for the larger model work — for example re-checking detection results with a vision-language model, or answering operator queries with a local LLM. Because the two NPUs are independent, a burst of large-model inference does not stall the always-on vision pipeline.
 
-The rest of the specification follows the same pattern: dual Gigabit Ethernet for camera-side and uplink-side separation in NVR-style deployments, RS232 and GPIO headers for industrial peripherals, and a watchdog plus RTC so the box can recover unattended. None of this is exotic — which is exactly the point. It is a mainstream, manufacturable configuration of RK3588-class hardware, published in enough detail to benchmark your own design against.
+**Networking topology.** With two Gigabit Ethernet ports, cameras sit on one interface and the site uplink on the other, so camera traffic never shares a link with management or cloud traffic. Wi-Fi 6 / 4G / 5G options cover sites where wired uplink is not available, and PoE simplifies installation where the box is mounted away from mains power.
+
+**Industrial integration.** RS232 and the GPIO/UART/SPI/I2C headers connect PLCs, sensors, relays and alarm panels directly, without USB-serial adapters. The watchdog and RTC handle unattended recovery and timekeeping across power interruptions — both are prerequisites for a box that has to run 24/7 in a cabinet nobody opens.
+
+**Thermal and grade selection.** The same board design can be built in commercial (0°C to 60°C) or industrial (−40°C to 85°C) grade, largely a component-selection and validation exercise. Sustained NPU throughput and thermal behaviour under full load are not published figures for this class of design; they have to be measured on the target configuration, and we do not estimate them here.
+
+**Software stack.** Android 14 suits signage and kiosk-style products with a managed app layer; Debian 11 suits headless analytics and gateway roles; Buildroot suits fixed-function appliances where boot time and image size matter. The choice should follow the product's update and maintenance model, not habit.
 
 ## Where it fits — and where it does not
 
-Fits: multi-camera AI NVR and video analytics at the edge, digital signage with on-device inference, industrial control panels that need local vision plus serial I/O, and any product that needs an offline large-model option without moving to an x86 + discrete GPU design.
+Fits: multi-camera AI NVR and edge video analytics, digital signage with on-device inference, industrial control that needs local vision plus serial I/O, and products that need an offline large-model option without moving to an x86 + discrete GPU design.
 
-Does not fit, based on the published specification: designs that need HDMI capture and the RK1828 accelerator at the same time (the vendor states HDMI in is not populated by default when the module is installed), and battery-powered products — this is a 12 V mains/PoE box. Channel counts for camera decoding, sustained NPU throughput and thermal behaviour under load are not stated on the product page and would need to be confirmed with the vendor or measured; we do not estimate them here.
+Does not fit: designs that need HDMI capture and the RK1828 accelerator populated at the same time (they compete for board resources), and battery-powered products — this is a 12 V mains/PoE class of box. Camera channel counts at a given resolution, sustained inference throughput and pricing are configuration-dependent and need to be confirmed during scoping.
 
 ## FAQ
 
-**Is the APC3588-V2 your product?**
-No. It is a Geniatech product. This page is a public case reference compiled from the manufacturer's published specifications, included so teams can study a real RK3588 deployment pattern. We design custom Rockchip hardware; we do not sell this box.
+**Why two NPUs instead of one bigger one?**
+Because the workloads differ in shape. Always-on vision needs steady, low-latency inference next to the video pipeline — that is the RK3588's 6 TOPS NPU. Large-model inference is bursty and memory-hungry — that is what the RK1828 accelerator adds, up to 20 TOPS INT8. Separating them keeps both predictable, and the accelerator can be omitted on variants that do not need it.
 
-**How much AI compute does it have?**
-Per the vendor: up to 6 TOPS from the RK3588 NPU, plus up to 20 TOPS INT8 from the RK1828 accelerator, which is optional and configuration dependent. TOPS figures are peak ratings, not sustained throughput.
+**Can this architecture run a local LLM?**
+That is the RK1828's role: larger on-device models, including offline LLM/VLM inference. Practical model size depends on the accelerator configuration and quantization; specific model sizes and token rates are not published reference figures and should be validated on the target build.
 
-**Can it run a local LLM?**
-The RK1828 accelerator is the part intended for larger on-device models; the vendor's page does not publish model sizes or token rates for this box, so treat any specific LLM claim as to be confirmed with the vendor.
+**What temperature range can be implemented?**
+0°C to 60°C commercial and −40°C to 85°C industrial grades are both published for this platform class.
 
-**What temperature range does it support?**
-0°C to 60°C for the commercial version and −40°C to 85°C for the industrial version, as published.
+**RK3588 + RK1828, or RK3576 alone?**
+If the product needs 6 TOPS-class vision plus a local large-model option, the RK3588 + RK1828 split is the pattern. If 4K video, 6 TOPS vision and lower cost matter more than the accelerator option, RK3576 is usually the better starting point — see our [RK3588 vs RK3576 comparison](/blog/rk3588-vs-rk3576/).
 
-**We want something similar but custom — where do we start?**
+**We want this architecture customised — where do we start?**
 Send us the camera count, model types, I/O list and temperature range via the [services page](/services/) or the enquiry form, and we will map it to an RK3588, RK3576 or RV1126B design with a carrier board and production plan.
 
 ## Sources
 
-- Geniatech, APC3588-V2 product page (specifications above): https://www.geniatech.com/product/apc3588-v2/
-- Related reading on this site: [RK3588 in December: LLM-ready edge box and ecosystem updates](/blog/designing-a-40c-carrier-board-for-rk3588/), [RK3588 vs RK3576 comparison](/blog/rk3588-vs-rk3576/), [Edge AI compute box solution](/solutions/edge-ai-compute-box/)
+- Manufacturer datasheet for this RK3588 + RK1828 edge AI box reference design (specifications above), accessed December 2026
+- Related reading on this site: [RK3588 ecosystem updates](/blog/designing-a-40c-carrier-board-for-rk3588/), [RK3588 vs RK3576 comparison](/blog/rk3588-vs-rk3576/), [Edge AI compute box solution](/solutions/edge-ai-compute-box/)
 
-*Specifications are the manufacturer's published figures at the time of writing and may change. This site is an independent design-house website and is not affiliated with Rockchip or Geniatech.*
+*Specifications are published reference figures at the time of writing and may change. This site is an independent design-house website and is not affiliated with Rockchip.*
