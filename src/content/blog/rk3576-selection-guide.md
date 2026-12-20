@@ -12,6 +12,10 @@ chips:
 excerpt: "The RK3576 in one place, checked against Rockchip's official Brief Datasheet: octa-core A72+A53 CPU, 6 TOPS* NPU with the sparsity asterisk explained, 4K@120 decode, triple display, dual Gigabit Ethernet, CAN FD and twelve UARTs — plus the cases where RK3588 or RK3566 is the better pick."
 seoTitle: "RK3576 Selection Guide: Specs, NPU, Video and I/O | Rockchip Blog"
 seoDescription: "RK3576 selection guide: 6 TOPS* NPU (sparsity), 4K@120 decode, triple display, dual GbE, 2× CAN FD and 12 UARTs — plus when RK3588 or RK3566 fits better."
+tags:
+  - RK3576
+  - Guide
+  - Edge AI
 ---
 
 *RK3576: triple display, a 16MP ISP, dual Gigabit Ethernet, CAN FD and twelve UARTs — a 4K AI terminal and gateway platform, with a sparsity asterisk on the NPU rating.*

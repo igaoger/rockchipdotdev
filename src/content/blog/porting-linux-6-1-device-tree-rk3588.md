@@ -12,6 +12,10 @@ chips:
 excerpt: "Moving a custom RK3588 board to Linux 6.1 is mostly device tree work — but first choose vendor BSP or mainline, because that decision fixes your NPU, codec and ISP stack. Then enable only the peripherals your carrier actually routes."
 seoTitle: "Porting Linux 6.1 to RK3588: Device Tree Guide | Rockchip Blog"
 seoDescription: "Port Linux 6.1 to a custom RK3588 board: vendor BSP vs mainline, device tree steps for Ethernet and PCIe, a bring-up checklist and common probe failures."
+tags:
+  - RK3588
+  - Guide
+  - Linux BSP
 ---
 
 *Most of a kernel port is device tree work: pinmux, clocks, and one peripheral at a time — after you pick vendor BSP or mainline.*

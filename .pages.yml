@@ -190,7 +190,7 @@ content:
         type: rich-text
 
   - name: blog
-    label: Blog
+    label: Cases/Blog
     type: collection
     path: src/content/blog
     filename: "{primary}.md"
@@ -228,6 +228,10 @@ content:
         label: Related chips
         type: string
         list: true
+      - name: tags
+        label: Tags (chip / type / topic, e.g. RK3588, Case Study, Edge AI)
+        type: string
+        list: true
       - name: image
         label: Featured image
         type: image
@@ -237,56 +241,6 @@ content:
       - name: excerpt
         label: Excerpt
         type: text
-      - name: seoTitle
-        label: SEO title
-        type: string
-      - name: noindex
-        label: Noindex (sample content, keep out of search)
-        type: boolean
-      - name: body
-        label: Body
-        type: rich-text
-
-  - name: cases
-    label: Cases
-    type: collection
-    path: src/content/cases
-    filename: "{primary}.md"
-    subfolders: false
-    view:
-      primary: slug
-      fields: [title, type, chip]
-    fields:
-      - name: title
-        label: Title
-        type: string
-        required: true
-      - name: slug
-        label: Slug (file name)
-        type: string
-        required: true
-      - name: badge
-        label: Badge
-        type: string
-      - name: type
-        label: Type
-        type: select
-        options:
-          values: [Guide, "Case Study"]
-      - name: chip
-        label: Chip (e.g. RK3588)
-        type: string
-      - name: chipKey
-        label: Chip key (e.g. rk3588)
-        type: string
-      - name: relatedPosts
-        label: Related blog posts (slugs)
-        type: string
-        list: true
-      - name: relatedSolutions
-        label: Related solutions (slugs)
-        type: string
-        list: true
       - name: seoTitle
         label: SEO title
         type: string

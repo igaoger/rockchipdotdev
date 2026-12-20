@@ -1,0 +1,2 @@
+/cases/ /blog/ 301
+/cases/* /blog/:splat 301

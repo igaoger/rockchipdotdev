@@ -1,52 +1,15 @@
 ---
-import Base from '../../layouts/Base.astro';
-import { getCollection, render } from 'astro:content';
-
-export async function getStaticPaths() {
-  const cases = await getCollection('cases');
-  return cases.map((c) => ({ params: { slug: c.data.slug }, props: { c } }));
+// Cases merged into Cases/Blog (2026-12-20). Real 301 is in public/_redirects;
+// this stub only exists because snapshot pushes cannot delete files.
+export function getStaticPaths() {
+  return [
+    'multi-camera-edge-ai-box-rk3588',
+    'industrial-gateway-hmi-rk3566',
+    'linux-6-1-dts-porting-rk3566-rk3568',
+    'rk3576-vs-rk3588-bom-cost',
+    'wide-temp-carrier-board-design',
+  ].map((slug) => ({ params: { slug } }));
 }
-
-const { c } = Astro.props;
-const { Content } = await render(c);
-const d = c.data;
-const allPosts = await getCollection('blog');
-const allSolutions = await getCollection('solutions');
-const relatedPosts = (d.relatedPosts ?? []).map((slug) => allPosts.find((p) => p.data.slug === slug)).filter(Boolean);
-const relatedSolutions = (d.relatedSolutions ?? []).map((slug) => allSolutions.find((s) => s.data.slug === slug)).filter(Boolean);
+const { slug } = Astro.params;
+return Astro.redirect(`/blog/${slug}/`, 301);
 ---
-
-<Base
-  title={d.seoTitle ?? `${d.title} | Rockchip Case Studies`}
-  description={d.seoDescription ?? `${d.title} — Rockchip engineering guide / case study from the Shenzhen hardware team.`}
-  path={`/cases/${d.slug}/`}
-  noindex={d.noindex}
->
-  <div class="wrap">
-    <nav class="crumbs" aria-label="Breadcrumb">
-      <a href="/">Home</a><span aria-hidden="true">›</span><a href="/cases/">Cases</a><span aria-hidden="true">›</span><b aria-current="page">{d.title}</b>
-    </nav>
-    <div class="chip-meta">
-      {d.badge && <span class="badge badge-accent">{d.badge}</span>}
-      {d.type && <span class="badge badge-muted">{d.type}</span>}
-      {d.chip && <span class="badge badge-muted">{d.chip}</span>}
-    </div>
-    <h1>{d.title}</h1>
-    <div class="prose"><Content /></div>
-    {
-      (relatedPosts.length > 0 || relatedSolutions.length > 0) && (
-        <div style="margin:24px 0;">
-          <h3>Related</h3>
-          <ul>
-            {relatedPosts.map((p) => <li><a href={`/blog/${p!.data.slug}/`}>{p!.data.title}</a> (Blog)</li>)}
-            {relatedSolutions.map((s) => <li><a href={`/solutions/${s!.data.slug}/`}>{s!.data.title}</a> (Solution)</li>)}
-          </ul>
-        </div>
-      )
-    }
-    <div style="display:flex;gap:8px;flex-wrap:wrap;margin:24px 0 48px;">
-      <a class="btn btn-primary btn-sm" href="/services/#brief">Discuss a Similar Project →</a>
-      <a class="btn btn-sm" href="/cases/">← All Cases</a>
-    </div>
-  </div>
-</Base>

@@ -6,9 +6,9 @@ import { getCollection } from 'astro:content';
 const chips = (await getCollection('chips')).sort((a, b) => (a.data.order ?? 99) - (b.data.order ?? 99));
 const featured = chips.filter((c) => c.data.featured);
 const solutions = await getCollection('solutions');
-const cases = await getCollection('cases');
+const cases = (await getCollection('blog')).filter((p) => (p.data.tags ?? []).includes('Case Study'));
 const docs = (await getCollection('docs')).sort((a, b) => a.data.name.localeCompare(b.data.name));
-const posts = (await getCollection('blog')).sort((a, b) => (b.data.date ?? '').localeCompare(a.data.date ?? ''));
+const posts = (await getCollection('blog')).filter((p) => !p.data.noindex).sort((a, b) => (b.data.date ?? '').localeCompare(a.data.date ?? '')).slice(0, 3);
 
 const trio = ['rk3588', 'rk3576', 'rk3566'].map((slug) => chips.find((c) => c.data.slug === slug)!);
 const selectorData = Object.fromEntries(
@@ -224,15 +224,15 @@ const selectorData = Object.fromEntries(
           <h2>Rockchip SoC Benchmarks, Guides &amp; Production Case Studies</h2>
           <p>Not reposted press releases — deep engineering write-ups that answer what hardware teams actually search for.</p>
         </div>
-        <a class="view-all-link" href="/cases/">View all cases →</a>
+        <a class="view-all-link" href="/blog/?tag=Case%20Study">View all cases →</a>
       </div>
       <div class="grid3">
         {
           cases.filter((c) => !c.data.noindex).slice(0, 3).map((c) => (
             <article class="card">
               <div class="chip-meta"><span class="badge badge-accent">{c.data.badge}</span><span class="badge badge-muted">{c.data.type}</span></div>
-              <h3><a href={`/cases/${c.data.slug}/`} class="title-link">{c.data.title}</a></h3>
-              <a href={`/cases/${c.data.slug}/`}>Read →</a>
+              <h3><a href={`/blog/${c.data.slug}/`} class="title-link">{c.data.title}</a></h3>
+              <a href={`/blog/${c.data.slug}/`}>Read →</a>
             </article>
           ))
         }
@@ -250,7 +250,7 @@ const selectorData = Object.fromEntries(
           <img src="/assets/aiot.webp" alt="Rockchip RK3588 edge AI box with smart display terminal and camera modules" loading="lazy" />
           <div class="card-body">
             <span class="badge badge-accent">RK3588 · Edge AI</span>
-            <h3 class="mt-2"><a href="/cases/multi-camera-edge-ai-box-rk3588/" class="title-link">Multi-Camera Edge AI Analytics Box</a></h3>
+            <h3 class="mt-2"><a href="/blog/multi-camera-edge-ai-box-rk3588/" class="title-link">Multi-Camera Edge AI Analytics Box</a></h3>
             <p>4 camera inputs, on-device inference and 8K HDMI output for review on a large screen. The RK3588's 6 TOPS NPU and multi-stream decode decided the selection; thermal design uses an aluminum enclosure plus a fan curve.</p>
           </div>
         </article>
@@ -284,10 +284,10 @@ const selectorData = Object.fromEntries(
     <div class="wrap">
       <div class="sec-head">
         <div>
-          <div class="kicker sky">Engineering Blog</div>
-          <h2>Rockchip Blog — Guides, Comparisons &amp; Engineering Notes</h2>
+          <div class="kicker sky">Cases &amp; Engineering Blog</div>
+          <h2>Rockchip Cases &amp; Blog — Guides, Comparisons &amp; Engineering Notes</h2>
         </div>
-        <a class="view-all-link" href="/blog/">View all posts →</a>
+        <a class="view-all-link" href="/blog/">View all articles →</a>
       </div>
       <div class="grid3">
         {

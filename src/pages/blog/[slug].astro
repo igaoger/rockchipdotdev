@@ -10,25 +10,46 @@ export async function getStaticPaths() {
 const { post } = Astro.props;
 const { Content } = await render(post);
 const d = post.data;
-const allPosts = (await getCollection('blog'))
-  .filter((p) => p.data.slug !== d.slug)
+const allBlog = await getCollection('blog');
+const relatedPosts = (d.relatedPosts ?? [])
+  .map((slug) => allBlog.find((p) => p.data.slug === slug))
+  .filter(Boolean);
+const allSolutions = await getCollection('solutions');
+const relatedSolutions = (d.relatedSolutions ?? [])
+  .map((slug) => allSolutions.find((s) => s.data.slug === slug))
+  .filter(Boolean);
+const morePosts = allBlog
+  .filter((p) => p.data.slug !== d.slug && !p.data.noindex)
   .sort((a, b) => (b.data.date ?? '').localeCompare(a.data.date ?? ''))
   .slice(0, 3);
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'BlogPosting',
+  headline: d.title,
+  description: d.seoDescription ?? d.excerpt,
+  datePublished: d.date,
+  dateModified: d.updated ?? d.date,
+  author: { '@type': 'Organization', name: d.author ?? 'Solutions Engineering Team' },
+  keywords: (d.tags ?? []).join(', '),
+  mainEntityOfPage: `https://rockchip.dev/blog/${d.slug}/`,
+};
 ---
 
 <Base
-  title={d.seoTitle ?? `${d.title} | Rockchip Blog`}
-  description={d.seoDescription ?? d.excerpt ?? `${d.title} — Rockchip engineering blog.`}
+  title={d.seoTitle ?? `${d.title} | Rockchip Cases & Blog`}
+  description={d.seoDescription ?? d.excerpt ?? `${d.title} — Rockchip cases & engineering blog.`}
   path={`/blog/${d.slug}/`}
   noindex={d.noindex}
+  jsonLd={jsonLd}
 >
   <div class="wrap">
     <nav class="crumbs" aria-label="Breadcrumb">
-      <a href="/">Home</a><span aria-hidden="true">›</span><a href="/blog/">Blog</a><span aria-hidden="true">›</span><b aria-current="page">{d.title}</b>
+      <a href="/">Home</a><span aria-hidden="true">›</span><a href="/blog/">Cases/Blog</a><span aria-hidden="true">›</span><b aria-current="page">{d.title}</b>
     </nav>
     <div class="chip-meta">
-      {d.category && <span class="badge badge-muted">{d.category}</span>}
-      {d.chips && d.chips.map((chip) => <span class="tag">{chip}</span>)}
+      {(d.tags ?? []).map((t) => (
+        <a class="badge badge-muted" href={`/blog/?tag=${encodeURIComponent(t)}`}>{t}</a>
+      ))}
     </div>
     <h1>{d.title}</h1>
     <p class="text-sm muted">
@@ -36,18 +57,32 @@ const allPosts = (await getCollection('blog'))
     </p>
     {d.image && <img src={d.image} alt={d.imageAlt ?? d.title} class="img-cover" style="aspect-ratio:21/9;margin:8px 0 24px;" loading="lazy" />}
     <div class="prose"><Content /></div>
+    {
+      (relatedPosts.length > 0 || relatedSolutions.length > 0) && (
+        <div style="margin:24px 0;">
+          <h3>Related</h3>
+          <ul>
+            {relatedPosts.map((p) => <li><a href={`/blog/${p!.data.slug}/`}>{p!.data.title}</a></li>)}
+            {relatedSolutions.map((s) => <li><a href={`/solutions/${s!.data.slug}/`}>{s!.data.title}</a> (Solution)</li>)}
+          </ul>
+        </div>
+      )
+    }
     <div class="fae-card" style="max-width:860px;">
       <span class="badge">SHENZHEN FAE DESK</span>
       <h4>Working on a Rockchip design?</h4>
       <p>Get a <strong class="title-link">free schematic review</strong> or a SOM evaluation kit quote from our Shenzhen hardware engineers.</p>
-      <a class="btn btn-primary btn-sm" href="/services/#brief">Talk to an FAE</a>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        <a class="btn btn-primary btn-sm" href="/services/#brief">Talk to an FAE</a>
+        <a class="btn btn-sm" href="/blog/">← All Cases/Blog</a>
+      </div>
     </div>
     {
-      allPosts.length > 0 && (
+      morePosts.length > 0 && (
         <div style="margin:32px 0 48px;">
-          <h3>More from the Blog</h3>
+          <h3>More Cases &amp; Articles</h3>
           <ul>
-            {allPosts.map((p) => <li><a href={`/blog/${p.data.slug}/`}>{p.data.title}</a></li>)}
+            {morePosts.map((p) => <li><a href={`/blog/${p.data.slug}/`}>{p.data.title}</a></li>)}
           </ul>
         </div>
       )

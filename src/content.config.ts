@@ -69,6 +69,15 @@ const blog = defineCollection({
     updated: z.string().optional(),
     readMinutes: z.number().optional(),
     chips: z.array(z.string()).optional(),
+    // Unified Cases/Blog articles (merged 2026-12-20): tags carry the chip,
+    // article type (Case Study / Guide / Comparison / News) and topic.
+    tags: z.array(z.string()).optional(),
+    badge: z.string().optional(),
+    type: z.string().optional(),
+    chip: z.string().optional(),
+    chipKey: z.string().optional(),
+    relatedPosts: z.array(z.string()).optional(),
+    relatedSolutions: z.array(z.string()).optional(),
     image: z.string().optional(),
     imageAlt: z.string().optional(),
     excerpt: z.string().optional(),
@@ -79,23 +88,6 @@ const blog = defineCollection({
   }),
 });
 
-const cases = defineCollection({
-  loader: glob({ pattern: '**/*.md', base: './src/content/cases' }),
-  schema: z.object({
-    title: z.string(),
-    slug: z.string(),
-    badge: z.string().optional(),
-    type: z.string().optional(),
-    chip: z.string().optional(),
-    chipKey: z.string().optional(),
-    relatedPosts: z.array(z.string()).optional(),
-    relatedSolutions: z.array(z.string()).optional(),
-    seoTitle: z.string().optional(),
-    seoDescription: z.string().optional(),
-    // Sample/placeholder cases stay out of search until replaced with real content.
-    noindex: z.boolean().optional(),
-  }),
-});
 
 const solutions = defineCollection({
   loader: glob({ pattern: '**/*.md', base: './src/content/solutions' }),
@@ -114,4 +106,4 @@ const solutions = defineCollection({
   }),
 });
 
-export const collections = { chips, docs, blog, cases, solutions };
+export const collections = { chips, docs, blog, solutions };

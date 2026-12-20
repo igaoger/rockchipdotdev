@@ -2,38 +2,58 @@
 import Base from '../../layouts/Base.astro';
 import { getCollection } from 'astro:content';
 
-const posts = (await getCollection('blog')).sort((a, b) => (b.data.date ?? '').localeCompare(a.data.date ?? ''));
+// Unified Cases/Blog (merged 2026-12-20): case studies, guides, comparisons
+// and news are all articles here, distinguished by tags (chip / type / topic).
+// Sample articles (noindex) stay out of the list until replaced and released.
+const posts = (await getCollection('blog'))
+  .filter((p) => !p.data.noindex)
+  .sort((a, b) => (b.data.date ?? '').localeCompare(a.data.date ?? ''));
+const allTags = [...new Set(posts.flatMap((p) => p.data.tags ?? []))].sort();
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Blog',
+  name: 'Rockchip Cases & Blog',
+  url: 'https://rockchip.dev/blog/',
+  blogPost: posts.map((p) => ({
+    '@type': 'BlogPosting',
+    headline: p.data.title,
+    url: `https://rockchip.dev/blog/${p.data.slug}/`,
+    datePublished: p.data.date,
+    keywords: (p.data.tags ?? []).join(', '),
+  })),
+};
 ---
 
 <Base
-  title="Rockchip Blog | RK3588 & RK3576 Engineering Notes"
-  description="Selection guides, SoC comparisons and engineering notes on RK3588, RK3576, RK3566 and the Rockchip vision line, from our Shenzhen hardware team."
+  title="Rockchip Cases & Blog — RK3588, RK3576 & RK3566 Design Guides"
+  description="Rockchip case studies, selection guides, SoC comparisons and engineering notes on RK3588, RK3576, RK3566 and RV1126B, from our Shenzhen hardware team."
   path="/blog/"
+  jsonLd={jsonLd}
 >
   <div class="wrap">
-    <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">›</span><b aria-current="page">Blog</b></nav>
-    <div class="kicker sky">Engineering Blog</div>
-    <h1>Rockchip Blog</h1>
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">›</span><b aria-current="page">Cases/Blog</b></nav>
+    <div class="kicker sky">Cases &amp; Engineering Blog</div>
+    <h1>Rockchip Cases &amp; Blog — RK3588, RK3576 &amp; RK3566 Design Guides</h1>
     <p class="lead" style="max-width:760px;">
-      Selection guides, SoC comparisons and engineering notes from our Shenzhen hardware team — RK3588,
-      RK3576, RK3566 and the Rockchip vision line, written for engineers evaluating Rockchip processors.
+      Case studies, selection guides, SoC comparisons and engineering notes from our Shenzhen hardware
+      team — RK3588, RK3576, RK3566 and the Rockchip vision line. Filter by chip or topic tag.
     </p>
-    <div class="alert" role="note">
-      <span aria-hidden="true">!</span>
-      <div>
-        <p class="alert-title">Prototype note</p>
-        <p class="alert-desc">
-          Guides, comparisons and engineering notes from our Shenzhen hardware team.</p>
-      </div>
+    <div class="chip-meta" id="tag-filter" style="margin-bottom:24px;" role="group" aria-label="Filter articles by tag">
+      <button type="button" class="btn btn-sm" data-tag="">All</button>
+      {allTags.map((t) => <button type="button" class="btn btn-sm" data-tag={t}>{t}</button>)}
     </div>
-    <div class="grid3" style="padding-bottom:56px;">
+    <div class="grid3" id="article-grid" style="padding-bottom:56px;">
       {
         posts.map((p) => (
-          <article class="card">
+          <article class="card" data-tags={(p.data.tags ?? []).join('|')}>
             {p.data.image && (
               <img src={p.data.image} alt={p.data.imageAlt ?? p.data.title} class="img-cover" style="aspect-ratio:16/9;margin-bottom:16px;" loading="lazy" />
             )}
-            <span class="badge badge-muted">{p.data.category}</span>
+            <div class="chip-meta">
+              {(p.data.tags ?? []).map((t) => (
+                <a class="badge badge-muted" href={`/blog/?tag=${encodeURIComponent(t)}`}>{t}</a>
+              ))}
+            </div>
             <h3 class="mt-2"><a href={`/blog/${p.data.slug}/`} class="title-link">{p.data.title}</a></h3>
             <p>{p.data.excerpt}</p>
             <p class="text-xs">{p.data.author} · {p.data.date}{p.data.readMinutes ? ` · ${p.data.readMinutes} min read` : ''}</p>
@@ -41,5 +61,36 @@ const posts = (await getCollection('blog')).sort((a, b) => (b.data.date ?? '').l
         ))
       }
     </div>
+    <p id="tag-empty" class="muted" hidden>No articles with this tag yet.</p>
   </div>
+  <script is:inline>
+    (function () {
+      var buttons = document.querySelectorAll('#tag-filter [data-tag]');
+      var cards = document.querySelectorAll('#article-grid [data-tags]');
+      var empty = document.getElementById('tag-empty');
+      function apply(tag) {
+        var shown = 0;
+        cards.forEach(function (card) {
+          var tags = (card.getAttribute('data-tags') || '').split('|');
+          var show = !tag || tags.indexOf(tag) !== -1;
+          card.style.display = show ? '' : 'none';
+          if (show) shown++;
+        });
+        buttons.forEach(function (b) {
+          var active = b.getAttribute('data-tag') === tag;
+          b.classList.toggle('btn-primary', active);
+          b.setAttribute('aria-pressed', active ? 'true' : 'false');
+        });
+        if (empty) empty.hidden = shown !== 0;
+      }
+      buttons.forEach(function (b) {
+        b.addEventListener('click', function () {
+          var tag = b.getAttribute('data-tag') || '';
+          history.replaceState(null, '', tag ? '/blog/?tag=' + encodeURIComponent(tag) : '/blog/');
+          apply(tag);
+        });
+      });
+      apply(new URLSearchParams(location.search).get('tag') || '');
+    })();
+  </script>
 </Base>

@@ -14,6 +14,11 @@ imageAlt: Rockchip RK3588 edge AI box deployed as an industrial terminal
 excerpt: "Three December developments worth knowing if you build on RK3588: an edge box pairs the SoC with an RK1828 accelerator for local 7B-class LLMs, an open-source analytics engine adds RK3588 support, and community Linux lands new encoder options for the chip."
 seoTitle: "RK3588 News: LLM Edge Box, Analytics, Encoders | rockchip.dev"
 seoDescription: "December RK3588 news: an RK3588 + RK1828 edge box for local 7B LLMs, open-source video analytics support, and community encoder updates."
+tags:
+  - RK3588
+  - News
+  - Edge AI
+  - LLM
 ---
 
 *December brought three RK3588 developments that matter for product teams: a shipping edge box with dedicated LLM acceleration, a new open-source video analytics option, and fresh encoder support in community Linux.*

@@ -12,6 +12,11 @@ chips:
 excerpt: "RV1126B pairs a 12MP ISP and 8MP AI-ISP with a 3 TOPS NPU, up to five camera inputs and 4K45 H.265 encode. What each spec means for IPC, door locks and multi-camera edge AI — and where it stops fitting."
 seoTitle: "RV1126B AI Vision: 12MP ISP and 3 TOPS NPU Explained | Rockchip Blog"
 seoDescription: "RV1126B explained: quad Cortex-A53, 3 TOPS NPU, 12MP ISP plus 8MP AI-ISP, up to five cameras and 4K45 encode. When this vision SoC fits IPC and edge AI."
+tags:
+  - RV1126B
+  - Guide
+  - Edge AI
+  - ISP
 ---
 
 *RV1126B is a camera-first SoC: the ISP and NPU are the product, the quad Cortex-A53 exists to run them.*

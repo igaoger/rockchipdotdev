@@ -11,10 +11,10 @@ import sitemap from '@astrojs/sitemap';
 // `noindex: true`; keep them out of the sitemap too. Blog posts are real
 // content since 2026-12-19 and stay indexable. Index pages stay indexable.
 const SAMPLE_PAGES = [
-  '/cases/industrial-gateway-hmi-rk3566/',
-  '/cases/linux-6-1-dts-porting-rk3566-rk3568/',
-  '/cases/rk3576-vs-rk3588-bom-cost/',
-  '/cases/wide-temp-carrier-board-design/',
+  '/blog/industrial-gateway-hmi-rk3566/',
+  '/blog/linux-6-1-dts-porting-rk3566-rk3568/',
+  '/blog/rk3576-vs-rk3588-bom-cost/',
+  '/blog/wide-temp-carrier-board-design/',
 ];
 
 export default defineConfig({
@@ -27,6 +27,7 @@ export default defineConfig({
       // intentionally NOT migrated, so it must never appear in the sitemap.
       filter: (page) =>
         !page.endsWith('/blog/write/') &&
+        !page.includes('/cases/') &&
         !SAMPLE_PAGES.some((path) => page.endsWith(path)),
     }),
   ],
