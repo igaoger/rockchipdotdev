@@ -42,7 +42,7 @@ Node >= 22 required (`engines` in package.json). No other services needed.
 ```text
 .pages.yml                  # Pages CMS config (sole CMS)
 public/
-  assets/                   # aiot.webp, hero-board.webp, industrial.webp
+  assets/                   # (empty: no AI imagery on site)
   robots.txt                # Sitemap: https://rockchip.dev/sitemap-index.xml
 scripts/
   extract-from-legacy.py    # re-extracts content from the legacy single-page site

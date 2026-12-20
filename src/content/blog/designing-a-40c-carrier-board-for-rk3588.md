@@ -9,8 +9,6 @@ updated: "2026-12-17"
 readMinutes: 6
 chips:
   - RK3588
-image: /assets/aiot.webp
-imageAlt: Rockchip RK3588 edge AI box deployed as an industrial terminal
 excerpt: "Three December developments worth knowing if you build on RK3588: an edge box pairs the SoC with an RK1828 accelerator for local 7B-class LLMs, an open-source analytics engine adds RK3588 support, and community Linux lands new encoder options for the chip."
 seoTitle: "RK3588 News: LLM Edge Box, Analytics, Encoders | rockchip.dev"
 seoDescription: "December RK3588 news: an RK3588 + RK1828 edge box for local 7B LLMs, open-source video analytics support, and community encoder updates."

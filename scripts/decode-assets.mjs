@@ -12,7 +12,8 @@ const publicDir = join(root, 'public');
 mkdirSync(outDir, { recursive: true });
 for (const name of readdirSync(srcDir)) {
   if (!name.endsWith('.b64')) continue;
-  if (name === 'hero-board.webp.b64') continue; // AI image removed 2026-12-20
+  // AI images removed 2026-12-20: site carries no AI imagery.
+  if (['hero-board.webp.b64', 'industrial.webp.b64', 'aiot.webp.b64'].includes(name)) continue;
   const data = Buffer.from(readFileSync(join(srcDir, name), 'utf8'), 'base64');
   const target = name.startsWith('favicon.') ? join(publicDir, name.slice(0, -4)) : join(outDir, name.slice(0, -4));
   writeFileSync(target, data);

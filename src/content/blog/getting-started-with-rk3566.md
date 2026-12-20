@@ -9,8 +9,6 @@ updated: "2026-12-18"
 readMinutes: 7
 chips:
   - RK3566
-image: /assets/industrial.webp
-imageAlt: Rockchip RK3566 industrial computer — HMI control panel in a smart factory
 excerpt: "The RK3566 in one place, checked against Rockchip's official Brief Datasheet: quad Cortex-A55, Mali-G52 2EE, a roughly 1 TOPS NPU with the 0.8 vs 1 TOPS figures explained, 4K decode, single Gigabit Ethernet — plus the first-boot checklist and when to step up to RK3568 or RK3576."
 seoTitle: "Getting Started with RK3566: Specs, NPU and First Boot | Rockchip Blog"
 seoDescription: "RK3566 guide checked against the official Brief Datasheet: quad Cortex-A55, Mali-G52 2EE, ~1 TOPS NPU (0.8 vs 1 explained), 4K decode and first-boot checklist."
