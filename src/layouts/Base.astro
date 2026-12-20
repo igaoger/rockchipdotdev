@@ -54,6 +54,14 @@ const activeKey = path === '/' ? '' : path.split('/')[1];
       rel="stylesheet"
     />
     {jsonLd && <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />}
+    <!-- Google Analytics 4 (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-3N4T191KRY"></script>
+    <script is:inline>
+      window.dataLayer = window.dataLayer || [];
+      function gtag() { dataLayer.push(arguments); }
+      gtag('js', new Date());
+      gtag('config', 'G-3N4T191KRY');
+    </script>
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
