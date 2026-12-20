@@ -46,9 +46,6 @@ const jsonLd = {
       {
         posts.map((p) => (
           <article class="card" data-tags={(p.data.tags ?? []).join('|')}>
-            {p.data.image && (
-              <img src={p.data.image} alt={p.data.imageAlt ?? p.data.title} class="img-cover" style="aspect-ratio:16/9;margin-bottom:16px;" loading="lazy" />
-            )}
             <div class="chip-meta">
               {(p.data.tags ?? []).map((t) => (
                 <a class="badge badge-muted" href={`/blog/?tag=${encodeURIComponent(t)}`}>{t}</a>
