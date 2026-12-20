@@ -81,4 +81,4 @@ We design custom Rockchip hardware in Shenzhen — sensor selection and tuning, 
 
 ## Sources and caveats
 
-Specs above are cross-checked across vendor-published RV1126B documentation (Firefly, MYIR and Forlinx module/board pages, accessed Dec 2026), which agree on the CPU, NPU, ISP, video and I/O figures quoted. Clock speed depends on grade (1.6 GHz standard, 1.3 GHz industrial), and published standby-power and CAN-variant details differ between sources, so those are flagged rather than asserted. This site is not affiliated with Rockchip; always confirm final parameters against the official Rockchip datasheet for your order code.
+Specs above are cross-checked across vendor-published RV1126B documentation (module and board vendor pages, accessed Dec 2026), which agree on the CPU, NPU, ISP, video and I/O figures quoted. Clock speed depends on grade (1.6 GHz standard, 1.3 GHz industrial), and published standby-power and CAN-variant details differ between sources, so those are flagged rather than asserted. This site is not affiliated with Rockchip; always confirm final parameters against the official Rockchip datasheet for your order code.
