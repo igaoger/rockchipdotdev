@@ -1,0 +1,56 @@
+---
+import Base from '../../layouts/Base.astro';
+import { getCollection, render } from 'astro:content';
+
+export async function getStaticPaths() {
+  const posts = await getCollection('blog');
+  return posts.map((post) => ({ params: { slug: post.data.slug }, props: { post } }));
+}
+
+const { post } = Astro.props;
+const { Content } = await render(post);
+const d = post.data;
+const allPosts = (await getCollection('blog'))
+  .filter((p) => p.data.slug !== d.slug)
+  .sort((a, b) => (b.data.date ?? '').localeCompare(a.data.date ?? ''))
+  .slice(0, 3);
+---
+
+<Base
+  title={d.seoTitle ?? `${d.title} | Rockchip Blog`}
+  description={d.seoDescription ?? d.excerpt ?? `${d.title} — Rockchip engineering blog.`}
+  path={`/blog/${d.slug}/`}
+  noindex={d.noindex}
+>
+  <div class="wrap">
+    <nav class="crumbs" aria-label="Breadcrumb">
+      <a href="/">Home</a><span aria-hidden="true">›</span><a href="/blog/">Blog</a><span aria-hidden="true">›</span><b aria-current="page">{d.title}</b>
+    </nav>
+    <div class="chip-meta">
+      {d.category && <span class="badge badge-muted">{d.category}</span>}
+      {d.chips && d.chips.map((chip) => <span class="tag">{chip}</span>)}
+    </div>
+    <h1>{d.title}</h1>
+    <p style="color:var(--muted-foreground);font-size:14px;">
+      {d.author}{d.date ? ` · ${d.date}` : ''}{d.updated && d.updated !== d.date ? ` · Updated ${d.updated}` : ''}{d.readMinutes ? ` · ${d.readMinutes} min read` : ''}
+    </p>
+    {d.image && <img src={d.image} alt={d.imageAlt ?? d.title} style="border-radius:14px;width:100%;aspect-ratio:21/9;object-fit:cover;margin:8px 0 20px;" loading="lazy" />}
+    <div class="prose"><Content /></div>
+    <div class="fae-card" style="max-width:860px;">
+      <span class="badge">SHENZHEN FAE DESK</span>
+      <h4>Working on a Rockchip design?</h4>
+      <p>Get a <strong style="color:var(--foreground);">free schematic review</strong> or a SOM evaluation kit quote from our Shenzhen hardware engineers.</p>
+      <a class="btn btn-primary btn-sm" href="/services/">Talk to an FAE</a>
+    </div>
+    {
+      allPosts.length > 0 && (
+        <div style="margin:32px 0 48px;">
+          <h3>More from the Blog</h3>
+          <ul>
+            {allPosts.map((p) => <li><a href={`/blog/${p.data.slug}/`}>{p.data.title}</a></li>)}
+          </ul>
+        </div>
+      )
+    }
+  </div>
+</Base>

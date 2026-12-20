@@ -1,0 +1,67 @@
+---
+import Base from '../../layouts/Base.astro';
+import { getCollection, render } from 'astro:content';
+
+export async function getStaticPaths() {
+  const chips = await getCollection('chips');
+  return chips.map((chip) => ({ params: { slug: chip.data.slug }, props: { chip } }));
+}
+
+const { chip } = Astro.props;
+const { Content } = await render(chip);
+const d = chip.data;
+
+const specRows: [string, string | undefined][] = [
+  ['CPU', d.cpu],
+  ['GPU', d.gpu],
+  ['NPU', d.npu],
+  ['Process', d.process],
+  ['Memory', d.memory],
+  ['Video', d.video],
+  ['Display', d.display],
+  ['Camera / ISP', d.isp],
+  ['Audio', d.audio],
+  ['High-Speed I/O', d.io],
+  ['Package & PMIC', d.package],
+  ['Lifecycle', d.lifecycle],
+];
+---
+
+<Base
+  title={d.seoTitle ?? `Rockchip ${d.name} Datasheet, Specs & ODM Solutions | rockchip.dev`}
+  description={d.seoDescription ?? d.description ?? `Rockchip ${d.name} SoC — specs, datasheet and ODM solutions from Shenzhen.`}
+  path={`/chips/${d.slug}/`}
+>
+  <div class="wrap">
+    <nav class="crumbs" aria-label="Breadcrumb">
+      <a href="/">Home</a><span aria-hidden="true">›</span><a href="/chips/">Chips</a><span aria-hidden="true">›</span><b aria-current="page">{d.name}</b>
+    </nav>
+    <div class="chip-meta">
+      {d.featured && <span class="badge">★ Featured</span>}
+      {d.categoryLabel && <span class="badge badge-muted">{d.categoryLabel}</span>}
+      {d.status && <span class="badge badge-muted">● {d.status}</span>}
+    </div>
+    <h1 class="mono">Rockchip {d.name}</h1>
+    {d.description && <p style="color:var(--muted-foreground);max-width:860px;">{d.description}</p>}
+    {d.tags && <div>{d.tags.map((t) => <span class="tag">{t}</span>)}</div>}
+
+    <h2>Key Specifications</h2>
+    <table class="spec-table">
+      <tbody>
+        {
+          specRows.filter(([, v]) => v).map(([label, value]) => (
+            <tr><td>{label}</td><td>{value}</td></tr>
+          ))
+        }
+      </tbody>
+    </table>
+
+    <div class="prose"><Content /></div>
+
+    <div style="display:flex;gap:8px;flex-wrap:wrap;margin:24px 0 48px;">
+      <a class="btn btn-primary btn-sm" href={`/docs/${d.slug}/`}>{d.name} Datasheet &amp; Docs →</a>
+      <a class="btn btn-sm" href="/services/">Start a Project with {d.name} →</a>
+      <a class="btn btn-sm" href="/chips/">← All Chips</a>
+    </div>
+  </div>
+</Base>

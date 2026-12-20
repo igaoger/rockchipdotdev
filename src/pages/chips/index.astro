@@ -1,0 +1,50 @@
+---
+import Base from '../../layouts/Base.astro';
+import ChipCard from '../../components/ChipCard.astro';
+import { getCollection } from 'astro:content';
+
+const chips = (await getCollection('chips')).sort((a, b) => (a.data.order ?? 99) - (b.data.order ?? 99));
+const groups: Record<string, typeof chips> = {};
+for (const c of chips) {
+  const g = c.data.series === 'flagship' ? 'Flagship AIoT' : c.data.series === 'mainstream' ? 'Mainstream AIoT' : c.data.series === 'vision' ? 'Vision & AI Vision' : 'Audio & Control';
+  (groups[g] ??= []).push(c);
+}
+---
+
+<Base
+  title="Rockchip SoCs | RK3588, RK3576, RK3566 & Full Chip Catalog"
+  description="All 22 in-production Rockchip SoCs — RK3588, RK3576, RK3566, RV1126B and more — with verified specs, datasheets and Shenzhen ODM solutions."
+  path="/chips/"
+>
+  <div class="wrap">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">›</span><b aria-current="page">Chips</b></nav>
+    <div class="kicker">Silicon Portfolio</div>
+    <h1>Rockchip SoC Catalog — All 22 In-Production Chips</h1>
+    <p style="color:var(--muted-foreground);max-width:760px;">
+      Every Rockchip application processor, vision processor and audio / control SoC we design with — verified
+      specifications, official datasheet links and SOM / carrier-board ODM services from Shenzhen. Start with
+      the featured trio: <strong style="color:var(--foreground);">RK3588, RK3576 and RK3566</strong>.
+    </p>
+    {
+      Object.entries(groups).map(([group, list]) => (
+        <>
+          <h2 style="margin-top:32px;">{group}</h2>
+          <div class="grid3">
+            {list.map((c) => <ChipCard chip={c} />)}
+          </div>
+        </>
+      ))
+    }
+    <div class="alert" role="note">
+      <span aria-hidden="true">✓</span>
+      <div>
+        <p class="alert-title">Verified specs</p>
+        <p class="alert-desc">
+          Chip specifications were verified against Rockchip official Brief Datasheets on rock-chips.com (Dec
+          2026). J / M industrial and automotive variants may run at lower clocks — always confirm version,
+          package, temperature grade and lifecycle against the variant datasheet / TRM before design-in.
+        </p>
+      </div>
+    </div>
+  </div>
+</Base>

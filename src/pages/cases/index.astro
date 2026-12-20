@@ -1,0 +1,42 @@
+---
+import Base from '../../layouts/Base.astro';
+import { getCollection } from 'astro:content';
+
+const cases = await getCollection('cases');
+---
+
+<Base
+  title="Rockchip Case Studies | Engineering Guides"
+  description="Rockchip engineering case studies and guides: BOM benchmarks, Linux 6.1 Device Tree porting, wide-temp carrier design and edge AI builds."
+  path="/cases/"
+>
+  <div class="wrap">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">›</span><b aria-current="page">Cases</b></nav>
+    <div class="kicker sky">Engineering Guides &amp; Case Studies</div>
+    <h1>Rockchip Case Studies, Benchmarks &amp; Engineering Guides</h1>
+    <p style="color:var(--muted-foreground);max-width:760px;">
+      Not reposted press releases — deep engineering write-ups and production case studies that answer what
+      hardware teams actually search for: SoC benchmarks, Linux &amp; Device Tree porting, wide-temperature
+      carrier design, and two production builds.
+    </p>
+    <div class="grid3" style="padding-bottom:16px;">
+      {
+        cases.map((c) => (
+          <article class="card">
+            <div class="chip-meta"><span class="badge badge-accent">{c.data.badge}</span><span class="badge badge-muted">{c.data.type}</span></div>
+            <h3><a href={`/cases/${c.data.slug}/`} style="color:var(--foreground);">{c.data.title}</a></h3>
+            {c.data.chip && <p style="font-size:13px;">{c.data.chip}</p>}
+            <a href={`/cases/${c.data.slug}/`}>Read →</a>
+          </article>
+        ))
+      }
+    </div>
+    <div class="alert" role="note">
+      <span aria-hidden="true">i</span>
+      <div>
+        <p class="alert-title">Engineering guides</p>
+        <p class="alert-desc">Reference designs and engineering guides — confirm per-project figures with the engineering team.</p>
+      </div>
+    </div>
+  </div>
+</Base>

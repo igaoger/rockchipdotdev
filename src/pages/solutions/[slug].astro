@@ -1,0 +1,36 @@
+---
+import Base from '../../layouts/Base.astro';
+import { getCollection, render } from 'astro:content';
+
+export async function getStaticPaths() {
+  const solutions = await getCollection('solutions');
+  return solutions.map((sol) => ({ params: { slug: sol.data.slug }, props: { sol } }));
+}
+
+const { sol } = Astro.props;
+const { Content } = await render(sol);
+const d = sol.data;
+---
+
+<Base
+  title={d.seoTitle ?? `${d.title} | Rockchip Industry Solutions`}
+  description={d.seoDescription ?? `${d.title} — ${d.badge ?? ''} Rockchip reference design on ${d.chip ?? ''}, customizable by our Shenzhen hardware team.`}
+  path={`/solutions/${d.slug}/`}
+>
+  <div class="wrap">
+    <nav class="crumbs" aria-label="Breadcrumb">
+      <a href="/">Home</a><span aria-hidden="true">›</span><a href="/solutions/">Solutions</a><span aria-hidden="true">›</span><b aria-current="page">{d.title}</b>
+    </nav>
+    <span class="badge badge-accent">{d.industry}</span>
+    <h1>{d.title}</h1>
+    <p style="color:var(--muted-foreground);">
+      {d.badge}{d.rev ? ` · ${d.rev}` : ''}{d.os ? ` · ${d.os}` : ''}{d.emc ? ` · ${d.emc}` : ''}
+    </p>
+    <div class="prose"><Content /></div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;margin:24px 0 48px;">
+      <a class="btn btn-primary btn-sm" href="/services/">Customize This Reference Design</a>
+      {d.chipKey && <a class="btn btn-sm" href={`/docs/${d.chipKey}/`}>Inspect BSP &amp; DTS Support</a>}
+      <a class="btn btn-sm" href="/solutions/">← All Solutions</a>
+    </div>
+  </div>
+</Base>

@@ -1,0 +1,45 @@
+---
+import Base from '../../layouts/Base.astro';
+import { getCollection } from 'astro:content';
+
+const posts = (await getCollection('blog')).sort((a, b) => (b.data.date ?? '').localeCompare(a.data.date ?? ''));
+---
+
+<Base
+  title="Rockchip Blog | RK3588 & RK3576 Engineering Notes"
+  description="Selection guides, SoC comparisons and engineering notes on RK3588, RK3576, RK3566 and the Rockchip vision line, from our Shenzhen hardware team."
+  path="/blog/"
+>
+  <div class="wrap">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">›</span><b aria-current="page">Blog</b></nav>
+    <div class="kicker sky">Engineering Blog</div>
+    <h1>Rockchip Blog</h1>
+    <p style="color:var(--muted-foreground);max-width:760px;">
+      Selection guides, SoC comparisons and engineering notes from our Shenzhen hardware team — RK3588,
+      RK3576, RK3566 and the Rockchip vision line, written for engineers evaluating Rockchip processors.
+    </p>
+    <div class="alert" role="note">
+      <span aria-hidden="true">!</span>
+      <div>
+        <p class="alert-title">Prototype note</p>
+        <p class="alert-desc">
+          Guides, comparisons and engineering notes from our Shenzhen hardware team.</p>
+      </div>
+    </div>
+    <div class="grid3" style="padding-bottom:56px;">
+      {
+        posts.map((p) => (
+          <article class="card">
+            {p.data.image && (
+              <img src={p.data.image} alt={p.data.imageAlt ?? p.data.title} style="border-radius:8px;width:100%;aspect-ratio:16/9;object-fit:cover;margin-bottom:12px;" loading="lazy" />
+            )}
+            <span class="badge badge-muted">{p.data.category}</span>
+            <h3 style="margin-top:10px;"><a href={`/blog/${p.data.slug}/`} style="color:var(--foreground);">{p.data.title}</a></h3>
+            <p>{p.data.excerpt}</p>
+            <p style="font-size:12px;">{p.data.author} · {p.data.date}{p.data.readMinutes ? ` · ${p.data.readMinutes} min read` : ''}</p>
+          </article>
+        ))
+      }
+    </div>
+  </div>
+</Base>

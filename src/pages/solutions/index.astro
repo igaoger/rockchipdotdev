@@ -1,0 +1,36 @@
+---
+import Base from '../../layouts/Base.astro';
+import { getCollection } from 'astro:content';
+
+const solutions = await getCollection('solutions');
+---
+
+<Base
+  title="Rockchip Industry Solutions | Edge AI, HMI, AMR, Signage"
+  description="Turnkey Rockchip reference designs from Shenzhen: RK3588 edge AI boxes, RK3566 industrial HMI & gateways, RK3576 AMR robotics and 4K digital signage services."
+  path="/solutions/"
+>
+  <div class="wrap">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">›</span><b aria-current="page">Solutions</b></nav>
+    <div class="kicker sky">Turnkey Hardware Reference Architectures</div>
+    <h1>Rockchip Industry Solutions &amp; Reference Designs</h1>
+    <p style="color:var(--muted-foreground);max-width:760px;">
+      Production-proven Rockchip carrier board designs with the SoC at the center — full board-level I/O
+      matrices, system block diagrams and customization services for edge AI, industrial control, robotics and
+      digital signage. Open any solution for its detail page.
+    </p>
+    <div class="grid3" style="padding-bottom:56px;">
+      {
+        solutions.map((s) => (
+          <article class="card">
+            <span class="badge badge-accent">{s.data.industry}</span>
+            <h3 style="margin-top:10px;"><a href={`/solutions/${s.data.slug}/`} style="color:var(--foreground);">{s.data.title}</a></h3>
+            <p>{s.data.badge}</p>
+            <p style="font-size:13px;">{s.data.chip} · {s.data.os}</p>
+            <a href={`/solutions/${s.data.slug}/`}>View reference design →</a>
+          </article>
+        ))
+      }
+    </div>
+  </div>
+</Base>
