@@ -1,0 +1,122 @@
+---
+import '../styles/global.css';
+
+interface Props {
+  title: string;
+  description?: string;
+  path?: string;
+  jsonLd?: Record<string, unknown> | Record<string, unknown>[];
+  noindex?: boolean;
+}
+
+const {
+  title,
+  description = 'Rockchip ODM & custom hardware development in Shenzhen — RK3588, RK3576 & RK3566 SoCs, SOMs & carrier boards, Linux/Android BSP, datasheets & docs.',
+  path = '/',
+  jsonLd,
+  noindex = false,
+} = Astro.props;
+
+const canonical = `https://rockchip.dev${path}`;
+const nav = [
+  { href: '/chips/', label: 'Chips', key: 'chips' },
+  { href: '/solutions/', label: 'Solutions', key: 'solutions' },
+  { href: '/docs/', label: 'Docs and Datasheets', key: 'docs' },
+  { href: '/cases/', label: 'Cases', key: 'cases' },
+  { href: '/blog/', label: 'Blog', key: 'blog' },
+  { href: '/services/', label: 'Services', key: 'services' },
+];
+const activeKey = path === '/' ? '' : path.split('/')[1];
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="robots" content={noindex ? 'noindex,nofollow' : 'index,follow,max-image-preview:large'} />
+    <link rel="canonical" href={canonical} />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Rockchip.dev" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600;700&display=swap"
+      rel="stylesheet"
+    />
+    {jsonLd && <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />}
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="wrap">
+        <a class="brand" href="/">rockchip<span>.dev</span></a>
+        <nav class="main-nav" aria-label="Main">
+          {
+            nav.map((item) => (
+              <a class={`nav-link${activeKey === item.key ? ' active' : ''}`} href={item.href}>
+                {item.label}
+              </a>
+            ))
+          }
+        </nav>
+        <a class="btn btn-primary btn-sm nav-cta" href="/services/">Request a Quote</a>
+      </div>
+    </header>
+
+    <main>
+      <slot />
+    </main>
+
+    <footer class="site-footer">
+      <div class="wrap">
+        <div class="grid4">
+          <div>
+            <div class="mono" style="font-weight:700;font-size:18px;">rockchip<span style="color:var(--primary)">.dev</span></div>
+            <p>Shenzhen-based Rockchip hardware engineering and ODM manufacturing partner. Custom System-on-Modules, carrier boards, Linux/Android BSPs and turnkey PCBA production for global OEMs.</p>
+            <p class="mono" style="font-size:12px;">📍 Shenzhen, China</p>
+            <p class="mono" style="font-size:12px;">info#rockchip.dev (replace # with @)</p>
+          </div>
+          <div>
+            <h4>Rockchip Silicon Docs</h4>
+            <a class="flink" href="/docs/rk3588/">RK3588 Datasheet &amp; TRM</a>
+            <a class="flink" href="/docs/rk3576/">RK3576 Edge AI SDK &amp; Specs</a>
+            <a class="flink" href="/docs/rk3566/">RK3566 Datasheet &amp; BSP Guide</a>
+            <a class="flink" href="/docs/">All 22 SoC Docs</a>
+            <a class="flink" href="/chips/">RK3588 vs RK3576 vs RK3566 Comparison</a>
+          </div>
+          <div>
+            <h4>Turnkey ODM Solutions</h4>
+            <a class="flink" href="/solutions/edge-ai-compute-box/">Edge AI Compute Boxes</a>
+            <a class="flink" href="/solutions/industrial-hmi-gateway/">Industrial HMI &amp; Gateways</a>
+            <a class="flink" href="/solutions/amr-robotics-vision/">AMR Robotics &amp; Vision</a>
+            <a class="flink" href="/solutions/commercial-digital-signage/">4K / 8K Digital Signage Boards</a>
+          </div>
+          <div>
+            <h4>Engineering Desk</h4>
+            <a class="flink" href="/blog/">Rockchip Blog — Guides &amp; Comparisons</a>
+            <a class="flink" href="/blog/rk3588-vs-rk3576/">RK3588 vs RK3576 for Edge AI</a>
+            <a class="flink" href="/blog/rk3576-selection-guide/">RK3576 Selection Guide</a>
+            <p>Shenzhen, China<br />Use the quote form for FAE support, BOM review and ODM inquiries — mutual NDA available on request.</p>
+            <a class="btn btn-primary btn-sm" href="/services/">Request Hardware Quote</a>
+          </div>
+        </div>
+        <p class="footer-note">
+          © 2026 Rockchip.dev · Shenzhen, China · This is an independent design-house website and is not
+          affiliated with Rockchip Electronics Co., Ltd. Rockchip, RK3588, RK3576 and RK3566 are trademarks of
+          their respective owner. Chip specifications verified against Rockchip official Brief Datasheets on
+          rock-chips.com, Dec 2026 — J/M variants may run at lower clocks.
+        </p>
+      </div>
+    </footer>
+  </body>
+</html>
