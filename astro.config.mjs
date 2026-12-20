@@ -6,14 +6,13 @@ import sitemap from '@astrojs/sitemap';
 // and is deployed as static files (Cloudflare Workers Static Assets /
 // Pages) straight from GitHub. Pages CMS (app.pagescms.org) edits the
 // Markdown files in this repo; nothing server-side is required.
-// Sample case detail pages (placeholder figures, not yet replaced with real
-// projects). Their frontmatter carries `noindex: true`; keep them out of
-// the sitemap too. Blog posts are real content since 2026-12-19 and stay
-// indexable. Index pages (/blog/, /cases/) stay indexable.
+// Remaining sample case detail pages (placeholder figures, not yet replaced
+// with real public case references). Their frontmatter carries
+// `noindex: true`; keep them out of the sitemap too. Blog posts are real
+// content since 2026-12-19 and stay indexable. Index pages stay indexable.
 const SAMPLE_PAGES = [
   '/cases/industrial-gateway-hmi-rk3566/',
   '/cases/linux-6-1-dts-porting-rk3566-rk3568/',
-  '/cases/multi-camera-edge-ai-box-rk3588/',
   '/cases/rk3576-vs-rk3588-bom-cost/',
   '/cases/wide-temp-carrier-board-design/',
 ];
