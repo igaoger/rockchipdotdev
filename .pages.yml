@@ -1,0 +1,335 @@
+# Pages CMS — the only CMS for this site (confirmed decision).
+#
+# How to use:
+#   1. Open https://app.pagescms.org, sign in with GitHub.
+#   2. Connect repository igaoger/rockchipdotdev (branch main).
+#   3. This file is read from the repo root — no install, no server,
+#      no OAuth app, no deployment change. Every save is a Git commit
+#      on main; Cloudflare Workers redeploys from GitHub as today.
+#
+# Notes:
+#   - `filename: "{primary}.md"` + `view.primary: slug` keeps new files
+#     named after their slug (rk3588.md), matching the existing files.
+#   - Every frontmatter key used by src/content.config.ts is listed as a
+#     field below, and `settings.content.merge: true` is set as a safety
+#     net so a CMS save never drops a key the form does not describe.
+#   - Media uploads go to public/assets/ and are saved as /assets/...
+#     paths, which is what the content files already use.
+#   - Validate any edit to this file by opening the repo in
+#     app.pagescms.org — Pages CMS validates it with Zod and reports
+#     errors there. See docs: https://pagescms.org/docs/configuration
+#     (and the bundled reference in the Pages CMS repo,
+#     docs/public/reference.md).
+media:
+  input: public/assets
+  output: /assets
+
+settings:
+  content:
+    merge: true
+
+content:
+  - name: chips
+    label: Chips
+    type: collection
+    path: src/content/chips
+    filename: "{primary}.md"
+    subfolders: false
+    view:
+      primary: slug
+      fields: [title, series, featured, process]
+    fields:
+      - name: title
+        label: Title
+        type: string
+        required: true
+      - name: name
+        label: Chip name (e.g. RK3588)
+        type: string
+        required: true
+      - name: slug
+        label: Slug (file name, e.g. rk3588)
+        type: string
+        required: true
+      - name: series
+        label: Series
+        type: select
+        options:
+          values: [flagship, mainstream, vision, entry]
+      - name: categoryLabel
+        label: Category label
+        type: string
+      - name: order
+        label: Sort order
+        type: number
+      - name: featured
+        label: Featured (homepage trio)
+        type: boolean
+      - name: recommended
+        label: Recommended pick
+        type: boolean
+      - name: cpu
+        label: CPU
+        type: string
+      - name: gpu
+        label: GPU
+        type: string
+      - name: npu
+        label: NPU
+        type: string
+      - name: process
+        label: Process node (omit if not verified)
+        type: string
+      - name: memory
+        label: Memory
+        type: string
+      - name: video
+        label: Video codec (VPU)
+        type: string
+      - name: display
+        label: Display engine
+        type: string
+      - name: io
+        label: High-speed I/O
+        type: string
+      - name: isp
+        label: Camera / ISP
+        type: string
+      - name: audio
+        label: Audio subsystem
+        type: string
+      - name: package
+        label: Package & PMIC
+        type: string
+      - name: status
+        label: Status
+        type: string
+      - name: lifecycle
+        label: Lifecycle note
+        type: string
+      - name: datasheetUrl
+        label: Datasheet URL (official source)
+        type: string
+      - name: datasheetSource
+        label: Datasheet source
+        type: string
+      - name: description
+        label: Description
+        type: text
+      - name: tags
+        label: Tags
+        type: string
+        list: true
+      - name: docsNote
+        label: Docs note
+        type: string
+      - name: seoTitle
+        label: SEO title
+        type: string
+      - name: body
+        label: Body
+        type: rich-text
+
+  - name: docs
+    label: Docs
+    type: collection
+    path: src/content/docs
+    filename: "{primary}.md"
+    subfolders: false
+    view:
+      primary: slug
+      fields: [title, source]
+    fields:
+      - name: title
+        label: Title
+        type: string
+        required: true
+      - name: name
+        label: Chip name (e.g. RK3588)
+        type: string
+        required: true
+      - name: slug
+        label: Slug (file name, e.g. rk3588)
+        type: string
+        required: true
+      - name: chip
+        label: Chip (slug)
+        type: string
+        required: true
+      - name: datasheetUrl
+        label: Datasheet URL (official source)
+        type: string
+      - name: source
+        label: Source
+        type: string
+      - name: rev
+        label: Revision / source label
+        type: string
+      - name: status
+        label: Status
+        type: string
+      - name: verified
+        label: Verification note
+        type: string
+      - name: seoTitle
+        label: SEO title
+        type: string
+      - name: body
+        label: Body
+        type: rich-text
+
+  - name: blog
+    label: Blog
+    type: collection
+    path: src/content/blog
+    filename: "{primary}.md"
+    subfolders: false
+    view:
+      primary: slug
+      fields: [title, category, date]
+    fields:
+      - name: title
+        label: Title
+        type: string
+        required: true
+      - name: slug
+        label: Slug (file name)
+        type: string
+        required: true
+      - name: category
+        label: Category
+        type: select
+        options:
+          values: ["Chip Guides", Comparisons, "Case Studies", "Engineering Notes"]
+      - name: author
+        label: Author
+        type: string
+      - name: date
+        label: Date
+        type: date
+      - name: updated
+        label: Updated
+        type: date
+      - name: readMinutes
+        label: Read time (minutes)
+        type: number
+      - name: chips
+        label: Related chips
+        type: string
+        list: true
+      - name: image
+        label: Featured image
+        type: image
+      - name: imageAlt
+        label: Featured image alt text
+        type: string
+      - name: excerpt
+        label: Excerpt
+        type: text
+      - name: seoTitle
+        label: SEO title
+        type: string
+      - name: noindex
+        label: Noindex (sample content, keep out of search)
+        type: boolean
+      - name: body
+        label: Body
+        type: rich-text
+
+  - name: cases
+    label: Cases
+    type: collection
+    path: src/content/cases
+    filename: "{primary}.md"
+    subfolders: false
+    view:
+      primary: slug
+      fields: [title, type, chip]
+    fields:
+      - name: title
+        label: Title
+        type: string
+        required: true
+      - name: slug
+        label: Slug (file name)
+        type: string
+        required: true
+      - name: badge
+        label: Badge
+        type: string
+      - name: type
+        label: Type
+        type: select
+        options:
+          values: [Guide, "Case Study"]
+      - name: chip
+        label: Chip (e.g. RK3588)
+        type: string
+      - name: chipKey
+        label: Chip key (e.g. rk3588)
+        type: string
+      - name: relatedPosts
+        label: Related blog posts (slugs)
+        type: string
+        list: true
+      - name: relatedSolutions
+        label: Related solutions (slugs)
+        type: string
+        list: true
+      - name: seoTitle
+        label: SEO title
+        type: string
+      - name: noindex
+        label: Noindex (sample content, keep out of search)
+        type: boolean
+      - name: body
+        label: Body
+        type: rich-text
+
+  - name: solutions
+    label: Solutions
+    type: collection
+    path: src/content/solutions
+    filename: "{primary}.md"
+    subfolders: false
+    view:
+      primary: slug
+      fields: [title, industry, chip]
+    fields:
+      - name: title
+        label: Title
+        type: string
+        required: true
+      - name: slug
+        label: Slug (file name)
+        type: string
+        required: true
+      - name: industry
+        label: Industry
+        type: select
+        options:
+          values: ["Edge AI", Industrial, Robotics, Signage]
+      - name: chip
+        label: Chip (e.g. RK3588)
+        type: string
+      - name: chipKey
+        label: Chip key (e.g. rk3588)
+        type: string
+      - name: badge
+        label: Badge
+        type: string
+      - name: rev
+        label: Revision
+        type: string
+      - name: os
+        label: OS support
+        type: string
+      - name: emc
+        label: EMC note
+        type: string
+      - name: seoTitle
+        label: SEO title
+        type: string
+      - name: body
+        label: Body
+        type: rich-text

@@ -1,0 +1,366 @@
+---
+import Base from '../layouts/Base.astro';
+import ChipCard from '../components/ChipCard.astro';
+import { getCollection } from 'astro:content';
+
+const chips = (await getCollection('chips')).sort((a, b) => (a.data.order ?? 99) - (b.data.order ?? 99));
+const featured = chips.filter((c) => c.data.featured);
+const solutions = await getCollection('solutions');
+const cases = await getCollection('cases');
+const docs = (await getCollection('docs')).sort((a, b) => a.data.name.localeCompare(b.data.name));
+const posts = (await getCollection('blog')).sort((a, b) => (b.data.date ?? '').localeCompare(a.data.date ?? ''));
+
+const trio = ['rk3588', 'rk3576', 'rk3566'].map((slug) => chips.find((c) => c.data.slug === slug)!);
+const selectorData = Object.fromEntries(
+  featured.map((c) => [
+    c.data.slug,
+    { name: c.data.name, proc: c.data.process ?? '', npu: c.data.npu ?? '', desc: c.data.description ?? '' },
+  ]),
+);
+---
+
+<Base
+  title="Rockchip SoC ODM in Shenzhen | RK3588, RK3576, RK3566"
+  description="Rockchip ODM & custom hardware development in Shenzhen — RK3588, RK3576 & RK3566 SoCs, SOMs & carrier boards, Linux/Android BSP, datasheets & docs."
+  path="/"
+  jsonLd={[
+    {
+      '@context': 'https://schema.org',
+      '@type': 'Organization',
+      name: 'Rockchip.dev',
+      url: 'https://rockchip.dev/',
+      address: { '@type': 'PostalAddress', addressLocality: 'Shenzhen', addressCountry: 'CN' },
+      description:
+        'Shenzhen Rockchip ODM company and solution partner providing custom Rockchip hardware development, Rockchip SOM modules, carrier board design, Linux/Android BSP porting and turnkey ODM manufacturing built on Rockchip SoCs such as RK3588, RK3576 and RK3566. Independent design house — not affiliated with Rockchip Electronics Co., Ltd.',
+    },
+    {
+      '@context': 'https://schema.org',
+      '@type': 'WebSite',
+      url: 'https://rockchip.dev/',
+      name: 'Rockchip.dev',
+      inLanguage: 'en',
+    },
+  ]}
+>
+  <!-- HERO -->
+  <div class="hero">
+    <div class="wrap">
+      <div class="hero-grid">
+        <div>
+          <span class="hero-badge"><span class="dot"></span> Shenzhen, China · Rockchip ODM &amp; hardware engineering partner</span>
+          <h1>Custom Rockchip Hardware Design, SOMs &amp; Turnkey ODM Manufacturing in Shenzhen</h1>
+          <p class="lead">
+            As a Rockchip solution company in Shenzhen, embedded directly in the local electronics supply
+            chain, we help global OEMs go from architecture to volume production — <strong
+              >custom carrier boards, high-speed PCB layout, Rockchip Linux BSP and Android porting, RKNN NPU
+              deployment</strong
+            >, and low-MOQ to mass SMT assembly. Our featured Rockchip processors are <strong
+              >RK3588, RK3576 and RK3566</strong
+            >.
+          </p>
+          <div class="spec-badges">
+            <span>RK3588 · 8nm · 6 TOPS</span><span>RK3576 · 8nm · 6 TOPS*</span><span>RK3566 · 22nm · 1 TOPS</span>
+          </div>
+          <div class="hero-ctas">
+            <a class="btn btn-secondary" href="/docs/">Explore Rockchip Datasheets &amp; Docs</a>
+            <a class="btn" href="/services/">Submit BOM / Hardware Spec →</a>
+          </div>
+        </div>
+        <div class="selector-card" aria-label="Interactive Rockchip SoC selector">
+          <div class="selector-head"><h2>⚙ Interactive Rockchip SoC Selector</h2><span class="mono">FAE Engine</span></div>
+          <div class="selector-body">
+            <p>Toggle your target hardware constraints. Recommendations always start from our featured trio — RK3588, RK3576, RK3566.</p>
+            <div class="sel-opts" role="group" aria-label="Target hardware constraints">
+              <button type="button" class="sel-opt" data-value="npu" aria-pressed="true"><span aria-hidden="true">✓</span><span><b>6 TOPS-Class Edge AI NPU</b><span>Local LLM / multi-stream computer vision</span></span></button>
+              <button type="button" class="sel-opt" data-value="disp8k" aria-pressed="false"><span aria-hidden="true">✓</span><span><b>8K Display / Multi-Screen</b><span>HDMI 2.1 / DP 1.4 / multi-output walls</span></span></button>
+              <button type="button" class="sel-opt" data-value="industrial" aria-pressed="false"><span aria-hidden="true">✓</span><span><b>Industrial −40°C ~ 85°C</b><span>Fanless / CAN / dual Ethernet</span></span></button>
+              <button type="button" class="sel-opt" data-value="cost" aria-pressed="false"><span aria-hidden="true">✓</span><span><b>Cost-Optimized HMI</b><span>Low BOM / LVDS / eDP control panels</span></span></button>
+            </div>
+            <div class="rec-panel">
+              <div style="display:flex;justify-content:space-between;gap:8px;"><span class="rec-kicker">Optimal match · Featured</span><span class="rec-proc mono" id="recProc">8nm</span></div>
+              <div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap;">
+                <span class="rec-name" id="recName">Rockchip RK3576</span><span class="rec-npu" id="recNpu">6 TOPS* NPU @ INT8</span>
+              </div>
+              <p class="rec-desc" id="recDesc"></p>
+              <div class="rec-btns">
+                <a class="btn btn-sm" id="recDocBtn" href="/docs/rk3576/">Specs &amp; Datasheet</a>
+                <a class="btn btn-primary btn-sm" href="/services/">Request Custom Quote</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SOC MATRIX -->
+  <section id="soc-matrix">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <div class="kicker">Silicon Portfolio</div>
+          <h2>Core Rockchip SoC Matrix &amp; SOM Platforms</h2>
+          <p>
+            Featured first — <strong>RK3588, RK3576, RK3566</strong> — available as off-the-shelf
+            System-on-Modules (SOMs) or full chip-down custom carrier boards engineered in Shenzhen.
+          </p>
+        </div>
+        <a class="view-all-link" href="/chips/">View all chips →</a>
+      </div>
+      <div class="grid3">
+        {featured.map((c) => <ChipCard chip={c} />)}
+      </div>
+      <h3 style="margin:20px 0 8px;font-size:20px;">Full Chip Catalog</h3>
+      <div role="tablist" aria-label="Chip catalog filter" style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px;">
+        <button class="btn btn-sm chip-filter active" data-f="all">All</button>
+        <button class="btn btn-sm chip-filter" data-f="featured">★ Featured</button>
+        <button class="btn btn-sm chip-filter" data-f="flagship">Flagship</button>
+        <button class="btn btn-sm chip-filter" data-f="mainstream">Mainstream</button>
+        <button class="btn btn-sm chip-filter" data-f="vision">AI Vision</button>
+        <button class="btn btn-sm chip-filter" data-f="entry">Entry / IoT</button>
+      </div>
+      <div class="grid3" id="chipGrid">
+        {
+          chips.map((c) => (
+            <div class="chip-item" data-series={c.data.series ?? ''} data-featured={c.data.featured ? '1' : '0'}>
+              <ChipCard chip={c} />
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- SOC COMPARISON -->
+  <section id="soc-comparison" class="alt">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <div class="kicker">Head-to-Head</div>
+          <h2>RK3588 vs RK3576 vs RK3566 — Rockchip SoC Comparison</h2>
+          <p>The three featured Rockchip processors side by side, using only specifications verified against Rockchip's official Brief Datasheets.</p>
+        </div>
+        <a class="view-all-link" href="/docs/">View all docs →</a>
+      </div>
+      <table class="spec-table">
+        <thead><tr><th>Specification</th><th>Rockchip RK3588</th><th>Rockchip RK3576</th><th>Rockchip RK3566</th></tr></thead>
+        <tbody>
+          <tr><td>Process</td><td>8 nm</td><td>8 nm (2nd gen)</td><td>22 nm</td></tr>
+          <tr><td>CPU</td><td>{trio[0].data.cpu}</td><td>{trio[1].data.cpu}</td><td>{trio[2].data.cpu}</td></tr>
+          <tr><td>GPU</td><td>{trio[0].data.gpu}</td><td>{trio[1].data.gpu}</td><td>{trio[2].data.gpu}</td></tr>
+          <tr><td>NPU</td><td>{trio[0].data.npu} (INT4/8/16, FP16)</td><td>{trio[1].data.npu} @ INT8 (with sparsity)</td><td>{trio[2].data.npu}</td></tr>
+          <tr><td>Memory</td><td>{trio[0].data.memory}</td><td>{trio[1].data.memory}</td><td>32-bit DDR3/3L/4, LPDDR4/4X</td></tr>
+          <tr><td>Video decode</td><td>8K@60 H.265 / VP9 / AVS2</td><td>8K@30 or 4K@120 H.265 / VP9 / AV1</td><td>4K@60 H.265 / H.264 / VP9</td></tr>
+          <tr><td>Display</td><td>Up to 4 displays · 2× HDMI 2.1 (8K@60)</td><td>Triple display, up to 4K@120</td><td>Dual display (same source) · HDMI 2.0a</td></tr>
+          <tr>
+            <td>Datasheet &amp; docs</td>
+            <td><a href="/docs/rk3588/">RK3588 datasheet →</a></td>
+            <td><a href="/docs/rk3576/">RK3576 datasheet →</a></td>
+            <td><a href="/docs/rk3566/">RK3566 datasheet →</a></td>
+          </tr>
+        </tbody>
+      </table>
+      <p style="font-size:12px;color:var(--muted-foreground)">
+        * The RK3576 NPU rating is 6 TOPS at INT8 with sparsity, per the official Brief Datasheet. J / M
+        industrial and automotive variants may run at lower clocks — confirm against the variant datasheet
+        before design-in.
+      </p>
+    </div>
+  </section>
+
+  <!-- SOLUTIONS -->
+  <section id="industry-solutions">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <div class="kicker sky">Turnkey Hardware Reference Architectures</div>
+          <h2>Rockchip Industry Solutions &amp; System Block Diagrams</h2>
+          <p>Production-proven Rockchip carrier board designs — the board-level I/O matrix and hardware topology with the Rockchip SoC at the center.</p>
+        </div>
+        <a class="view-all-link" href="/solutions/">View all solutions →</a>
+      </div>
+      <div class="grid3">
+        {
+          solutions.map((s) => (
+            <article class="card">
+              <span class="badge badge-accent">{s.data.industry}</span>
+              <h3 style="margin-top:10px;"><a href={`/solutions/${s.data.slug}/`} style="color:var(--foreground);">{s.data.title}</a></h3>
+              <p>{s.data.badge}</p>
+              <a href={`/solutions/${s.data.slug}/`}>View reference design →</a>
+            </article>
+          ))
+        }
+      </div>
+      <div style="margin-top:16px;">
+        <img src="/assets/hero-board.webp" alt="Rockchip RK3588 development board — system-on-module with Ethernet, USB and HDMI ports" style="border-radius:14px;width:100%;aspect-ratio:21/6;object-fit:cover;" loading="lazy" />
+      </div>
+    </div>
+  </section>
+
+  <!-- ODM -->
+  <section id="odm-capabilities" class="alt">
+    <div class="wrap">
+      <div style="text-align:center;max-width:760px;margin:0 auto 17px;">
+        <div class="kicker">Shenzhen Hardware Engineering &amp; Manufacturing</div>
+        <h2 style="font-size:clamp(24px,3.2vw,32px);margin:10px 0 12px;">Custom Rockchip Hardware Development — From Schematic to Volume SMT Production</h2>
+        <p style="color:var(--muted-foreground);margin:0;">As a Rockchip ODM manufacturer in Shenzhen, our direct access to the local component ecosystem and PCBA lines compresses your hardware time-to-market.</p>
+        <div style="margin-top:12px;"><a class="view-all-link" href="/services/">View all services →</a></div>
+      </div>
+      <div class="grid4">
+        <div class="card" style="background:var(--muted);"><div style="font-size:26px;font-weight:700;">72 <small>Hours</small></div><h3 style="font-size:15px;margin-top:6px;">Schematic &amp; BOM Review</h3><p style="font-size:12px;">Architecture review with senior FAEs: pinmux validation, power-tree audit and BOM cost optimization.</p></div>
+        <div class="card" style="background:var(--muted);"><div style="font-size:26px;font-weight:700;color:var(--primary-hover);">15 <small>Days</small></div><h3 style="font-size:15px;margin-top:6px;">Rapid Carrier Board Prototyping</h3><p style="font-size:12px;">Impedance-controlled PCB layout with local quick-turn fabrication and prototype SMT assembly.</p></div>
+        <div class="card" style="background:var(--muted);"><div style="font-size:26px;font-weight:700;color:var(--accent);">10+ <small>Years</small></div><h3 style="font-size:15px;margin-top:6px;">Rockchip BSP &amp; Kernel Expertise</h3><p style="font-size:12px;">U-Boot, Linux Device Tree bring-up, MIPI-CSI ISP tuning and RKNN / RKLLM NPU model quantization.</p></div>
+        <div class="card" style="background:var(--muted);"><div style="font-size:24px;font-weight:700;color:var(--success);">ISO 9001</div><h3 style="font-size:15px;margin-top:6px;">Shenzhen SMT &amp; Turnkey Assembly</h3><p style="font-size:12px;">SPI, 3D AOI, X-Ray BGA inspection and thermal burn-in — from pilot runs to volume production.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CASES -->
+  <section id="case-studies">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <div class="kicker sky">Engineering Guides &amp; Case Studies</div>
+          <h2>Rockchip SoC Benchmarks, Guides &amp; Production Case Studies</h2>
+          <p>Not reposted press releases — deep engineering write-ups that answer what hardware teams actually search for.</p>
+        </div>
+        <a class="view-all-link" href="/cases/">View all cases →</a>
+      </div>
+      <div class="grid3">
+        {
+          cases.slice(0, 3).map((c) => (
+            <article class="card">
+              <div class="chip-meta"><span class="badge badge-accent">{c.data.badge}</span><span class="badge badge-muted">{c.data.type}</span></div>
+              <h3><a href={`/cases/${c.data.slug}/`} style="color:var(--foreground);">{c.data.title}</a></h3>
+              <a href={`/cases/${c.data.slug}/`}>Read →</a>
+            </article>
+          ))
+        }
+      </div>
+      <div class="grid2" style="margin-top:16px;">
+        <article class="card" style="padding:0;overflow:hidden;">
+          <img src="/assets/industrial.webp" alt="Rockchip RK3566 industrial computer — HMI control panel and robotic arm in a smart factory" style="aspect-ratio:16/7;object-fit:cover;width:100%;" loading="lazy" />
+          <div style="padding:24px;">
+            <span class="badge badge-primary-soft">RK3566 · Industrial</span>
+            <h3 style="margin-top:10px;"><a href="/cases/industrial-gateway-hmi-rk3566/" style="color:var(--foreground);">Industrial Gateway + 7″ HMI All-in-One</a></h3>
+            <p>The customer's x86 IPC was expensive and power-hungry. We moved them to a featured RK3566 Rockchip industrial computer design with single Gigabit Ethernet, RS485 (via UART) options and Android + Linux partitioning, validated across a wide temperature range for factory lines.</p>
+          </div>
+        </article>
+        <article class="card" style="padding:0;overflow:hidden;">
+          <img src="/assets/aiot.webp" alt="Rockchip RK3588 edge AI box with smart display terminal and camera modules" style="aspect-ratio:16/7;object-fit:cover;width:100%;" loading="lazy" />
+          <div style="padding:24px;">
+            <span class="badge badge-accent">RK3588 · Edge AI</span>
+            <h3 style="margin-top:10px;"><a href="/cases/multi-camera-edge-ai-box-rk3588/" style="color:var(--foreground);">Multi-Camera Edge AI Analytics Box</a></h3>
+            <p>4 camera inputs, on-device inference and 8K HDMI output for review on a large screen. The RK3588's 6 TOPS NPU and multi-stream decode decided the selection; thermal design uses an aluminum enclosure plus a fan curve.</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- DOCS TEASER -->
+  <section id="docs-teaser" class="alt">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <div class="kicker sky">Docs Center</div>
+          <h2>Rockchip Docs &amp; Datasheets — All 22 In-Production SoCs</h2>
+          <p>Verified spec tables, official datasheet links and engineering packs. Public Brief Datasheets open on Rockchip's own website — no form, no mirrored copies.</p>
+        </div>
+        <a class="view-all-link" href="/docs/">Open Docs Center →</a>
+      </div>
+      <div class="grid4">
+        {
+          docs.map((d) => (
+            <a class="btn" href={`/docs/${d.data.slug}/`} style="justify-content:flex-start;">{d.data.name} Datasheet →</a>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- BLOG TEASER -->
+  <section id="blog-teaser">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <div class="kicker sky">Engineering Blog</div>
+          <h2>Rockchip Blog — Guides, Comparisons &amp; Engineering Notes</h2>
+        </div>
+        <a class="view-all-link" href="/blog/">View all posts →</a>
+      </div>
+      <div class="grid3">
+        {
+          posts.map((p) => (
+            <article class="card">
+              <span class="badge badge-muted">{p.data.category}</span>
+              <h3 style="margin-top:10px;"><a href={`/blog/${p.data.slug}/`} style="color:var(--foreground);">{p.data.title}</a></h3>
+              <p>{p.data.excerpt}</p>
+              <p style="font-size:12px;">{p.data.date}{p.data.readMinutes ? ` · ${p.data.readMinutes} min read` : ''}</p>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ + CTA -->
+  <section class="alt">
+    <div class="wrap" style="max-width:880px;">
+      <div class="kicker">FAQ · Structured for SEO</div>
+      <h2>Frequently Asked Questions</h2>
+      <details open>
+        <summary>RK3588 vs RK3576 vs RK3566 — which should I choose?</summary>
+        <p>RK3588 for 8K, multi-display, 6 TOPS NPU or multi-stream video. RK3576 for 4K signage and AI terminals that want 6 TOPS* (@ INT8, with sparsity) at lower power and cost. RK3566 for cost-sensitive industrial, HMI, gateway and playback products where 1 TOPS is plenty.</p>
+      </details>
+      <details>
+        <summary>Can I download datasheets and drivers directly?</summary>
+        <p>Public Brief Datasheets open the official PDF on Rockchip's own website straight from our Docs Center: no form and no mirrored copies. Full TRMs, SDKs and reference schematic packs are engineering packs: request one and our FAE team emails you the current version.</p>
+      </details>
+      <details>
+        <summary>Are you Rockchip official?</summary>
+        <p>No. We are an independent Shenzhen design house and ODM partner building solutions on Rockchip SoCs. For authoritative chip information, always refer to Rockchip's official releases.</p>
+      </details>
+      <div style="text-align:center;margin-top:20px;">
+        <h3 style="font-size:22px;margin:0 0 8px;">Have a Rockchip project in mind?</h3>
+        <p style="color:var(--muted-foreground);margin:0 0 16px;">Send us your target SoC, key interfaces and estimated volume — an FAE reviews every brief.</p>
+        <a class="btn btn-primary" href="/services/">Request Hardware Quote →</a>
+      </div>
+    </div>
+  </section>
+
+  <script define:vars={{ selectorData }}>
+    const DATA = selectorData;
+    const opts = document.querySelectorAll('.sel-opt');
+    function pick() {
+      const on = new Set([...opts].filter((b) => b.getAttribute('aria-pressed') === 'true').map((b) => b.dataset.value));
+      let slug = 'rk3576';
+      if (on.has('disp8k')) slug = 'rk3588';
+      else if (on.has('cost') || on.has('industrial')) slug = 'rk3566';
+      const c = DATA[slug];
+      document.getElementById('recName').textContent = 'Rockchip ' + c.name;
+      document.getElementById('recProc').textContent = c.proc || '';
+      document.getElementById('recNpu').textContent = (c.npu || '') + (slug === 'rk3576' ? ' @ INT8' : '');
+      document.getElementById('recDesc').textContent = c.desc || '';
+      document.getElementById('recDocBtn').setAttribute('href', '/docs/' + slug + '/');
+    }
+    opts.forEach((b) =>
+      b.addEventListener('click', () => {
+        b.setAttribute('aria-pressed', b.getAttribute('aria-pressed') === 'true' ? 'false' : 'true');
+        pick();
+      }),
+    );
+    pick();
+    document.querySelectorAll('.chip-filter').forEach((btn) =>
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.chip-filter').forEach((x) => x.classList.remove('active'));
+        btn.classList.add('active');
+        const f = btn.dataset.f;
+        document.querySelectorAll('#chipGrid .chip-item').forEach((el) => {
+          const show = f === 'all' || (f === 'featured' ? el.dataset.featured === '1' : el.dataset.series === f);
+          el.style.display = show ? '' : 'none';
+        });
+      }),
+    );
+  </script>
+</Base>

@@ -1,0 +1,122 @@
+---
+import Base from '../../layouts/Base.astro';
+---
+
+<Base
+  title="Rockchip ODM Services | SOM & Carrier Board Design, BSP"
+  description="Custom Rockchip hardware development from Shenzhen: SOM modules, carrier board design, Linux/Android BSP porting, AI deployment and turnkey SMT production."
+  path="/services/"
+>
+  <div class="wrap">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">›</span><b aria-current="page">Services</b></nav>
+    <div class="kicker">Shenzhen Hardware Engineering &amp; Manufacturing</div>
+    <h1>Rockchip ODM Services — Custom Hardware Development, SOMs &amp; Turnkey Production</h1>
+    <p style="color:var(--muted-foreground);max-width:760px;">
+      As a Rockchip ODM manufacturer in Shenzhen, our direct access to the local component ecosystem and PCBA
+      lines compresses your hardware time-to-market — from schematic review to volume SMT production.
+    </p>
+    <div style="padding:8px 0 48px;">
+      <div class="grid4">
+        <div class="card" style="background:var(--muted);"><div style="font-size:26px;font-weight:700;">72 <small>Hours</small></div><h3 style="font-size:15px;margin-top:6px;">Schematic &amp; BOM Review</h3><p style="font-size:12px;">Architecture review with senior FAEs: pinmux validation, power-tree audit and BOM cost optimization.</p></div>
+        <div class="card" style="background:var(--muted);"><div style="font-size:26px;font-weight:700;color:var(--primary-hover);">15 <small>Days</small></div><h3 style="font-size:15px;margin-top:6px;">Rapid Carrier Board Prototyping</h3><p style="font-size:12px;">Impedance-controlled PCB layout with local quick-turn fabrication and prototype SMT assembly.</p></div>
+        <div class="card" style="background:var(--muted);"><div style="font-size:26px;font-weight:700;color:var(--accent);">10+ <small>Years</small></div><h3 style="font-size:15px;margin-top:6px;">Rockchip BSP &amp; Kernel Expertise</h3><p style="font-size:12px;">U-Boot, Linux Device Tree bring-up, MIPI-CSI ISP tuning and RKNN / RKLLM NPU model quantization.</p></div>
+        <div class="card" style="background:var(--muted);"><div style="font-size:24px;font-weight:700;color:var(--success);">ISO 9001</div><h3 style="font-size:15px;margin-top:6px;">Shenzhen SMT &amp; Turnkey Assembly</h3><p style="font-size:12px;">SPI, 3D AOI, X-Ray BGA inspection and thermal burn-in — from pilot runs to volume production.</p></div>
+      </div>
+      </div>
+
+      <h3 style="margin:20px 0 8px;font-size:20px;">What We Build</h3>
+      <div class="grid3">
+        <div class="card"><h3>SOM / Core Modules</h3><p>RK3588 development board kits and RK3576 / RK3566 SOM modules for evaluation — stamp-hole or board-to-board connectors. You design only the carrier board and go to production.</p><span class="tag">Best for: fast time-to-market</span></div>
+        <div class="card"><h3>Custom Boards (PCBA)</h3><p>Rockchip carrier board design end to end: schematics, PCB layout, impedance &amp; power integrity, prototype assembly, functional and burn-in testing, and production ramp-up.</p><span class="tag">Best for: special interfaces / form factors</span></div>
+        <div class="card"><h3>BSP &amp; Drivers</h3><p>Rockchip Linux BSP porting and Rockchip Android development — Debian / Buildroot / Yocto tailoring and peripheral drivers for displays, touch, cameras, 4G/5G and CAN, plus OTA and flashing.</p><span class="tag">Best for: hardware ready, software missing</span></div>
+        <div class="card"><h3>AI Deployment</h3><p>RKNN model conversion, quantization, performance tuning and multi-stream video pipelines, delivered as reproducible sample projects.</p><span class="tag">Best for: edge AI projects</span></div>
+        <div class="card"><h3>Certification &amp; Reliability</h3><p>EMC pre-scans, thermal / burn-in plans, power and ESD design reviews, and coordination with test labs (lab fees separate).</p><span class="tag">Best for: export / industrial customers</span></div>
+        <div class="card"><h3>Production &amp; Supply Chain</h3><p>BOM alternates, lead-time warnings on key parts, SMT and test-fixture advice — with fast local prototyping in Shenzhen.</p><span class="tag">Best for: prototype to volume</span></div>
+      </div>
+
+      <h3 style="margin:20px 0 8px;font-size:20px;">Standard Delivery Process</h3>
+      <div class="grid3">
+        <div class="card"><span class="mono" style="color:var(--primary-hover);font-weight:700;">01</span><h3 style="font-size:15px;">Requirements</h3><p style="font-size:13px;">Interfaces, display, OS, volume, certifications — captured in a one-page spec sheet.</p></div>
+        <div class="card"><span class="mono" style="color:var(--primary-hover);font-weight:700;">02</span><h3 style="font-size:15px;">Selection &amp; Quote</h3><p style="font-size:13px;">Chip + SOM vs. custom-board route, BOM estimate, lead time and risks.</p></div>
+        <div class="card"><span class="mono" style="color:var(--primary-hover);font-weight:700;">03</span><h3 style="font-size:15px;">Design &amp; Prototypes</h3><p style="font-size:13px;">Schematic review → layout → power-on and functional bring-up.</p></div>
+        <div class="card"><span class="mono" style="color:var(--primary-hover);font-weight:700;">04</span><h3 style="font-size:15px;">Software Bring-Up</h3><p style="font-size:13px;">BSP, drivers, app interfaces, OTA and flashing package.</p></div>
+        <div class="card"><span class="mono" style="color:var(--primary-hover);font-weight:700;">05</span><h3 style="font-size:15px;">Pilot &amp; Production</h3><p style="font-size:13px;">Pilot run, issue closure and full production file handover.</p></div>
+      </div>
+
+      <h3 style="margin:24px 0 4px;font-size:20px;">Service FAQ</h3>
+      <div style="max-width:880px;">
+        <details open><summary>Can I buy just the SOM and design my own carrier board?</summary><p>Yes — it's the fastest route to production. We supply the SOM hardware manual, carrier reference schematics and BSP; carrier design review is available as a separate service.</p></details>
+        <details><summary>What are your lead times and MOQs for custom development?</summary><p>Typical projects run from prototype to pilot in a few weeks depending on interfaces and certifications. No MOQ at prototype stage; production MOQ depends on the SOM vs. custom-board route and is confirmed in writing at evaluation.</p></details>
+        <details><summary>Can I download datasheets and drivers directly?</summary><p>Public Brief Datasheets open the official PDF on Rockchip's own website straight from our Docs Center: no form and no mirrored copies. Full TRMs, SDKs and reference schematic packs are engineering packs: request one through the short form and our FAE team emails you the current version.</p></details>
+        <details><summary>Are you Rockchip official?</summary><p>No. We are an independent Shenzhen design house and ODM partner building solutions on Rockchip SoCs. For authoritative chip information, always refer to Rockchip's official releases.</p></details>
+      </div>
+
+      <div class="fae-card" style="max-width:880px;" id="brief">
+        <span class="badge">SHENZHEN FAE DESK</span>
+        <h4>Have a Rockchip project in mind?</h4>
+        <p>Send us your target SoC, key interfaces and estimated volume — an FAE reviews every brief.</p>
+        <form id="briefForm">
+          <div class="form-grid">
+            <div class="field">
+              <label for="inqChip">Target Rockchip SoC *</label>
+              <select id="inqChip" name="chip">
+                <option>RK3588</option><option>RK3576</option><option>RK3566</option><option>RK3588S</option><option>RK3582</option><option>RK3572</option><option>RK3568</option><option>RK3562</option><option>RK3528</option><option>RK3399</option><option>RK3288</option><option>RK3326</option><option>RV1126</option><option>RV1126B</option><option>RV1109</option><option>RV1106</option><option>RV1106B</option><option>RV1103</option><option>RV1103B</option><option>RK1808</option><option>RK3506</option><option>RK3308</option><option>Help me choose</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="inqVol">Estimated Annual Volume *</label>
+              <select id="inqVol" name="volume">
+                <option>Prototype / 100–500 units</option><option>500–2,000 units / yr</option><option>2,000–10,000 units / yr</option><option>10,000+ units / yr (Volume ODM)</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-grid">
+            <div class="field"><label for="inqName">Full Name &amp; Role *</label><input id="inqName" name="name" type="text" required placeholder="e.g. Alex Miller, VP Engineering" /></div>
+            <div class="field"><label for="inqEmail">Work Email / Company *</label><input id="inqEmail" name="email" type="email" required placeholder="alex@company.com" /></div>
+          </div>
+          <div class="field">
+            <label for="inqBrief">Project Brief &amp; Key I/O Interfaces</label>
+            <textarea id="inqBrief" name="brief" rows="3" placeholder="e.g. Dual GbE, 4× RS485, MIPI-CSI, wide temp −40°C~85°C, Ubuntu 22.04, target timeline…"></textarea>
+          </div>
+          <button type="submit" class="btn btn-primary btn-sm">Submit to Shenzhen FAE</button>
+          <span class="mono" style="font-size:11px;color:var(--muted-foreground);margin-left:8px;">Mutual NDA available upon request</span>
+          <input id="inqWebsite" name="website" type="text" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0;" aria-hidden="true" />
+          <p id="briefNote" style="font-size:12px;color:var(--muted-foreground);margin:12px 0 0;"></p>
+        </form>
+      </div>
+    </div>
+
+  <script>
+    document.getElementById('briefForm')?.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const note = document.getElementById('briefNote');
+      const btn = e.target.querySelector('button[type="submit"]');
+      const val = (id) => document.getElementById(id)?.value?.trim() ?? '';
+      const payload = {
+        chip: val('inqChip'),
+        volume: val('inqVol'),
+        services: [],
+        name: val('inqName'),
+        email: val('inqEmail'),
+        brief: val('inqBrief'),
+        website: val('inqWebsite'),
+      };
+      if (btn) { btn.disabled = true; btn.textContent = 'Submitting…'; }
+      try {
+        const r = await fetch('/api/rfq', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload),
+        });
+        const d = await r.json().catch(() => ({ ok: false }));
+        if (!r.ok || !d.ok) throw new Error('send failed');
+        e.target.reset();
+        if (note) note.textContent = 'Thanks — your brief is on its way to our Shenzhen FAE desk. We reply by email.';
+      } catch {
+        if (note) note.textContent = 'Submission failed — please email info#rockchip.dev (replace # with @).';
+      } finally {
+        if (btn) { btn.disabled = false; btn.textContent = 'Submit to Shenzhen FAE'; }
+      }
+    });
+  </script>
+</Base>
