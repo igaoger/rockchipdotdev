@@ -51,7 +51,7 @@ const docs = (await getCollection('docs')).sort((a, b) => a.data.name.localeComp
                 <h3 class="mono"><a href={`/docs/${d.data.slug}/`} style="color:var(--foreground);">{d.data.name}</a></h3>
                 <p>{d.data.source}</p>
                 <div style="display:flex;gap:8px;flex-wrap:wrap;">
-                  {d.data.datasheetUrl && <a class="btn btn-sm" href={d.data.datasheetUrl} target="_blank" rel="noopener">Official Datasheet ↗</a>}
+                  {d.data.datasheetUrl && <a class="btn btn-sm" href={d.data.datasheetUrl} target="_blank" rel="noopener">{d.data.datasheetUrl.endsWith('.pdf') ? 'Official Brief Datasheet ↗' : 'Official Product Page ↗'}</a>}
                   <a class="btn btn-sm" href={`/docs/${d.data.slug}/`}>Docs →</a>
                   <a class="btn btn-sm" href={`/chips/${d.data.slug}/`}>Chip page</a>
                 </div>

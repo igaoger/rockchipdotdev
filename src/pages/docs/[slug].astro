@@ -48,7 +48,7 @@ const allDocs = (await getCollection('docs')).sort((a, b) => a.data.name.localeC
           d.datasheetUrl && (
             <p>
               <a class="btn btn-primary" href={d.datasheetUrl} target="_blank" rel="noopener">
-                Official Datasheet — {d.name} ↗
+                {d.datasheetUrl.endsWith('.pdf') ? `Official Brief Datasheet (PDF) — ${d.name} ↗` : `Official Product Page — ${d.name} ↗`}
               </a>{' '}
               <span style="font-size:13px;color:var(--muted-foreground);">Source: {d.source}</span>
             </p>
