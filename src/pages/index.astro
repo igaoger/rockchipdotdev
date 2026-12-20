@@ -93,6 +93,46 @@ const selectorData = Object.fromEntries(
     </div>
   </div>
 
+
+  <!-- SHENZHEN FAE DESK (copied from /services/) -->
+  <section id="fae-desk">
+    <div class="wrap">
+      <div class="fae-card" style="max-width:880px;margin-left:auto;margin-right:auto;" id="brief">
+        <span class="badge">SHENZHEN FAE DESK</span>
+        <h4>Have a Rockchip project in mind?</h4>
+        <p>Send us your target SoC, key interfaces and estimated volume — an FAE reviews every brief.</p>
+        <form id="homeBriefForm">
+          <div class="form-grid">
+            <div class="field">
+              <label for="homeInqChip">Target Rockchip SoC *</label>
+              <select id="homeInqChip" name="chip">
+                <option>RK3588</option><option>RK3576</option><option>RK3566</option><option>RK3588S</option><option>RK3582</option><option>RK3572</option><option>RK3568</option><option>RK3562</option><option>RK3528</option><option>RK3399</option><option>RK3288</option><option>RK3326</option><option>RV1126</option><option>RV1126B</option><option>RV1109</option><option>RV1106</option><option>RV1106B</option><option>RV1103</option><option>RV1103B</option><option>RK1808</option><option>RK3506</option><option>RK3308</option><option>Help me choose</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="homeInqVol">Estimated Annual Volume *</label>
+              <select id="homeInqVol" name="volume">
+                <option>Prototype / 100–500 units</option><option>500–2,000 units / yr</option><option>2,000–10,000 units / yr</option><option>10,000+ units / yr (Volume ODM)</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-grid">
+            <div class="field"><label for="homeInqName">Full Name &amp; Role *</label><input id="homeInqName" name="name" type="text" autocomplete="name" required placeholder="e.g. Alex Miller, VP Engineering" /></div>
+            <div class="field"><label for="homeInqEmail">Work Email / Company *</label><input id="homeInqEmail" name="email" type="email" autocomplete="email" inputmode="email" required placeholder="alex@company.com" /></div>
+          </div>
+          <div class="field">
+            <label for="homeInqBrief">Project Brief &amp; Key I/O Interfaces</label>
+            <textarea id="homeInqBrief" name="brief" rows="3" placeholder="e.g. Dual GbE, 4× RS485, MIPI-CSI, wide temp −40°C~85°C, Ubuntu 22.04, target timeline…"></textarea>
+          </div>
+          <button type="submit" class="btn btn-primary btn-lg">Submit to Shenzhen FAE</button>
+          <span class="mono text-xs muted" style="margin-left:8px;">Mutual NDA available upon request</span>
+          <input id="homeInqWebsite" name="website" type="text" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0;" aria-hidden="true" />
+          <p id="homeBriefNote" class="text-xs muted" style="margin:12px 0 0;"></p>
+        </form>
+      </div>
+    </div>
+  </section>
+
   <!-- SOC MATRIX -->
   <section id="soc-matrix">
     <div class="wrap">
@@ -362,5 +402,27 @@ const selectorData = Object.fromEntries(
         });
       }),
     );
+  </script>
+
+  <script>
+    document.getElementById('homeBriefForm')?.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const note = document.getElementById('homeBriefNote');
+      const btn = e.target.querySelector('button[type="submit"]');
+      const val = (id) => document.getElementById(id)?.value?.trim() ?? '';
+      const payload = { chip: val('homeInqChip'), volume: val('homeInqVol'), services: [], name: val('homeInqName'), email: val('homeInqEmail'), brief: val('homeInqBrief'), website: val('homeInqWebsite') };
+      if (btn) { btn.disabled = true; btn.textContent = 'Submitting…'; }
+      try {
+        const r = await fetch('/api/rfq', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) });
+        const d = await r.json().catch(() => ({ ok: false }));
+        if (!r.ok || !d.ok) throw new Error('send failed');
+        e.target.reset();
+        if (note) note.textContent = 'Thanks — your brief is on its way to our Shenzhen FAE desk. We reply by email.';
+      } catch {
+        if (note) note.textContent = 'Submission failed — please email info#rockchip.dev (replace # with @).';
+      } finally {
+        if (btn) { btn.disabled = false; btn.textContent = 'Submit to Shenzhen FAE'; }
+      }
+    });
   </script>
 </Base>
