@@ -23,7 +23,7 @@ const d = sol.data;
     </nav>
     <span class="badge badge-accent">{d.industry}</span>
     <h1>{d.title}</h1>
-    <p style="color:var(--muted-foreground);">
+    <p class="muted">
       {d.badge}{d.rev ? ` · ${d.rev}` : ''}{d.os ? ` · ${d.os}` : ''}{d.emc ? ` · ${d.emc}` : ''}
     </p>
     <div class="prose"><Content /></div>

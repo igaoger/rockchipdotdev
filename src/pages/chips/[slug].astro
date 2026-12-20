@@ -55,7 +55,7 @@ const specRows: [string, string | undefined][] = [
       {d.status && <span class="badge badge-muted">● {d.status}</span>}
     </div>
     <h1 class="mono">Rockchip {d.name}</h1>
-    {d.description && <p style="color:var(--muted-foreground);max-width:860px;">{d.description}</p>}
+    {d.description && <p class="muted" style="max-width:860px;">{d.description}</p>}
     {d.tags && <div>{d.tags.map((t) => <span class="tag">{t}</span>)}</div>}
 
     <h2>Key Specifications</h2>
@@ -78,7 +78,7 @@ const specRows: [string, string | undefined][] = [
           {d.faqs.map((f) => (
             <div>
               <h3>{f.q}</h3>
-              <p style="color:var(--muted-foreground);max-width:860px;">{f.a}</p>
+              <p class="muted" style="max-width:860px;">{f.a}</p>
             </div>
           ))}
         </section>

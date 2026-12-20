@@ -32,7 +32,7 @@ const allDocs = (await getCollection('docs')).sort((a, b) => a.data.name.localeC
         <div class="fae-card">
           <span class="badge">SHENZHEN FAE DESK</span>
           <h4>Evaluating {d.name} for a commercial product?</h4>
-          <p>Get a <strong style="color:var(--foreground);">free schematic review</strong>, SOM evaluation kit quote, or custom carrier board feasibility check from our Shenzhen hardware engineers.</p>
+          <p>Get a <strong class="title-link">free schematic review</strong>, SOM evaluation kit quote, or custom carrier board feasibility check from our Shenzhen hardware engineers.</p>
           <a class="btn btn-primary btn-sm" href="/services/#brief">Talk to an FAE</a>
         </div>
       </aside>
@@ -41,8 +41,8 @@ const allDocs = (await getCollection('docs')).sort((a, b) => a.data.name.localeC
           <a href="/">Home</a><span aria-hidden="true">›</span><a href="/docs/">Docs</a><span aria-hidden="true">›</span><b aria-current="page">{d.name}</b>
         </nav>
         <h1>Rockchip {d.name} Datasheet, TRM &amp; Developer Documentation</h1>
-        {d.rev && <p class="mono" style="font-size:13px;color:var(--muted-foreground);">{d.rev}</p>}
-        {d.verified && <p style="font-size:13.5px;">✓ {d.verified}</p>}
+        {d.rev && <p class="mono text-sm muted">{d.rev}</p>}
+        {d.verified && <p class="text-sm">✓ {d.verified}</p>}
         {d.status && <p><span class="badge badge-muted">● {d.status}</span></p>}
         {
           d.datasheetUrl && (
@@ -50,7 +50,7 @@ const allDocs = (await getCollection('docs')).sort((a, b) => a.data.name.localeC
               <a class="btn btn-primary" href={d.datasheetUrl} target="_blank" rel="noopener">
                 {d.datasheetUrl.endsWith('.pdf') ? `Official Brief Datasheet (PDF) — ${d.name} ↗` : `Official Product Page — ${d.name} ↗`}
               </a>{' '}
-              <span style="font-size:13px;color:var(--muted-foreground);">Source: {d.source}</span>
+              <span class="text-sm muted">Source: {d.source}</span>
             </p>
           )
         }

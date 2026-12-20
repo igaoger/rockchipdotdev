@@ -31,15 +31,15 @@ const allPosts = (await getCollection('blog'))
       {d.chips && d.chips.map((chip) => <span class="tag">{chip}</span>)}
     </div>
     <h1>{d.title}</h1>
-    <p style="color:var(--muted-foreground);font-size:14px;">
+    <p class="text-sm muted">
       {d.author}{d.date ? ` · ${d.date}` : ''}{d.updated && d.updated !== d.date ? ` · Updated ${d.updated}` : ''}{d.readMinutes ? ` · ${d.readMinutes} min read` : ''}
     </p>
-    {d.image && <img src={d.image} alt={d.imageAlt ?? d.title} style="border-radius:14px;width:100%;aspect-ratio:21/9;object-fit:cover;margin:8px 0 20px;" loading="lazy" />}
+    {d.image && <img src={d.image} alt={d.imageAlt ?? d.title} class="img-cover" style="aspect-ratio:21/9;margin:8px 0 24px;" loading="lazy" />}
     <div class="prose"><Content /></div>
     <div class="fae-card" style="max-width:860px;">
       <span class="badge">SHENZHEN FAE DESK</span>
       <h4>Working on a Rockchip design?</h4>
-      <p>Get a <strong style="color:var(--foreground);">free schematic review</strong> or a SOM evaluation kit quote from our Shenzhen hardware engineers.</p>
+      <p>Get a <strong class="title-link">free schematic review</strong> or a SOM evaluation kit quote from our Shenzhen hardware engineers.</p>
       <a class="btn btn-primary btn-sm" href="/services/#brief">Talk to an FAE</a>
     </div>
     {

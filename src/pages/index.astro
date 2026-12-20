@@ -62,8 +62,8 @@ const selectorData = Object.fromEntries(
             <span>RK3588 · 8nm · 6 TOPS</span><span>RK3576 · 8nm · 6 TOPS*</span><span>RK3566 · 22nm · 1 TOPS</span>
           </div>
           <div class="hero-ctas">
-            <a class="btn btn-primary" href="/services/#brief">Submit BOM / Hardware Spec →</a>
-            <a class="btn btn-secondary" href="/docs/">Explore Rockchip Datasheets &amp; Docs</a>
+            <a class="btn btn-primary btn-lg" href="/services/#brief">Submit BOM / Hardware Spec →</a>
+            <a class="btn btn-lg" href="/docs/">Explore Rockchip Datasheets &amp; Docs</a>
           </div>
         </div>
         <div class="selector-card" aria-label="Interactive Rockchip SoC selector">
@@ -110,8 +110,8 @@ const selectorData = Object.fromEntries(
       <div class="grid3">
         {featured.map((c) => <ChipCard chip={c} />)}
       </div>
-      <h3 style="margin:20px 0 8px;font-size:20px;">Full Chip Catalog</h3>
-      <div role="tablist" aria-label="Chip catalog filter" style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px;">
+      <h3 class="mt-6">Full Chip Catalog</h3>
+      <div role="tablist" aria-label="Chip catalog filter" style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px;">
         <button class="btn btn-sm chip-filter active" data-f="all">All</button>
         <button class="btn btn-sm chip-filter" data-f="featured">★ Featured</button>
         <button class="btn btn-sm chip-filter" data-f="flagship">Flagship</button>
@@ -160,7 +160,7 @@ const selectorData = Object.fromEntries(
           </tr>
         </tbody>
       </table>
-      <p style="font-size:12px;color:var(--muted-foreground)">
+      <p class="text-xs muted">
         * The RK3576 NPU rating is 6 TOPS at INT8 with sparsity, per the official Brief Datasheet. J / M
         industrial and automotive variants may run at lower clocks — confirm against the variant datasheet
         before design-in.
@@ -184,15 +184,15 @@ const selectorData = Object.fromEntries(
           solutions.map((s) => (
             <article class="card">
               <span class="badge badge-accent">{s.data.industry}</span>
-              <h3 style="margin-top:10px;"><a href={`/solutions/${s.data.slug}/`} style="color:var(--foreground);">{s.data.title}</a></h3>
+              <h3 class="mt-2"><a href={`/solutions/${s.data.slug}/`} class="title-link">{s.data.title}</a></h3>
               <p>{s.data.badge}</p>
               <a href={`/solutions/${s.data.slug}/`}>View reference design →</a>
             </article>
           ))
         }
       </div>
-      <div style="margin-top:16px;">
-        <img src="/assets/hero-board.webp" alt="Rockchip RK3588 development board — system-on-module with Ethernet, USB and HDMI ports" style="border-radius:14px;width:100%;aspect-ratio:21/6;object-fit:cover;" loading="lazy" />
+      <div class="mt-4">
+        <img src="/assets/hero-board.webp" alt="Rockchip RK3588 development board — system-on-module with Ethernet, USB and HDMI ports" class="img-cover" style="aspect-ratio:21/6;" loading="lazy" />
       </div>
     </div>
   </section>
@@ -200,17 +200,17 @@ const selectorData = Object.fromEntries(
   <!-- ODM -->
   <section id="odm-capabilities" class="alt">
     <div class="wrap">
-      <div style="text-align:center;max-width:760px;margin:0 auto 17px;">
+      <div style="text-align:center;max-width:760px;margin:0 auto 32px;">
         <div class="kicker">Shenzhen Hardware Engineering &amp; Manufacturing</div>
-        <h2 style="font-size:clamp(24px,3.2vw,32px);margin:10px 0 12px;">Custom Rockchip Hardware Development — From Schematic to Volume SMT Production</h2>
-        <p style="color:var(--muted-foreground);margin:0;">As a Rockchip ODM manufacturer in Shenzhen, our direct access to the local component ecosystem and PCBA lines compresses your hardware time-to-market.</p>
-        <div style="margin-top:12px;"><a class="view-all-link" href="/services/#brief">View all services →</a></div>
+        <h2>Custom Rockchip Hardware Development — From Schematic to Volume SMT Production</h2>
+        <p class="muted">As a Rockchip ODM manufacturer in Shenzhen, our direct access to the local component ecosystem and PCBA lines compresses your hardware time-to-market.</p>
+        <div class="mt-4"><a class="view-all-link" href="/services/#brief">View all services →</a></div>
       </div>
       <div class="grid4">
-        <div class="card" style="background:var(--muted);"><div style="font-size:26px;font-weight:700;">72 <small>Hours</small></div><h3 style="font-size:15px;margin-top:6px;">Schematic &amp; BOM Review</h3><p style="font-size:12px;">Architecture review with senior FAEs: pinmux validation, power-tree audit and BOM cost optimization.</p></div>
-        <div class="card" style="background:var(--muted);"><div style="font-size:26px;font-weight:700;color:var(--primary-hover);">15 <small>Days</small></div><h3 style="font-size:15px;margin-top:6px;">Rapid Carrier Board Prototyping</h3><p style="font-size:12px;">Impedance-controlled PCB layout with local quick-turn fabrication and prototype SMT assembly.</p></div>
-        <div class="card" style="background:var(--muted);"><div style="font-size:26px;font-weight:700;color:var(--accent);">10+ <small>Years</small></div><h3 style="font-size:15px;margin-top:6px;">Rockchip BSP &amp; Kernel Expertise</h3><p style="font-size:12px;">U-Boot, Linux Device Tree bring-up, MIPI-CSI ISP tuning and RKNN / RKLLM NPU model quantization.</p></div>
-        <div class="card" style="background:var(--muted);"><div style="font-size:24px;font-weight:700;color:var(--success);">ISO 9001</div><h3 style="font-size:15px;margin-top:6px;">Shenzhen SMT &amp; Turnkey Assembly</h3><p style="font-size:12px;">SPI, 3D AOI, X-Ray BGA inspection and thermal burn-in — from pilot runs to volume production.</p></div>
+        <div class="card" style="background:var(--muted);"><div class="stat-num">72 <small>Hours</small></div><h3 class="mt-2">Schematic &amp; BOM Review</h3><p class="text-xs">Architecture review with senior FAEs: pinmux validation, power-tree audit and BOM cost optimization.</p></div>
+        <div class="card" style="background:var(--muted);"><div class="stat-num text-primary">15 <small>Days</small></div><h3 class="mt-2">Rapid Carrier Board Prototyping</h3><p class="text-xs">Impedance-controlled PCB layout with local quick-turn fabrication and prototype SMT assembly.</p></div>
+        <div class="card" style="background:var(--muted);"><div class="stat-num text-accent">10+ <small>Years</small></div><h3 class="mt-2">Rockchip BSP &amp; Kernel Expertise</h3><p class="text-xs">U-Boot, Linux Device Tree bring-up, MIPI-CSI ISP tuning and RKNN / RKLLM NPU model quantization.</p></div>
+        <div class="card" style="background:var(--muted);"><div class="stat-num text-success">ISO 9001</div><h3 class="mt-2">Shenzhen SMT &amp; Turnkey Assembly</h3><p class="text-xs">SPI, 3D AOI, X-Ray BGA inspection and thermal burn-in — from pilot runs to volume production.</p></div>
       </div>
     </div>
   </section>
@@ -231,26 +231,26 @@ const selectorData = Object.fromEntries(
           cases.filter((c) => !c.data.noindex).slice(0, 3).map((c) => (
             <article class="card">
               <div class="chip-meta"><span class="badge badge-accent">{c.data.badge}</span><span class="badge badge-muted">{c.data.type}</span></div>
-              <h3><a href={`/cases/${c.data.slug}/`} style="color:var(--foreground);">{c.data.title}</a></h3>
+              <h3><a href={`/cases/${c.data.slug}/`} class="title-link">{c.data.title}</a></h3>
               <a href={`/cases/${c.data.slug}/`}>Read →</a>
             </article>
           ))
         }
       </div>
-      <div class="grid2" style="margin-top:16px;">
-        <article class="card" style="padding:0;overflow:hidden;">
-          <img src="/assets/industrial.webp" alt="Rockchip RK3566 industrial computer — HMI control panel and robotic arm in a smart factory" style="aspect-ratio:16/7;object-fit:cover;width:100%;" loading="lazy" />
-          <div style="padding:24px;">
+      <div class="grid2 mt-4">
+        <article class="card card-media">
+          <img src="/assets/industrial.webp" alt="Rockchip RK3566 industrial computer — HMI control panel and robotic arm in a smart factory" loading="lazy" />
+          <div class="card-body">
             <span class="badge badge-primary-soft">RK3566 · Industrial</span>
-            <h3 style="margin-top:10px;"><a href="/solutions/industrial-hmi-gateway/" style="color:var(--foreground);">Industrial Gateway + HMI Reference Design</a></h3>
+            <h3 class="mt-2"><a href="/solutions/industrial-hmi-gateway/" class="title-link">Industrial Gateway + HMI Reference Design</a></h3>
             <p>A featured RK3566 industrial computer reference design with single Gigabit Ethernet, RS485 (via UART) options and Android + Linux partitioning for factory-line HMI and gateway products — customizable to your panel, I/O and temperature range.</p>
           </div>
         </article>
-        <article class="card" style="padding:0;overflow:hidden;">
-          <img src="/assets/aiot.webp" alt="Rockchip RK3588 edge AI box with smart display terminal and camera modules" style="aspect-ratio:16/7;object-fit:cover;width:100%;" loading="lazy" />
-          <div style="padding:24px;">
+        <article class="card card-media">
+          <img src="/assets/aiot.webp" alt="Rockchip RK3588 edge AI box with smart display terminal and camera modules" loading="lazy" />
+          <div class="card-body">
             <span class="badge badge-accent">RK3588 · Edge AI</span>
-            <h3 style="margin-top:10px;"><a href="/cases/multi-camera-edge-ai-box-rk3588/" style="color:var(--foreground);">Multi-Camera Edge AI Analytics Box</a></h3>
+            <h3 class="mt-2"><a href="/cases/multi-camera-edge-ai-box-rk3588/" class="title-link">Multi-Camera Edge AI Analytics Box</a></h3>
             <p>4 camera inputs, on-device inference and 8K HDMI output for review on a large screen. The RK3588's 6 TOPS NPU and multi-stream decode decided the selection; thermal design uses an aluminum enclosure plus a fan curve.</p>
           </div>
         </article>
@@ -294,9 +294,9 @@ const selectorData = Object.fromEntries(
           posts.map((p) => (
             <article class="card">
               <span class="badge badge-muted">{p.data.category}</span>
-              <h3 style="margin-top:10px;"><a href={`/blog/${p.data.slug}/`} style="color:var(--foreground);">{p.data.title}</a></h3>
+              <h3 class="mt-2"><a href={`/blog/${p.data.slug}/`} class="title-link">{p.data.title}</a></h3>
               <p>{p.data.excerpt}</p>
-              <p style="font-size:12px;">{p.data.date}{p.data.readMinutes ? ` · ${p.data.readMinutes} min read` : ''}</p>
+              <p class="text-xs">{p.data.date}{p.data.readMinutes ? ` · ${p.data.readMinutes} min read` : ''}</p>
             </article>
           ))
         }
@@ -321,9 +321,9 @@ const selectorData = Object.fromEntries(
         <summary>Are you Rockchip official?</summary>
         <p>No. We are an independent Shenzhen design house and ODM partner building solutions on Rockchip SoCs. For authoritative chip information, always refer to Rockchip's official releases.</p>
       </details>
-      <div style="text-align:center;margin-top:20px;">
-        <h3 style="font-size:22px;margin:0 0 8px;">Have a Rockchip project in mind?</h3>
-        <p style="color:var(--muted-foreground);margin:0 0 16px;">Send us your target SoC, key interfaces and estimated volume — an FAE reviews every brief.</p>
+      <div class="mt-6" style="text-align:center;">
+        <h3>Have a Rockchip project in mind?</h3>
+        <p class="muted">Send us your target SoC, key interfaces and estimated volume — an FAE reviews every brief.</p>
         <a class="btn btn-primary" href="/services/#brief">Request Hardware Quote →</a>
       </div>
     </div>

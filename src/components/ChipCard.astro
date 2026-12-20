@@ -16,7 +16,7 @@ const d = chip.data;
     {d.process && <span class="badge badge-muted">{d.process}</span>}
   </div>
   <h3>
-    <a href={`/chips/${d.slug}/`} style="color:var(--foreground);">{d.name}</a>
+    <a href={`/chips/${d.slug}/`} class="title-link">{d.name}</a>
   </h3>
   <p class="chip-specs">
     {d.cpu && <><b>CPU</b> {d.cpu}<br /></>}

@@ -14,7 +14,7 @@ const posts = (await getCollection('blog')).sort((a, b) => (b.data.date ?? '').l
     <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">›</span><b aria-current="page">Blog</b></nav>
     <div class="kicker sky">Engineering Blog</div>
     <h1>Rockchip Blog</h1>
-    <p style="color:var(--muted-foreground);max-width:760px;">
+    <p class="lead" style="max-width:760px;">
       Selection guides, SoC comparisons and engineering notes from our Shenzhen hardware team — RK3588,
       RK3576, RK3566 and the Rockchip vision line, written for engineers evaluating Rockchip processors.
     </p>
@@ -31,12 +31,12 @@ const posts = (await getCollection('blog')).sort((a, b) => (b.data.date ?? '').l
         posts.map((p) => (
           <article class="card">
             {p.data.image && (
-              <img src={p.data.image} alt={p.data.imageAlt ?? p.data.title} style="border-radius:8px;width:100%;aspect-ratio:16/9;object-fit:cover;margin-bottom:12px;" loading="lazy" />
+              <img src={p.data.image} alt={p.data.imageAlt ?? p.data.title} class="img-cover" style="aspect-ratio:16/9;margin-bottom:16px;" loading="lazy" />
             )}
             <span class="badge badge-muted">{p.data.category}</span>
-            <h3 style="margin-top:10px;"><a href={`/blog/${p.data.slug}/`} style="color:var(--foreground);">{p.data.title}</a></h3>
+            <h3 class="mt-2"><a href={`/blog/${p.data.slug}/`} class="title-link">{p.data.title}</a></h3>
             <p>{p.data.excerpt}</p>
-            <p style="font-size:12px;">{p.data.author} · {p.data.date}{p.data.readMinutes ? ` · ${p.data.readMinutes} min read` : ''}</p>
+            <p class="text-xs">{p.data.author} · {p.data.date}{p.data.readMinutes ? ` · ${p.data.readMinutes} min read` : ''}</p>
           </article>
         ))
       }

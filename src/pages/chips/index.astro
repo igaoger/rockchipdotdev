@@ -20,15 +20,15 @@ for (const c of chips) {
     <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">›</span><b aria-current="page">Chips</b></nav>
     <div class="kicker">Silicon Portfolio</div>
     <h1>Rockchip SoC Catalog — All 22 In-Production Chips</h1>
-    <p style="color:var(--muted-foreground);max-width:760px;">
+    <p class="lead" style="max-width:760px;">
       Every Rockchip application processor, vision processor and audio / control SoC we design with — verified
       specifications, official datasheet links and SOM / carrier-board ODM services from Shenzhen. Start with
-      the featured trio: <strong style="color:var(--foreground);">RK3588, RK3576 and RK3566</strong>.
+      the featured trio: <strong class="title-link">RK3588, RK3576 and RK3566</strong>.
     </p>
     {
       Object.entries(groups).map(([group, list]) => (
         <>
-          <h2 style="margin-top:32px;">{group}</h2>
+          <h2 class="mt-8">{group}</h2>
           <div class="grid3">
             {list.map((c) => <ChipCard chip={c} />)}
           </div>

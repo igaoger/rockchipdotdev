@@ -14,7 +14,7 @@ const solutions = await getCollection('solutions');
     <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">›</span><b aria-current="page">Solutions</b></nav>
     <div class="kicker sky">Turnkey Hardware Reference Architectures</div>
     <h1>Rockchip Industry Solutions &amp; Reference Designs</h1>
-    <p style="color:var(--muted-foreground);max-width:760px;">
+    <p class="lead" style="max-width:760px;">
       Production-proven Rockchip carrier board designs with the SoC at the center — full board-level I/O
       matrices, system block diagrams and customization services for edge AI, industrial control, robotics and
       digital signage. Open any solution for its detail page.
@@ -24,9 +24,9 @@ const solutions = await getCollection('solutions');
         solutions.map((s) => (
           <article class="card">
             <span class="badge badge-accent">{s.data.industry}</span>
-            <h3 style="margin-top:10px;"><a href={`/solutions/${s.data.slug}/`} style="color:var(--foreground);">{s.data.title}</a></h3>
+            <h3 class="mt-2"><a href={`/solutions/${s.data.slug}/`} class="title-link">{s.data.title}</a></h3>
             <p>{s.data.badge}</p>
-            <p style="font-size:13px;">{s.data.chip} · {s.data.os}</p>
+            <p class="text-sm">{s.data.chip} · {s.data.os}</p>
             <a href={`/solutions/${s.data.slug}/`}>View reference design →</a>
           </article>
         ))

@@ -14,7 +14,7 @@ const cases = await getCollection('cases');
     <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">›</span><b aria-current="page">Cases</b></nav>
     <div class="kicker sky">Engineering Guides &amp; Case Studies</div>
     <h1>Rockchip Case Studies, Benchmarks &amp; Engineering Guides</h1>
-    <p style="color:var(--muted-foreground);max-width:760px;">
+    <p class="lead" style="max-width:760px;">
       Solution architectures built on Rockchip silicon: what each chip combination can implement and how
       the implementation works, based on published specifications — alongside engineering guides on SoC
       selection, Linux &amp; Device Tree porting and wide-temperature carrier design.
@@ -24,8 +24,8 @@ const cases = await getCollection('cases');
         cases.map((c) => (
           <article class="card">
             <div class="chip-meta"><span class="badge badge-accent">{c.data.badge}</span><span class="badge badge-muted">{c.data.type}</span></div>
-            <h3><a href={`/cases/${c.data.slug}/`} style="color:var(--foreground);">{c.data.title}</a></h3>
-            {c.data.chip && <p style="font-size:13px;">{c.data.chip}</p>}
+            <h3><a href={`/cases/${c.data.slug}/`} class="title-link">{c.data.title}</a></h3>
+            {c.data.chip && <p class="text-sm">{c.data.chip}</p>}
             <a href={`/cases/${c.data.slug}/`}>Read →</a>
           </article>
         ))
