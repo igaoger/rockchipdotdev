@@ -62,8 +62,8 @@ const selectorData = Object.fromEntries(
             <span>RK3588 · 8nm · 6 TOPS</span><span>RK3576 · 8nm · 6 TOPS*</span><span>RK3566 · 22nm · 1 TOPS</span>
           </div>
           <div class="hero-ctas">
+            <a class="btn btn-primary" href="/services/#brief">Submit BOM / Hardware Spec →</a>
             <a class="btn btn-secondary" href="/docs/">Explore Rockchip Datasheets &amp; Docs</a>
-            <a class="btn" href="/services/#brief">Submit BOM / Hardware Spec →</a>
           </div>
         </div>
         <div class="selector-card" aria-label="Interactive Rockchip SoC selector">
@@ -228,7 +228,7 @@ const selectorData = Object.fromEntries(
       </div>
       <div class="grid3">
         {
-          cases.slice(0, 3).map((c) => (
+          cases.filter((c) => !c.data.noindex).slice(0, 3).map((c) => (
             <article class="card">
               <div class="chip-meta"><span class="badge badge-accent">{c.data.badge}</span><span class="badge badge-muted">{c.data.type}</span></div>
               <h3><a href={`/cases/${c.data.slug}/`} style="color:var(--foreground);">{c.data.title}</a></h3>
@@ -242,8 +242,8 @@ const selectorData = Object.fromEntries(
           <img src="/assets/industrial.webp" alt="Rockchip RK3566 industrial computer — HMI control panel and robotic arm in a smart factory" style="aspect-ratio:16/7;object-fit:cover;width:100%;" loading="lazy" />
           <div style="padding:24px;">
             <span class="badge badge-primary-soft">RK3566 · Industrial</span>
-            <h3 style="margin-top:10px;"><a href="/cases/industrial-gateway-hmi-rk3566/" style="color:var(--foreground);">Industrial Gateway + 7″ HMI All-in-One</a></h3>
-            <p>The customer's x86 IPC was expensive and power-hungry. We moved them to a featured RK3566 Rockchip industrial computer design with single Gigabit Ethernet, RS485 (via UART) options and Android + Linux partitioning, validated across a wide temperature range for factory lines.</p>
+            <h3 style="margin-top:10px;"><a href="/solutions/industrial-hmi-gateway/" style="color:var(--foreground);">Industrial Gateway + HMI Reference Design</a></h3>
+            <p>A featured RK3566 industrial computer reference design with single Gigabit Ethernet, RS485 (via UART) options and Android + Linux partitioning for factory-line HMI and gateway products — customizable to your panel, I/O and temperature range.</p>
           </div>
         </article>
         <article class="card" style="padding:0;overflow:hidden;">

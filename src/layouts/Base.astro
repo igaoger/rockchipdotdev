@@ -57,6 +57,7 @@ const activeKey = path === '/' ? '' : path.split('/')[1];
     {jsonLd && <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />}
   </head>
   <body>
+    <a class="skip-link" href="#main">Skip to content</a>
     <header class="site-header">
       <div class="wrap">
         <a class="brand" href="/">rockchip<span>.dev</span></a>
@@ -69,13 +70,35 @@ const activeKey = path === '/' ? '' : path.split('/')[1];
             ))
           }
         </nav>
-        <a class="btn btn-primary btn-sm nav-cta" href="/services/">Request a Quote</a>
+        <a class="btn btn-primary btn-sm nav-cta" href="/services/#brief">Request a Quote</a>
+        <details class="mobile-menu">
+          <summary aria-label="Open navigation menu">Menu</summary>
+          <nav aria-label="Mobile">
+            {
+              nav.map((item) => (
+                <a class={`nav-link${activeKey === item.key ? ' active' : ''}`} href={item.href}>
+                  {item.label}
+                </a>
+              ))
+            }
+            <a class="btn btn-primary" href="/services/#brief">Request a Quote</a>
+          </nav>
+        </details>
       </div>
     </header>
 
-    <main>
+    <main id="main">
       <slot />
     </main>
+
+    {
+      !path.startsWith('/services') && (
+        <div class="mobile-cta-bar">
+          <a class="btn btn-primary" href="/services/#brief">Request a Quote →</a>
+          <a class="btn" href="/docs/">Datasheets</a>
+        </div>
+      )
+    }
 
     <footer class="site-footer">
       <div class="wrap">
@@ -107,7 +130,7 @@ const activeKey = path === '/' ? '' : path.split('/')[1];
             <a class="flink" href="/blog/rk3588-vs-rk3576/">RK3588 vs RK3576 for Edge AI</a>
             <a class="flink" href="/blog/rk3576-selection-guide/">RK3576 Selection Guide</a>
             <p>Shenzhen, China<br />Use the quote form for FAE support, BOM review and ODM inquiries — mutual NDA available on request.</p>
-            <a class="btn btn-primary btn-sm" href="/services/">Request Hardware Quote</a>
+            <a class="btn btn-primary btn-sm" href="/services/#brief">Request Hardware Quote</a>
           </div>
         </div>
         <p class="footer-note">

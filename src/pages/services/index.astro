@@ -71,8 +71,8 @@ import Base from '../../layouts/Base.astro';
             </div>
           </div>
           <div class="form-grid">
-            <div class="field"><label for="inqName">Full Name &amp; Role *</label><input id="inqName" name="name" type="text" required placeholder="e.g. Alex Miller, VP Engineering" /></div>
-            <div class="field"><label for="inqEmail">Work Email / Company *</label><input id="inqEmail" name="email" type="email" required placeholder="alex@company.com" /></div>
+            <div class="field"><label for="inqName">Full Name &amp; Role *</label><input id="inqName" name="name" type="text" autocomplete="name" required placeholder="e.g. Alex Miller, VP Engineering" /></div>
+            <div class="field"><label for="inqEmail">Work Email / Company *</label><input id="inqEmail" name="email" type="email" autocomplete="email" inputmode="email" required placeholder="alex@company.com" /></div>
           </div>
           <div class="field">
             <label for="inqBrief">Project Brief &amp; Key I/O Interfaces</label>

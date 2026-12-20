@@ -33,7 +33,7 @@ const allDocs = (await getCollection('docs')).sort((a, b) => a.data.name.localeC
           <span class="badge">SHENZHEN FAE DESK</span>
           <h4>Evaluating {d.name} for a commercial product?</h4>
           <p>Get a <strong style="color:var(--foreground);">free schematic review</strong>, SOM evaluation kit quote, or custom carrier board feasibility check from our Shenzhen hardware engineers.</p>
-          <a class="btn btn-primary btn-sm" href="/services/">Talk to an FAE</a>
+          <a class="btn btn-primary btn-sm" href="/services/#brief">Talk to an FAE</a>
         </div>
       </aside>
       <div class="docs-main">
@@ -57,7 +57,7 @@ const allDocs = (await getCollection('docs')).sort((a, b) => a.data.name.localeC
         <div class="prose"><Content /></div>
         <div style="display:flex;gap:8px;flex-wrap:wrap;margin:24px 0 48px;">
           <a class="btn btn-sm" href={`/chips/${d.slug}/`}>{d.name} Chip Page — Specs &amp; ODM →</a>
-          <a class="btn btn-primary btn-sm" href="/services/">Start a Project with {d.name} →</a>
+          <a class="btn btn-primary btn-sm" href="/services/#brief">Start a Project with {d.name} →</a>
           <a class="btn btn-sm" href="/docs/">← All Docs</a>
         </div>
       </div>
