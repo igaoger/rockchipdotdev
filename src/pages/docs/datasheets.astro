@@ -1,0 +1,77 @@
+---
+import Base from '../../layouts/Base.astro';
+import { getCollection } from 'astro:content';
+
+const docs = (await getCollection('docs')).sort((a, b) => a.data.name.localeCompare(b.data.name));
+const briefs = docs.filter((d) => d.data.datasheetUrl?.endsWith('.pdf'));
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'CollectionPage',
+  name: 'Rockchip Datasheets — Official Brief Datasheet Downloads',
+  url: 'https://rockchip.dev/docs/datasheets/',
+  description:
+    'Official Rockchip Brief Datasheet PDF links for RK3588, RK3576, RK3566 and other SoCs, plus documentation status for all 22 in-production chips.',
+};
+---
+
+<Base
+  title="Rockchip Datasheets — Official Brief Datasheet PDFs for 22 SoCs"
+  description="Download official Rockchip Brief Datasheet PDFs (RK3588, RK3576, RK3566, RK3568, RV1106 and more) direct from rock-chips.com. Full datasheets and TRMs available on request."
+  path="/docs/datasheets/"
+  jsonLd={jsonLd}
+>
+  <div class="wrap">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">›</span><a href="/docs/">Docs</a><span aria-hidden="true">›</span><b aria-current="page">Datasheets</b></nav>
+    <div class="kicker sky">Silicon Documentation</div>
+    <h1>Rockchip Datasheets</h1>
+    <p class="lead" style="max-width:760px;">
+      Every datasheet link on this page points to Rockchip's own website — no mirrored copies, no
+      download walls. {briefs.length} of the 22 in-production SoCs have a public Brief Datasheet PDF;
+      for the rest, the official product page is linked and the full datasheet is available on request.
+    </p>
+    <p style="max-width:760px;">
+      A Brief Datasheet covers the headline specifications — CPU, GPU, NPU, memory, video, interfaces
+      and package — and is the right document for chip selection. Register-level detail lives in the
+      full Datasheet and TRM, which Rockchip does not publish as public downloads; request the current
+      revision through our <a href="/services/#brief">Shenzhen FAE desk</a> with your project brief.
+      This site is not affiliated with Rockchip.
+    </p>
+    <table class="spec-table">
+        <thead>
+          <tr><th>Chip</th><th>Official datasheet</th><th>Documentation</th><th>Chip page</th></tr>
+        </thead>
+        <tbody>
+          {
+            docs.map((d) => (
+              <tr>
+                <td class="mono"><b>{d.data.name}</b></td>
+                <td>
+                  {d.data.datasheetUrl ? (
+                    <a href={d.data.datasheetUrl} target="_blank" rel="noopener">
+                      {d.data.datasheetUrl.endsWith('.pdf')
+                        ? `${d.data.name} Brief Datasheet (PDF) ↗`
+                        : `Official ${d.data.name} product page ↗`}
+                    </a>
+                  ) : (
+                    <span>No public direct link — <a href="/services/#brief">available on request</a></span>
+                  )}
+                </td>
+                <td><a href={`/docs/${d.data.slug}/`}>{d.data.name} docs &amp; SDK</a></td>
+                <td><a href={`/chips/${d.data.slug}/`}>{d.data.name} specs</a></td>
+              </tr>
+            ))
+          }
+        </tbody>
+    </table>
+    <h2>Which document do you need?</h2>
+    <p style="max-width:760px;">
+      For selection and BOM scoping, the Brief Datasheet plus our per-chip specification tables are
+      enough. For carrier-board design you will also need the full Datasheet (pinout, electrical
+      characteristics), the TRM (register map), the reference schematic and the SDK/BSP pack — all
+      distributed through engineering channels rather than public download. Tell us the chip, target
+      application and annual volume via the <a href="/services/#brief">enquiry form</a> and we will
+      send the current revision pack for your project.
+    </p>
+    <p><a class="btn" href="/docs/">All 22 SoC docs →</a> <a class="btn" href="/services/#brief">Request full datasheet / TRM</a></p>
+  </div>
+</Base>
