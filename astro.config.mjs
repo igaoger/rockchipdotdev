@@ -13,7 +13,6 @@ import sitemap from '@astrojs/sitemap';
 const SAMPLE_PAGES = [
   '/blog/linux-6-1-dts-porting-rk3566-rk3568/',
   '/blog/rk3576-vs-rk3588-bom-cost/',
-  '/blog/wide-temp-carrier-board-design/',
 ];
 
 export default defineConfig({
