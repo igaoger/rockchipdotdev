@@ -10,9 +10,7 @@ import sitemap from '@astrojs/sitemap';
 // with real public case references). Their frontmatter carries
 // `noindex: true`; keep them out of the sitemap too. Blog posts are real
 // content since 2026-12-19 and stay indexable. Index pages stay indexable.
-const SAMPLE_PAGES = [
-  '/blog/rk3576-vs-rk3588-bom-cost/',
-];
+const SAMPLE_PAGES = [];
 
 export default defineConfig({
   site: 'https://rockchip.dev',
