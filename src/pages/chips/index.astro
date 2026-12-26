@@ -28,7 +28,7 @@ for (const c of chips) {
     {
       Object.entries(groups).map(([group, list]) => (
         <>
-          <h2 class="mt-8">{group}</h2>
+          <h2 class="mt-8" id={group === 'Flagship AIoT' ? 'flagship' : group === 'Mainstream AIoT' ? 'mainstream' : group === 'Vision & AI Vision' ? 'vision' : 'entry'}>{group}</h2>
           <div class="grid3">
             {list.map((c) => <ChipCard chip={c} />)}
           </div>

@@ -10,6 +10,15 @@ const docs = (await getCollection('docs')).sort((a, b) => a.data.name.localeComp
 const posts = (await getCollection('blog')).filter((p) => !p.data.noindex).sort((a, b) => (b.data.date ?? '').localeCompare(a.data.date ?? '')).slice(0, 6);
 
 const trio = ['rk3588', 'rk3576', 'rk3566'].map((slug) => chips.find((c) => c.data.slug === slug)!);
+const categories = [
+  { id: 'flagship', label: 'Flagship AIoT', blurb: '8K display, 6 TOPS NPU and multi-stream video for edge AI boxes and premium terminals.' },
+  { id: 'mainstream', label: 'Mainstream AIoT', blurb: '4K signage, HMI, gateways and industrial controllers — the volume design-in range.' },
+  { id: 'vision', label: 'Vision & AI Vision', blurb: 'ISP-first camera SoCs for IP cameras, AI vision modules and NPU co-processing.' },
+  { id: 'entry', label: 'Audio & Control', blurb: 'Cost-optimized SoCs for audio, control panels and entry-level connected devices.' },
+].map((cat) => ({ ...cat, list: chips.filter((c) => c.data.series === cat.id) }));
+const featuredDocs = ['rk3588', 'rk3576', 'rk3566', 'rv1126b', 'rk3568', 'rv1106']
+  .map((slug) => docs.find((d) => d.data.slug === slug)!)
+  .filter(Boolean);
 const selectorData = Object.fromEntries(
   featured.map((c) => [
     c.data.slug,
@@ -149,21 +158,24 @@ const selectorData = Object.fromEntries(
       <div class="grid3">
         {featured.map((c) => <ChipCard chip={c} />)}
       </div>
-      <h3 class="mt-6">Full Chip Catalog</h3>
-      <div role="tablist" aria-label="Chip catalog filter" style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px;">
-        <button class="btn btn-sm chip-filter active" data-f="all">All</button>
-        <button class="btn btn-sm chip-filter" data-f="featured">★ Featured</button>
-        <button class="btn btn-sm chip-filter" data-f="flagship">Flagship</button>
-        <button class="btn btn-sm chip-filter" data-f="mainstream">Mainstream</button>
-        <button class="btn btn-sm chip-filter" data-f="vision">AI Vision</button>
-        <button class="btn btn-sm chip-filter" data-f="entry">Entry / IoT</button>
-      </div>
-      <div class="grid3" id="chipGrid">
+      <h3 class="mt-6">Browse All 22 SoCs by Category</h3>
+      <div class="grid4">
         {
-          chips.map((c) => (
-            <div class="chip-item" data-series={c.data.series ?? ''} data-featured={c.data.featured ? '1' : '0'}>
-              <ChipCard chip={c} />
-            </div>
+          categories.map((cat) => (
+            <article class="card">
+              <span class="badge badge-muted">{cat.list.length} SoCs</span>
+              <h3 class="mt-2"><a href={`/chips/#${cat.id}`} class="title-link">{cat.label}</a></h3>
+              <p class="text-sm">{cat.blurb}</p>
+              <p class="text-sm">
+                {cat.list.map((c, i) => (
+                  <>
+                    {i > 0 ? ' · ' : ''}
+                    <a href={`/chips/${c.data.slug}/`}>{c.data.name}</a>
+                  </>
+                ))}
+              </p>
+              <a href={`/chips/#${cat.id}`}>View category →</a>
+            </article>
           ))
         }
       </div>
@@ -292,13 +304,18 @@ const selectorData = Object.fromEntries(
         </div>
         <a class="view-all-link" href="/docs/">Open Docs Center →</a>
       </div>
-      <div class="grid4">
+      <div class="grid3">
         {
-          docs.map((d) => (
+          featuredDocs.map((d) => (
             <a class="btn" href={`/docs/${d.data.slug}/`} style="justify-content:flex-start;">{d.data.name} Datasheet →</a>
           ))
         }
       </div>
+      <p class="text-sm mt-4">
+        Looking for another chip? The <a href="/docs/datasheets/">all-22 datasheets index</a> lists every
+        official Brief Datasheet link and product page in one table, and the
+        <a href="/docs/">Docs Center</a> carries the full per-chip engineering pages.
+      </p>
     </div>
   </section>
 
@@ -349,17 +366,6 @@ const selectorData = Object.fromEntries(
       }),
     );
     pick();
-    document.querySelectorAll('.chip-filter').forEach((btn) =>
-      btn.addEventListener('click', () => {
-        document.querySelectorAll('.chip-filter').forEach((x) => x.classList.remove('active'));
-        btn.classList.add('active');
-        const f = btn.dataset.f;
-        document.querySelectorAll('#chipGrid .chip-item').forEach((el) => {
-          const show = f === 'all' || (f === 'featured' ? el.dataset.featured === '1' : el.dataset.series === f);
-          el.style.display = show ? '' : 'none';
-        });
-      }),
-    );
   </script>
 
   <script>
